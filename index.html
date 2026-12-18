@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/"><!-- /diary/글제목 같은 주소에서도 파일을 사이트 맨 위에서 찾게 해요 -->
+<script>/* 404.html이 넘겨준 주소(/diary/글제목 같은)를 주소창에 되돌려 놓아요 */(function(){try{var p=new URLSearchParams(location.search).get("p");if(p&&p.charAt(0)==="/")history.replaceState(null,"",p+location.hash);}catch(e){}})();</script>
+<title>HOMEPAGE</title>
+<!-- <link rel="icon" type="image/png" href="img/favicon.png"> -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="head">
+  <a href="/" id="brand">HOMEPAGE</a>
+  <nav class="adm" id="adm" hidden aria-label="관리">
+    <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button>
+  </nav>
+</header>
+
+<main class="home">
+  <!-- 첫 화면 메뉴: config.js의 menu로 만들어져요 -->
+  <div class="side">
+    <ol class="index" id="index"></ol>
+
+    <!-- 첫 화면에 늘 보이는 위젯 자리 (config.js의 widgets 중 home: true 인 것) -->
+    <aside class="home-widgets" id="homeWidgets"></aside>
+  </div>
+  <!-- view: 'page' 이면 아래 창이 여기로 들어와서 본문이 돼요 -->
+</main>
+
+<!-- 배경음악 플레이어 (config.js의 music이 비어 있으면 숨겨져요) -->
+<div class="player" id="player" hidden>
+  <button id="prev" aria-label="이전 곡">⏮</button>
+  <button id="pp" aria-label="재생">▶</button>
+  <button id="next" aria-label="다음 곡">⏭</button>
+  <span class="tt" id="tt"></span>
+  <div class="ticker"><div id="lyr"></div></div>
+  <audio id="au" preload="metadata"></audio>
+</div>
+
+<!-- 팝업 창: 메뉴를 누르면 여기에 열려요 -->
+<div class="wlayer" id="sheet">
+  <section class="win" id="win" role="dialog" aria-modal="true" aria-label="상세">
+    <header class="wbar">
+      <button class="wclose" id="close" aria-label="닫기">×</button>
+      <span class="wurl" id="wurl"></span>
+    </header>
+    <div class="whd" id="whd"><h3 id="wttl"></h3></div>
+    <div class="wbody" id="body"></div>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
