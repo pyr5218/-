@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>14차 · STAGE 02 LAST CALL</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Archivo+Narrow:wght@500;700&family=Archivo+Black&family=Anton&family=Inter+Tight:wght@400;600;800;900&family=Space+Mono:wght@400;700&family=Pinyon+Script&family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Pen+Script&display=swap">
+<style>
+body{margin:0}
+
+*{box-sizing:border-box}
+button{all:unset;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.grain{position:absolute;inset:-60px;pointer-events:none;animation:grain .6s steps(1) infinite;z-index:40}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-30px,-8px)}80%{transform:translate(12px,30px)}}
+.flick{animation:flick 4.2s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:1}41%{opacity:.35}42%{opacity:1}43%{opacity:.6}44%{opacity:1}77%{opacity:.8}78%{opacity:1}}
+.jit{animation:jit 2.6s steps(1) infinite}
+@keyframes jit{0%,100%{transform:translate(0,0)}61%{transform:translate(-3px,1px)}62%{transform:translate(4px,-1px)}63%{transform:translate(0,0)}88%{transform:translate(2px,2px)}89%{transform:translate(0,0)}}
+.glitch{position:relative;display:block;width:max-content}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.glitch::before{color:var(--g1,#d0202a);animation:g1 2.8s steps(1) infinite;mix-blend-mode:multiply}
+.glitch::after{color:var(--g2,#0d0c0c);animation:g2 3.4s steps(1) infinite}
+.glitch.on-dark::before{mix-blend-mode:normal}
+@keyframes g1{0%,100%{clip-path:inset(0 0 100% 0);transform:none}10%{clip-path:inset(12% 0 70% 0);transform:translate(-6px,0)}11%{clip-path:inset(60% 0 22% 0);transform:translate(5px,0)}12%{clip-path:inset(0 0 100% 0)}55%{clip-path:inset(40% 0 44% 0);transform:translate(8px,0)}56%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%,100%{clip-path:inset(0 0 100% 0);transform:none}30%{clip-path:inset(78% 0 6% 0);transform:translate(4px,0)}31%{clip-path:inset(20% 0 66% 0);transform:translate(-7px,0)}32%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(50% 0 30% 0);transform:translate(-4px,0)}81%{clip-path:inset(0 0 100% 0)}}
+.spin{animation:spin 18s linear infinite}.spinr{animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tick{display:inline-flex;white-space:nowrap;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tickv{display:flex;flex-direction:column;animation:tickv 16s linear infinite}
+@keyframes tickv{to{transform:translateY(-50%)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{background-size:8px 8px}}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(var(--r2,0deg))}}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.scan{position:absolute;left:0;right:0;height:120px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 50%,transparent);animation:scan 5s linear infinite;z-index:39}
+@keyframes scan{from{top:-120px}to{top:820px}}
+.shake{animation:shake .5s steps(2)}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-14px,6px) rotate(-14deg)}50%{transform:translate(12px,-8px) rotate(10deg)}75%{transform:translate(-6px,4px) rotate(-6deg)}100%{transform:none}}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(1.6) rotate(-14deg);opacity:0}}
+.stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(2.2) rotate(var(--sr,-8deg));opacity:0}to{transform:scale(1) rotate(var(--sr,-8deg));opacity:1}}
+.slidein{animation:slidein .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes slidein{from{transform:translateY(40px);opacity:0}}
+.hov{transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.hov:hover{transform:translateY(-14px) rotate(var(--hr,0deg))}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.shakeB{animation:shakeB .5s steps(2)}
+@keyframes shakeB{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(12px,-6px) rotate(12deg)}50%{transform:translate(-10px,8px) rotate(-10deg)}75%{transform:translate(6px,-4px) rotate(5deg)}100%{transform:none}}
+.popB{animation:popB .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popB{from{transform:scale(1.6) rotate(10deg);opacity:0}}
+
+.vhs{position:absolute;left:0;right:0;height:6px;pointer-events:none;z-index:41;background:rgba(255,255,255,.18);mix-blend-mode:overlay;animation:vhs 7s steps(1) infinite;opacity:0}
+@keyframes vhs{0%{top:12%;opacity:0}30%{top:31%;opacity:.9;transform:translateX(-8px)}31%{opacity:0}62%{top:66%;opacity:.8;transform:translateX(6px)}63%{opacity:0}88%{top:84%;opacity:.7}89%{opacity:0}}
+.rgb{animation:rgb 3.2s steps(1) infinite}
+@keyframes rgb{0%,100%{text-shadow:none;transform:none}47%{text-shadow:-4px 0 #ff2433,4px 0 #00000088;transform:skewX(-6deg)}48%{text-shadow:3px 0 #ff2433,-3px 0 #000;transform:translateX(5px)}49%{text-shadow:none;transform:none}83%{text-shadow:-2px 0 #ff2433;transform:translateX(-3px)}84%{text-shadow:none;transform:none}}
+.slice{animation:slice 4.4s steps(1) infinite}
+@keyframes slice{0%,100%{clip-path:none;transform:none}20%{clip-path:polygon(0 0,100% 0,100% 40%,0 40%);transform:translateX(-12px)}21%{clip-path:polygon(0 52%,100% 52%,100% 70%,0 70%);transform:translateX(10px)}22%{clip-path:none;transform:none}71%{clip-path:polygon(0 10%,100% 10%,100% 22%,0 22%);transform:translateX(14px)}72%{clip-path:none;transform:none}}
+.reel-run{animation:reel .16s linear infinite}
+@keyframes reel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.lever{transition:transform .35s cubic-bezier(.3,1.6,.4,1)}
+.spinrec{animation:spin 3.2s linear infinite}
+.spinfast{animation:spin .7s linear infinite}
+.pour{animation:pour 1.2s ease-in-out infinite}
+@keyframes pour{50%{transform:scaleY(.94)}}
+.cup-shake{animation:cupshake .9s steps(2)}
+@keyframes cupshake{0%,100%{transform:none}20%{transform:translate(-16px,-10px) rotate(-8deg)}40%{transform:translate(14px,-6px) rotate(7deg)}60%{transform:translate(-10px,-12px) rotate(-6deg)}80%{transform:translate(8px,-4px) rotate(4deg)}}
+.flash{animation:flash .6s steps(2) 2}
+@keyframes flash{50%{background:#ff2433}}
+.drift{animation:drift 30s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.drifty{animation:drifty 40s linear infinite}
+@keyframes drifty{to{transform:translateY(-50%)}}
+
+.drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.lockfx{animation:lockfx 3.6s steps(1) infinite}
+@keyframes lockfx{0%,100%{transform:none}50%{transform:translateX(-3px)}51%{transform:none}}
+.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
+.b13:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #ff2433}
+.b13:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #ff2433}
+.b13.alt{background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #0b0909}
+.b13.off{opacity:.3;pointer-events:none}
+.tile{transition:transform .2s, opacity .35s}
+.tile:hover{transform:translateY(-4px)}
+
+.boom{animation:boom .5s steps(2) 3}@keyframes boom{50%{filter:invert(1) hue-rotate(180deg)}}
+</style>
+</helmet>
+
+<div class="{{ fl }}" style="position:relative;width:1280px;height:800px;overflow:hidden;background:#0b0909;color:#f1ece4;font-family:'Noto Sans KR',sans-serif">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="9" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.55" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<filter id="photocopy"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 0 1"/><feFuncG type="discrete" tableValues="0 0 1"/><feFuncB type="discrete" tableValues="0 0 1"/></feComponentTransfer></filter>
+</svg>
+  <div style="position:absolute;left:0;top:0;width:250px;height:800px;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.3 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'),#141111"></div>
+  <div style="position:absolute;left:250px;top:0;width:780px;height:800px;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'), repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), radial-gradient(ellipse 80% 70% at 50% 40%, #a3121c, #4a080d 120%)"></div>
+  <div style="position:absolute;left:1030px;top:0;width:250px;height:800px;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.6%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'),#f1ece4"></div>
+
+  <p style="position:absolute;left:30px;top:24px;margin:0;font-family:'Bodoni Moda';font-weight:500;font-size:40px;letter-spacing:-.03em;color:#c8102e">Last Call</p>
+  <div style="position:absolute;left:30px;top:96px;width:200px;font-size:12px;line-height:1.6;color:rgba(241,236,228,.8)">
+    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">HOUSE RULES BY</p><p style="margin:2px 0 12px">딜러 (MY HOMEPAGE)</p>
+    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">BUY-IN</p><p style="margin:2px 0 12px">한 판 200칩 · 6잔 중 1잔에 독</p>
+    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">HOW TO PLAY</p><p style="margin:2px 0 0">BUY-IN으로 판을 열고 잔을 골라요.<br>깨끗한 잔마다 판돈 ×2,<br>원할 때 CASH OUT.<br>독이 든 잔이면 판돈은 하우스로.</p>
+  </div>
+  <p class="glitch on-dark rgb" data-t="05" style="position:absolute;left:24px;bottom:-30px;margin:0;font-family:'Bodoni Moda';font-size:230px;line-height:1;color:#c8102e">05</p>
+
+  <div style="position:absolute;left:250px;top:20px;width:780px;text-align:center">
+    <span class="glitch on-dark rgb" data-t="Take it easy," style="margin:0 auto;font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-size:84px;letter-spacing:-.04em;color:#0b0909;--g1:#f1ece4">Take it easy,</span>
+    <span class="glitch slice" data-t="宝贝" style="margin:-10px auto 0;font-family:'Noto Serif SC';font-weight:900;font-size:100px;line-height:1;color:#f1ece4;--g1:#0b0909">宝贝</span>
+  </div>
+  <div style="position:absolute;left:286px;top:300px;display:flex;gap:8px">
+<sc-for list="{{ gl }}" as="g" hint-placeholder-count="6">
+  <button onClick="{{ g.drink }}" aria-label="{{ g.name }}" class="hov" style="position:relative;display:block;width:112px;height:300px">
+    <span style="position:absolute;left:6px;right:6px;bottom:30px;height:{{ g.lvl }}%;max-height:236px;background:linear-gradient(180deg,#ff2433,#8c0d16);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);transition:height .9s cubic-bezier(.5,0,.3,1)"></span>
+    <span style="position:absolute;left:0;right:0;top:0;bottom:22px;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75);background:rgba(241,236,228,.05)"></span>
+    <span style="position:absolute;left:12%;right:12%;bottom:0;height:30px;background:rgba(241,236,228,.3);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75)"></span>
+    <span aria-hidden="true" style="position:absolute;left:14px;top:20px;width:8px;height:200px;background:radial-gradient(circle,rgba(241,236,228,.7) 34%,transparent 38%) 0 0/4px 4px"></span>
+    <span style="position:absolute;left:0;right:0;top:-30px;text-align:center;font-family:'Bodoni Moda';font-size:22px;color:{{ g.nc }}">{{ g.n }}</span>
+    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}">{{ g.label }}</span>
+  </button>
+</sc-for></div>
+  <div class="{{ popc }}" style="position:absolute;left:250px;width:780px;top:690px;text-align:center">
+    <p style="margin:0;font-family:'Inter Tight';font-weight:900;font-size:13px;letter-spacing:.3em;color:#0b0909">{{ verdict }}</p>
+    <p style="margin:4px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:30px;color:#f1ece4">{{ cur }} <a href="#" style="font-family:'Inter Tight';font-style:normal;font-weight:800;font-size:13px;letter-spacing:.14em;color:#0b0909;border-bottom:2px solid #0b0909">ENTER →</a></p>
+  </div>
+  <button onClick="{{ refill }}" style="position:absolute;left:880px;top:256px;padding:6px 12px;background:#0b0909;color:#f1ece4;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.14em">BUY-IN 200 ↻</button>
+  <button onClick="{{ cash }}" style="position:absolute;left:740px;top:256px;padding:6px 12px;background:#ff2433;color:#f1ece4;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.14em;opacity:{{ cashOp }}">CASH OUT {{ pot }} ↗</button>
+
+  <p style="position:absolute;right:26px;top:24px;margin:0;font-family:'Bodoni Moda';font-weight:500;font-size:40px;letter-spacing:-.03em;color:#c8102e">Heaven</p>
+  <div style="position:absolute;right:26px;top:96px;width:200px;text-align:right;font-size:12px;line-height:1.6;color:#0b0909">
+    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">TONIGHT</p><p style="margin:2px 0 12px">{{ clock }}</p>
+    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">GLASSES LEFT</p><p style="margin:2px 0 12px;font-family:'Bodoni Moda';font-size:28px">{{ left }} / 6</p>
+    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">POT ON THE BAR</p><p style="margin:2px 0 0;font-family:'Bodoni Moda';font-size:34px">{{ pot }}</p>
+  </div>
+  <p class="glitch rgb" data-t="06" style="position:absolute;right:20px;bottom:-30px;margin:0;font-family:'Bodoni Moda';font-size:230px;line-height:1;color:#c8102e">06</p>
+  <div style="position:absolute;left:1036px;top:392px;width:236px;padding:10px 14px 10px;background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #c8102e;z-index:5">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 02</span><span class="{{ bankfx }}" style="font-family:'Space Mono';font-size:10px;color:#ff2433">{{ delta }}</span></div>
+    <div style="display:flex;align-items:flex-end;gap:12px;margin-top:2px">
+      <p style="margin:0;font-family:'Bodoni Moda';font-size:38px;line-height:1">{{ bankfmt }}</p>
+      <div style="position:relative;flex:1;height:116px;overflow:hidden"><div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:200px;height:116px">
+  <sc-for list="{{ chips }}" as="k" hint-placeholder-count="12">
+    <span class="{{ k.cls }}" style="position:absolute;left:{{ k.x }}px;bottom:{{ k.y }}px;width:44px;height:14px;border-radius:50%/7px;background:repeating-linear-gradient(90deg,{{ k.c }} 0 6px,{{ k.e }} 6px 9px),{{ k.c }};box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.25)"></span>
+  </sc-for>
+  <sc-for list="{{ tlabels }}" as="l" hint-placeholder-count="3">
+    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono';font-size:9px;color:#f1ece4">{{ l.v }}</span>
+  </sc-for>
+</div></div>
+    </div>
+    <div style="margin-top:6px;height:3px;background:rgba(11,9,9,.55)"><div style="height:3px;width:{{ prog }}%;background:#ff2433;transition:width .6s"></div></div>
+    <p style="margin:4px 0 0;font-family:'Space Mono';font-size:9px;letter-spacing:.04em;color:rgba(11,9,9,.55)">{{ nextTxt }}</p>
+  </div>
+  
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(11,9,9,.58)">
+    <div class="lockfx" style="text-align:center;color:#f1ece4">
+      <p style="margin:0;font-family:'Space Mono';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
+      <p style="margin:8px 0 0;font-family:'Noto Serif SC';font-weight:900;font-size:120px;line-height:1">撲克</p>
+      <p style="margin:6px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:30px">Bring 1,000 chips, 宝贝.</p>
+      <p style="margin:6px 0 18px;font-family:'Space Mono';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
+      <button onClick="{{ peek }}" class="b13 alt">구경만 하기 (PREVIEW)</button>
+    </div>
+  </div>
+</sc-if>
+  <svg aria-hidden="true" class="flick" viewBox="0 0 100 100" style="position:absolute;left:960px;top:60px;width:26px;height:26px"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z" fill="#f1ece4"/></svg><svg aria-hidden="true" class="flick" viewBox="0 0 100 100" style="position:absolute;left:300px;top:200px;width:18px;height:18px"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z" fill="#0b0909"/></svg>
+  <div aria-hidden="true" class="grain" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27260%27 height=%27260%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>')"></div><div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:38;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27600%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.008%27 numOctaves=%272%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.35 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');opacity:.5;mix-blend-mode:screen"></div><div aria-hidden="true" class="scan"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    const b = this.loadBank(); this.setState({ bank: b == null ? 300 : b });
+    this.onS = (e) => { if (!e || e.key === 'baobei_chips_v1') { const v = this.loadBank(); if (v != null) this.setState({ bank: v }); } };
+    try { window.addEventListener('storage', this.onS); } catch (e) {}
+    
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.k); clearTimeout(this.k2); clearInterval(this.c); try { window.removeEventListener('storage', this.onS); } catch (e) {} }
+  loadBank() { try { const v = window.localStorage.getItem('baobei_chips_v1'); return v == null ? null : Math.max(0, parseInt(v, 10) || 0); } catch (e) { return null; } }
+  saveBank(v) { try { window.localStorage.setItem('baobei_chips_v1', String(v)); } catch (e) {} }
+  setBank(v, extra) { const nv = Math.max(0, Math.round(v)); this.saveBank(nv); this.setState(Object.assign({ bank: nv, prevBank: (this.state || {}).bank }, extra || {})); }
+  clk() { const d = new Date((this.state || {}).now || Date.now()); const p = (n) => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  tower(bank, maxCols) {
+    const PAL = [['#0b0909', '#ff2433', '1K'], ['#c8102e', '#f1ece4', '500'], ['#f1ece4', '#c8102e', '100'], ['#5e0b12', '#f1ece4', '25'], ['#3a3434', '#f1ece4', '5']];
+    const n = Math.min(maxCols * 16, Math.ceil(bank / 25)); const out = []; const labels = [];
+    for (let k = 0; k < n; k++) { const ci = Math.floor(k / 16), h = k % 16, p = PAL[(ci + 3) % 5]; out.push({ x: ci * 50, y: h * 7, c: p[0], e: p[1], cls: k >= n - 1 ? 'drop' : '' }); if (h === 0) labels.push({ x: ci * 50, v: p[2] }); }
+    return { chips: out, labels };
+  }
+  stageOf(bank) { const T = [0, 1000, 3000, 7777]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
+  renderVals() {
+    const st = this.state || {};
+    const M = [["PROFILE", "프로필", "자기소개 한 줄 · 두 번째 줄"], ["CHARACTERS", "캐릭터", "캐릭터 소개가 여기에 열려요"], ["ARCHIVE", "아카이브", "글과 그림 기록이 열려요"], ["TIMELINE", "타임라인", "연표가 여기에 열려요"], ["EXTRA", "엑스트라", "위젯 · 배너 · 링크"], ["GUESTBOOK", "방명록", "방문 기록을 남겨주세요"]];
+    const bank = st.bank == null ? 300 : st.bank;
+    
+    const tw = this.tower(bank, 4);
+    const NX = [0, 1000, 3000, 7777, 20000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
+    const common = { clock: this.clk(), chips: tw.chips, tlabels: tw.labels, bankfmt: bank.toLocaleString('en-US'),
+      delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
+      bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),
+      prog: Math.min(100, Math.round(bank / nxt * 100)), nextTxt: cur >= 3 ? 'VIP 宝贝 ROOM까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') : 'STAGE 0' + (cur + 2) + '까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') + '칩',
+      locked: bank < 1000 && !st.peek, short: Math.max(0, 1000 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
+      bailout: () => bank < 25 && this.setBank(bank + 100) };
+    const drunk = st.drunk || {}, spiked = st.spiked == null ? 3 : st.spiked, last = st.last == null ? null : st.last, r = st.r || 0, pot = st.pot || 0, dead = !!st.dead;
+    const drink = (i) => {
+      if (common.locked || drunk[i] || !pot || dead) return;
+      const d = Object.assign({}, drunk); d[i] = true;
+      if (i === spiked) this.setState({ drunk: d, last: i, pot: 0, dead: true, r: r + 1 });
+      else this.setState({ drunk: d, last: i, pot: pot * 2, r: r + 1 });
+    };
+    const gl = M.map((m, i) => ({ n: '0' + (i + 1), name: m[0], lvl: drunk[i] ? 6 : 78, label: drunk[i] ? (i === spiked ? '☠ ' + m[0] : m[0]) : '? ? ?', lc: drunk[i] ? '#f1ece4' : 'rgba(241,236,228,.5)', nc: i === last ? '#0b0909' : '#f1ece4', drink: () => drink(i) }));
+    const hit = dead && last === spiked;
+    const left = 6 - Object.keys(drunk).length;
+    const buy = () => { if (common.locked || bank < 200 || (pot && !dead)) return; this.setBank(bank - 200, { drunk: {}, last: null, spiked: Math.floor(Math.random() * 6), pot: 200, dead: false, r: r + 1 }); };
+    const cash = () => { if (!pot || dead) return; this.setBank(bank + pot, { pot: 0, cashed: pot, last: null, r: r + 1 }); };
+    return Object.assign(common, { gl, left, pot: pot ? pot.toLocaleString('en-US') : '—', cashOp: pot && !dead ? 1 : .25, fl: hit ? (r % 2 ? 'boom' : 'flash') : '',
+      verdict: !pot && !dead ? (st.cashed ? 'CASHED OUT +' + st.cashed : 'BUY-IN TO POUR THE GLASSES') : (hit ? '☠ SPIKED — THE POT IS GONE, 宝贝' : (last == null ? 'PICK YOUR POISON' : 'CLEAN SHOT — POT ×2')),
+      cur: hit ? 'take it easy.' : (last == null ? 'one of these is spiked.' : M[last][0]), popc: r % 2 ? 'pop' : 'popB', refill: buy, cash });
+  }
+}
+</script>
+</body>
+</html>

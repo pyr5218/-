@@ -101,3 +101,19 @@ music: [
 - 관리 토큰을 넣은 브라우저(주인)에서는 비밀글이 보이고, 아무 글이나 **삭제**하거나 **답글**을 달 수 있어요.
 - 방명록은 Vercel에서만 돌아가요. GitHub Pages나 내 컴퓨터에서 파일만 열면 "불러오지 못했어요"가 떠요.
 - **주의**: 저장소가 공개(public)면 `guestbook-data` 브랜치의 `guestbook.json`도 GitHub에서 누구나 볼 수 있어요. 비밀글까지 지키려면 저장소를 비공개(private)로 하거나, 방명록만 담을 비공개 저장소를 따로 만들어 `GB_REPO`에 그 저장소를, `SITE_REPO`에 사이트 저장소(`내 아이디/내 저장소`)를 넣어요. 그러면 관리 토큰으로 주인 확인이 돼요. 비밀번호는 원래 글자 대신 바꾼 값(해시)으로만 저장돼요.
+
+---
+
+## 🎰 카지노 첫 화면 (Take it easy, 宝贝)
+
+| 고치고 싶은 것 | 파일 |
+|---|---|
+| 각 층 글자·색·배치 | `casino/floors/*.html` (lobby, jackpot, sicbo, poker, lastcall, mahjong, chess) |
+| 층 순서·아래 버튼 이름 | `casino/casino.js` 맨 위 `FLOORS` |
+| 아래 층 버튼 줄·메뉴 서랍·팝업 테두리 | `casino/casino.css` |
+| 프로필·로그·방명록 내용 | 원래대로 `config.js`, `data/`, `posts/` |
+
+- 층 파일 안에서 `{{ 이름 }}` 으로 된 부분은 게임이 채우는 값이라 그대로 두세요. 그 밖의 글자는 바로 고쳐도 돼요.
+- 게임 규칙(배당, 칩 기준)은 각 층 파일 맨 아래 `<script type="text/x-dc">` 안에 있어요.
+- 칩은 방문자 브라우저마다 저장돼요 (`localStorage` 의 `baobei_chips_v1`).
+- `casino/dc.js` 는 층 파일을 화면에 띄우는 실행기라서 건드릴 일이 없어요.

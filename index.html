@@ -8,9 +8,24 @@
 <title>HOMEPAGE</title>
 <!-- <link rel="icon" type="image/png" href="img/favicon.png"> -->
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="casino/casino.css">
 </head>
-<body>
+<body class="casino">
 
+<!-- ══ 카지노 첫 화면 ══
+     층 디자인·글자: casino/floors/*.html
+     층 순서·이름: casino/casino.js 맨 위 FLOORS -->
+<div class="stage-frame" id="stageFrame"><div class="stage" id="stage"></div></div>
+
+<nav class="floorbar" id="floorbar" aria-label="카지노 층">
+  <a href="/" class="fb-brand">TAKE IT EASY, <b>宝贝</b></a>
+  <div class="floors"></div>
+  <button class="fb-menu" id="menuToggle" aria-expanded="false" aria-controls="drawer">MENU <b>菜單</b></button>
+</nav>
+
+<!-- ══ 메뉴 서랍: 원래 홈페이지 메뉴(프로필·캐릭터·아카이브·방명록…)가 여기 들어있어요 ══ -->
+<div class="drawer" id="drawer">
+<button class="drawer-x" id="drawerClose" aria-label="메뉴 닫기">×</button>
 <header class="head">
   <a href="/" id="brand">HOMEPAGE</a>
   <nav class="adm" id="adm" hidden aria-label="관리">
@@ -28,6 +43,7 @@
   </div>
   <!-- view: 'page' 이면 아래 창이 여기로 들어와서 본문이 돼요 -->
 </main>
+</div>
 
 <!-- 배경음악 플레이어 (config.js의 music이 비어 있으면 숨겨져요) -->
 <div class="player" id="player" hidden>
@@ -53,5 +69,7 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="casino/dc.js"></script>
+<script src="casino/casino.js"></script>
 </body>
 </html>

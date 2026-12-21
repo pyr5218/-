@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>14차 · STAGE 01 骰宝 SIC BO</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Archivo+Narrow:wght@500;700&family=Archivo+Black&family=Anton&family=Inter+Tight:wght@400;600;800;900&family=Space+Mono:wght@400;700&family=Pinyon+Script&family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Pen+Script&display=swap">
+<style>
+body{margin:0}
+
+*{box-sizing:border-box}
+button{all:unset;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.grain{position:absolute;inset:-60px;pointer-events:none;animation:grain .6s steps(1) infinite;z-index:40}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-30px,-8px)}80%{transform:translate(12px,30px)}}
+.flick{animation:flick 4.2s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:1}41%{opacity:.35}42%{opacity:1}43%{opacity:.6}44%{opacity:1}77%{opacity:.8}78%{opacity:1}}
+.jit{animation:jit 2.6s steps(1) infinite}
+@keyframes jit{0%,100%{transform:translate(0,0)}61%{transform:translate(-3px,1px)}62%{transform:translate(4px,-1px)}63%{transform:translate(0,0)}88%{transform:translate(2px,2px)}89%{transform:translate(0,0)}}
+.glitch{position:relative;display:block;width:max-content}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.glitch::before{color:var(--g1,#d0202a);animation:g1 2.8s steps(1) infinite;mix-blend-mode:multiply}
+.glitch::after{color:var(--g2,#0d0c0c);animation:g2 3.4s steps(1) infinite}
+.glitch.on-dark::before{mix-blend-mode:normal}
+@keyframes g1{0%,100%{clip-path:inset(0 0 100% 0);transform:none}10%{clip-path:inset(12% 0 70% 0);transform:translate(-6px,0)}11%{clip-path:inset(60% 0 22% 0);transform:translate(5px,0)}12%{clip-path:inset(0 0 100% 0)}55%{clip-path:inset(40% 0 44% 0);transform:translate(8px,0)}56%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%,100%{clip-path:inset(0 0 100% 0);transform:none}30%{clip-path:inset(78% 0 6% 0);transform:translate(4px,0)}31%{clip-path:inset(20% 0 66% 0);transform:translate(-7px,0)}32%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(50% 0 30% 0);transform:translate(-4px,0)}81%{clip-path:inset(0 0 100% 0)}}
+.spin{animation:spin 18s linear infinite}.spinr{animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tick{display:inline-flex;white-space:nowrap;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tickv{display:flex;flex-direction:column;animation:tickv 16s linear infinite}
+@keyframes tickv{to{transform:translateY(-50%)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{background-size:8px 8px}}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(var(--r2,0deg))}}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.scan{position:absolute;left:0;right:0;height:120px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 50%,transparent);animation:scan 5s linear infinite;z-index:39}
+@keyframes scan{from{top:-120px}to{top:820px}}
+.shake{animation:shake .5s steps(2)}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-14px,6px) rotate(-14deg)}50%{transform:translate(12px,-8px) rotate(10deg)}75%{transform:translate(-6px,4px) rotate(-6deg)}100%{transform:none}}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(1.6) rotate(-14deg);opacity:0}}
+.stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(2.2) rotate(var(--sr,-8deg));opacity:0}to{transform:scale(1) rotate(var(--sr,-8deg));opacity:1}}
+.slidein{animation:slidein .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes slidein{from{transform:translateY(40px);opacity:0}}
+.hov{transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.hov:hover{transform:translateY(-14px) rotate(var(--hr,0deg))}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.shakeB{animation:shakeB .5s steps(2)}
+@keyframes shakeB{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(12px,-6px) rotate(12deg)}50%{transform:translate(-10px,8px) rotate(-10deg)}75%{transform:translate(6px,-4px) rotate(5deg)}100%{transform:none}}
+.popB{animation:popB .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popB{from{transform:scale(1.6) rotate(10deg);opacity:0}}
+
+.vhs{position:absolute;left:0;right:0;height:6px;pointer-events:none;z-index:41;background:rgba(255,255,255,.18);mix-blend-mode:overlay;animation:vhs 7s steps(1) infinite;opacity:0}
+@keyframes vhs{0%{top:12%;opacity:0}30%{top:31%;opacity:.9;transform:translateX(-8px)}31%{opacity:0}62%{top:66%;opacity:.8;transform:translateX(6px)}63%{opacity:0}88%{top:84%;opacity:.7}89%{opacity:0}}
+.rgb{animation:rgb 3.2s steps(1) infinite}
+@keyframes rgb{0%,100%{text-shadow:none;transform:none}47%{text-shadow:-4px 0 #ff2433,4px 0 #00000088;transform:skewX(-6deg)}48%{text-shadow:3px 0 #ff2433,-3px 0 #000;transform:translateX(5px)}49%{text-shadow:none;transform:none}83%{text-shadow:-2px 0 #ff2433;transform:translateX(-3px)}84%{text-shadow:none;transform:none}}
+.slice{animation:slice 4.4s steps(1) infinite}
+@keyframes slice{0%,100%{clip-path:none;transform:none}20%{clip-path:polygon(0 0,100% 0,100% 40%,0 40%);transform:translateX(-12px)}21%{clip-path:polygon(0 52%,100% 52%,100% 70%,0 70%);transform:translateX(10px)}22%{clip-path:none;transform:none}71%{clip-path:polygon(0 10%,100% 10%,100% 22%,0 22%);transform:translateX(14px)}72%{clip-path:none;transform:none}}
+.reel-run{animation:reel .16s linear infinite}
+@keyframes reel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.lever{transition:transform .35s cubic-bezier(.3,1.6,.4,1)}
+.spinrec{animation:spin 3.2s linear infinite}
+.spinfast{animation:spin .7s linear infinite}
+.pour{animation:pour 1.2s ease-in-out infinite}
+@keyframes pour{50%{transform:scaleY(.94)}}
+.cup-shake{animation:cupshake .9s steps(2)}
+@keyframes cupshake{0%,100%{transform:none}20%{transform:translate(-16px,-10px) rotate(-8deg)}40%{transform:translate(14px,-6px) rotate(7deg)}60%{transform:translate(-10px,-12px) rotate(-6deg)}80%{transform:translate(8px,-4px) rotate(4deg)}}
+.flash{animation:flash .6s steps(2) 2}
+@keyframes flash{50%{background:#ff2433}}
+.drift{animation:drift 30s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.drifty{animation:drifty 40s linear infinite}
+@keyframes drifty{to{transform:translateY(-50%)}}
+
+.drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.lockfx{animation:lockfx 3.6s steps(1) infinite}
+@keyframes lockfx{0%,100%{transform:none}50%{transform:translateX(-3px)}51%{transform:none}}
+.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
+.b13:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #ff2433}
+.b13:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #ff2433}
+.b13.alt{background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #0b0909}
+.b13.off{opacity:.3;pointer-events:none}
+.tile{transition:transform .2s, opacity .35s}
+.tile:hover{transform:translateY(-4px)}
+
+
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:800px;overflow:hidden;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'), repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), radial-gradient(ellipse 80% 70% at 50% 40%, #7e0f17, #4a080d 120%);color:#f1ece4;font-family:'Noto Sans KR',sans-serif">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="9" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.55" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<filter id="photocopy"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 0 1"/><feFuncG type="discrete" tableValues="0 0 1"/><feFuncB type="discrete" tableValues="0 0 1"/></feComponentTransfer></filter>
+</svg>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 63px,rgba(0,0,0,.12) 63px 64px)"></div>
+  <p class="glitch on-dark slice" data-t="宝贝" style="position:absolute;left:24px;top:20px;margin:0;writing-mode:vertical-rl;font-family:'Noto Serif SC';font-weight:900;font-size:220px;line-height:1;color:#0b0909;--g1:#f1ece4">宝贝</p>
+  <p class="glitch on-dark rgb" data-t="Take it easy," style="position:absolute;left:250px;top:30px;margin:0;font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-size:88px;letter-spacing:-.04em;color:#f1ece4;--g1:#0b0909">Take it easy,</p>
+  <p style="position:absolute;left:256px;top:128px;margin:0;font-family:'Space Mono';font-size:11px;letter-spacing:.3em;color:#0b0909">骰宝 SIC BO · MACAU NIGHT · TABLE 07 · {{ clock }}</p>
+  <div class="jit" style="position:absolute;left:44px;top:620px;width:96px;height:96px;background:#c8102e;transform:rotate(-6deg);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:8px;box-shadow:inset 0 0 0 4px #8c0d16;filter:url(#rough)"><span style="font-family:'Noto Serif SC';font-weight:900;font-size:34px;color:#f1ece4;grid-row:span 2">宝<br>贝</span><span style="font-family:'Noto Serif SC';font-weight:900;font-size:34px;color:#f1ece4;grid-row:span 2">赌<br>场</span></div>
+
+  <div style="position:absolute;left:250px;top:200px;width:420px;height:420px">
+    <span style="position:absolute;inset:0;border-radius:50%;background:#0b0909;box-shadow:inset 0 0 0 14px #2a0306,inset 0 0 0 18px #c8102e,0 30px 0 rgba(0,0,0,.35)"></span>
+    <span aria-hidden="true" class="spinr" style="position:absolute;inset:30px;border-radius:50%;border:2px dashed rgba(241,236,228,.25)"></span>
+    <span style="position:absolute;left:120px;top:150px;width:74px;height:74px;transform:rotate(-10deg);border-radius:12px;background:#f1ece4;box-shadow:6px 8px 0 rgba(0,0,0,.5)">
+  <span aria-hidden="true" style="position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle,#0b0909 30%,transparent 34%) 0 0/4px 4px;-webkit-mask-image:linear-gradient(140deg,transparent 45%,#000);mask-image:linear-gradient(140deg,transparent 45%,#000);opacity:.6"></span>
+  <sc-for list="{{ d1 }}" as="p" hint-placeholder-count="3"><span style="position:absolute;left:{{ p.x }}%;top:{{ p.y }}%;width:14px;height:14px;margin:-7px;border-radius:50%;background:{{ p.c }}"></span></sc-for></span><span style="position:absolute;left:220px;top:120px;width:74px;height:74px;transform:rotate(14deg);border-radius:12px;background:#f1ece4;box-shadow:6px 8px 0 rgba(0,0,0,.5)">
+  <span aria-hidden="true" style="position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle,#0b0909 30%,transparent 34%) 0 0/4px 4px;-webkit-mask-image:linear-gradient(140deg,transparent 45%,#000);mask-image:linear-gradient(140deg,transparent 45%,#000);opacity:.6"></span>
+  <sc-for list="{{ d2 }}" as="p" hint-placeholder-count="3"><span style="position:absolute;left:{{ p.x }}%;top:{{ p.y }}%;width:14px;height:14px;margin:-7px;border-radius:50%;background:{{ p.c }}"></span></sc-for></span><span style="position:absolute;left:180px;top:230px;width:74px;height:74px;transform:rotate(32deg);border-radius:12px;background:#f1ece4;box-shadow:6px 8px 0 rgba(0,0,0,.5)">
+  <span aria-hidden="true" style="position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle,#0b0909 30%,transparent 34%) 0 0/4px 4px;-webkit-mask-image:linear-gradient(140deg,transparent 45%,#000);mask-image:linear-gradient(140deg,transparent 45%,#000);opacity:.6"></span>
+  <sc-for list="{{ d3 }}" as="p" hint-placeholder-count="3"><span style="position:absolute;left:{{ p.x }}%;top:{{ p.y }}%;width:14px;height:14px;margin:-7px;border-radius:50%;background:{{ p.c }}"></span></sc-for></span>
+    <div class="{{ shk }}" style="position:absolute;left:30px;top:30px;width:360px;height:360px">
+      <div style="position:absolute;inset:0;transform:translateY({{ lift }}px);opacity:{{ cop }};transition:transform .7s cubic-bezier(.3,1.4,.4,1),opacity .5s">
+        <span style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0b0909 34%,transparent 38%) 0 0/5px 5px,#1c1616;box-shadow:inset 0 0 0 16px #0b0909,inset 0 0 0 22px #c8102e,inset 0 0 0 26px #0b0909"></span>
+        <span style="position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;background:#c8102e;display:grid;place-items:center;font-family:'Noto Serif SC';font-weight:900;font-size:64px;color:#0b0909">宝</span>
+        <span style="position:absolute;left:50%;top:-14px;width:46px;height:30px;margin-left:-23px;border-radius:20px 20px 6px 6px;background:#c8102e"></span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:300px;top:650px;display:flex;gap:12px">
+    <button onClick="{{ shake }}" style="padding:12px 26px;background:#0b0909;color:#f1ece4;font-family:'Inter Tight';font-weight:900;font-size:18px;letter-spacing:.2em;box-shadow:6px 6px 0 #c8102e">摇 SHAKE</button>
+    <span style="display:flex;gap:6px;align-items:center"><button onClick="{{ c25 }}" style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#5e0b12 0 54%,#f1ece4 55% 58%,#5e0b12 59% 66%,transparent 67%),repeating-conic-gradient(#f1ece4 0 12deg,#5e0b12 12deg 45deg);box-shadow:0 0 0 {{ r25 }}px #0b0909;font-family:'Archivo Narrow';font-weight:700;font-size:13px;color:#f1ece4">25</button><button onClick="{{ c100 }}" style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#f1ece4 0 54%,#c8102e 55% 58%,#f1ece4 59% 66%,transparent 67%),repeating-conic-gradient(#c8102e 0 12deg,#f1ece4 12deg 45deg);box-shadow:0 0 0 {{ r100 }}px #0b0909;font-family:'Archivo Narrow';font-weight:700;font-size:13px;color:#c8102e">100</button><button onClick="{{ c500 }}" style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#0b0909 0 54%,#ff2433 55% 58%,#0b0909 59% 66%,transparent 67%),repeating-conic-gradient(#ff2433 0 12deg,#0b0909 12deg 45deg);box-shadow:0 0 0 {{ r500 }}px #0b0909;font-family:'Archivo Narrow';font-weight:700;font-size:13px;color:#f1ece4">500</button></span>
+    <span class="flick" style="align-self:center;font-family:'Space Mono';font-size:11px;letter-spacing:.1em;color:#0b0909">{{ hint }}</span>
+  </div>
+
+  <div style="position:absolute;left:730px;top:236px;width:510px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+      <button onClick="{{ pickS }}" style="display:block;text-align:left;padding:10px 14px;box-shadow:inset 0 0 0 {{ wS }}px #f1ece4;background:{{ smBg }};color:#f1ece4"><b style="font-family:'Noto Serif SC';font-size:44px">小</b> <span style="font-family:'Inter Tight';font-weight:900;font-size:18px">SMALL</span><br><span style="font-family:'Space Mono';font-size:10px">4 — 10 · 1 WINS 1</span></button>
+      <button onClick="{{ pickB }}" style="display:block;text-align:left;padding:10px 14px;box-shadow:inset 0 0 0 {{ wB }}px #f1ece4;background:{{ bgBg }};color:#f1ece4"><b style="font-family:'Noto Serif SC';font-size:44px">大</b> <span style="font-family:'Inter Tight';font-weight:900;font-size:18px">BIG</span><br><span style="font-family:'Space Mono';font-size:10px">11 — 17 · 1 WINS 1</span></button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px">
+<sc-for list="{{ totals }}" as="t" hint-placeholder-count="14">
+  <span style="display:grid;place-items:center;height:42px;box-shadow:inset 0 0 0 1px rgba(241,236,228,.45);background:{{ t.bg }};font-family:'Bodoni Moda';font-weight:700;font-size:18px;color:{{ t.fg }}">{{ t.n }}</span>
+</sc-for></div>
+    <p style="margin:12px 0 6px;font-family:'Space Mono';font-size:10px;letter-spacing:.24em;color:#0b0909">TOTAL ÷ 6 → ROOM</p>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+<sc-for list="{{ items }}" as="m" hint-placeholder-count="6">
+  <button onClick="{{ m.pick }}" style="display:block;padding:8px 8px 9px;box-shadow:inset 0 0 0 1px rgba(241,236,228,.45);background:{{ m.bg }};color:{{ m.fg }};text-align:left">
+    <span style="display:block;font-family:'Space Mono';font-size:9px;letter-spacing:.14em">{{ m.rule }}</span>
+    <span style="display:block;font-family:'Inter Tight';font-weight:900;font-size:16px">{{ m.name }}</span>
+  </button>
+</sc-for></div>
+    <div class="{{ popc }}" style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:10px;border-top:3px solid #0b0909">
+      <div><p style="margin:0;font-family:'Space Mono';font-size:10px;letter-spacing:.24em;color:#0b0909">{{ res }}</p>
+        <p style="margin:2px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:40px;line-height:1">{{ cur }}</p></div>
+      <a href="#" style="padding:8px 14px;background:#0b0909;font-family:'Inter Tight';font-weight:900;font-size:13px;letter-spacing:.14em">ENTER →</a>
+    </div>
+  </div>
+  <svg aria-hidden="true" class="flick" viewBox="0 0 100 100" style="position:absolute;left:690px;top:180px;width:30px;height:30px"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z" fill="#f1ece4"/></svg>
+  <div style="position:absolute;right:36px;top:22px;width:236px;padding:10px 14px 10px;background:#0b0909;color:#f1ece4;box-shadow:5px 5px 0 #c8102e;z-index:5">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 01</span><span class="{{ bankfx }}" style="font-family:'Space Mono';font-size:10px;color:#ff2433">{{ delta }}</span></div>
+    <div style="display:flex;align-items:flex-end;gap:12px;margin-top:2px">
+      <p style="margin:0;font-family:'Bodoni Moda';font-size:38px;line-height:1">{{ bankfmt }}</p>
+      <div style="position:relative;flex:1;height:116px;overflow:hidden"><div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:200px;height:116px">
+  <sc-for list="{{ chips }}" as="k" hint-placeholder-count="12">
+    <span class="{{ k.cls }}" style="position:absolute;left:{{ k.x }}px;bottom:{{ k.y }}px;width:44px;height:14px;border-radius:50%/7px;background:repeating-linear-gradient(90deg,{{ k.c }} 0 6px,{{ k.e }} 6px 9px),{{ k.c }};box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.25)"></span>
+  </sc-for>
+  <sc-for list="{{ tlabels }}" as="l" hint-placeholder-count="3">
+    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono';font-size:9px;color:#f1ece4">{{ l.v }}</span>
+  </sc-for>
+</div></div>
+    </div>
+    <div style="margin-top:6px;height:3px;background:rgba(241,236,228,.55)"><div style="height:3px;width:{{ prog }}%;background:#ff2433;transition:width .6s"></div></div>
+    <p style="margin:4px 0 0;font-family:'Space Mono';font-size:9px;letter-spacing:.04em;color:rgba(241,236,228,.55)">{{ nextTxt }}</p>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:#0b0909;color:#ff2433;overflow:hidden;display:flex;align-items:center;font-family:'Archivo Narrow';font-weight:700;font-size:16px;letter-spacing:.02em"><div class="tick"><span style="padding-right:20px">骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ </span><span style="padding-right:20px">骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ 骰宝 · TAKE IT EASY, 宝贝 · 大 BIG · 小 SMALL · NO LIMIT TONIGHT ✦ </span></div></div>
+  <div aria-hidden="true" class="grain" style="background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');mix-blend-mode:multiply;opacity:.9"></div><div aria-hidden="true" class="grain" style="background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27260%27 height=%27260%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');animation-delay:-.3s;opacity:.6"></div><div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:38;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27600%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.008%27 numOctaves=%272%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.35 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');opacity:.45;mix-blend-mode:screen"></div><div aria-hidden="true" class="scan"></div><div aria-hidden="true" class="vhs"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    const b = this.loadBank(); this.setState({ bank: b == null ? 300 : b });
+    this.onS = (e) => { if (!e || e.key === 'baobei_chips_v1') { const v = this.loadBank(); if (v != null) this.setState({ bank: v }); } };
+    try { window.addEventListener('storage', this.onS); } catch (e) {}
+    
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.k); clearTimeout(this.k2); clearInterval(this.c); try { window.removeEventListener('storage', this.onS); } catch (e) {} }
+  loadBank() { try { const v = window.localStorage.getItem('baobei_chips_v1'); return v == null ? null : Math.max(0, parseInt(v, 10) || 0); } catch (e) { return null; } }
+  saveBank(v) { try { window.localStorage.setItem('baobei_chips_v1', String(v)); } catch (e) {} }
+  setBank(v, extra) { const nv = Math.max(0, Math.round(v)); this.saveBank(nv); this.setState(Object.assign({ bank: nv, prevBank: (this.state || {}).bank }, extra || {})); }
+  clk() { const d = new Date((this.state || {}).now || Date.now()); const p = (n) => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  tower(bank, maxCols) {
+    const PAL = [['#0b0909', '#ff2433', '1K'], ['#c8102e', '#f1ece4', '500'], ['#f1ece4', '#c8102e', '100'], ['#5e0b12', '#f1ece4', '25'], ['#3a3434', '#f1ece4', '5']];
+    const n = Math.min(maxCols * 16, Math.ceil(bank / 25)); const out = []; const labels = [];
+    for (let k = 0; k < n; k++) { const ci = Math.floor(k / 16), h = k % 16, p = PAL[(ci + 3) % 5]; out.push({ x: ci * 50, y: h * 7, c: p[0], e: p[1], cls: k >= n - 1 ? 'drop' : '' }); if (h === 0) labels.push({ x: ci * 50, v: p[2] }); }
+    return { chips: out, labels };
+  }
+  stageOf(bank) { const T = [0, 1000, 3000, 7777]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
+  renderVals() {
+    const st = this.state || {};
+    const M = [["PROFILE", "프로필", "자기소개 한 줄 · 두 번째 줄"], ["CHARACTERS", "캐릭터", "캐릭터 소개가 여기에 열려요"], ["ARCHIVE", "아카이브", "글과 그림 기록이 열려요"], ["TIMELINE", "타임라인", "연표가 여기에 열려요"], ["EXTRA", "엑스트라", "위젯 · 배너 · 링크"], ["GUESTBOOK", "방명록", "방문 기록을 남겨주세요"]];
+    const P={1:[[50,50]],2:[[26,26],[74,74]],3:[[24,24],[50,50],[76,76]],4:[[26,26],[74,26],[26,74],[74,74]],5:[[24,24],[76,24],[50,50],[24,76],[76,76]],6:[[27,21],[73,21],[27,50],[73,50],[27,79],[73,79]]}; const pips=(n)=>P[n].map(p=>({x:p[0],y:p[1]}));
+    const bank = st.bank == null ? 300 : st.bank;
+    
+    const tw = this.tower(bank, 4);
+    const NX = [0, 1000, 3000, 7777, 20000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
+    const common = { clock: this.clk(), chips: tw.chips, tlabels: tw.labels, bankfmt: bank.toLocaleString('en-US'),
+      delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
+      bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),
+      prog: Math.min(100, Math.round(bank / nxt * 100)), nextTxt: cur >= 3 ? 'VIP 宝贝 ROOM까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') : 'STAGE 0' + (cur + 2) + '까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') + '칩',
+      locked: bank < 0 && !st.peek, short: Math.max(0, 0 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
+      bailout: () => bank < 25 && this.setBank(bank + 100) };
+    const d = st.d || [2, 4, 6], open = st.open !== false, r = st.r || 0, run = !!st.run, side = st.side || 'B', stake = st.stake || 25;
+    const tot = d[0] + d[1] + d[2], sel = st.sel == null ? tot % 6 : st.sel;
+    const col = (a) => a.map((p) => Object.assign(p, { c: '#c8102e' }));
+    const shake = () => {
+      if (run || bank < stake) return;
+      clearTimeout(this.k); clearTimeout(this.k2);
+      this.setBank(bank - stake, { open: false, run: true, r: r + 1, msg: null });
+      const nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
+      this.k = setTimeout(() => this.setState({ d: nd, sel: null, r: r + 2 }), 700);
+      this.k2 = setTimeout(() => { const t = nd[0] + nd[1] + nd[2], trip = nd[0] === nd[1] && nd[1] === nd[2];
+        const win = !trip && ((side === 'S' && t <= 10) || (side === 'B' && t >= 11)) ? stake * 2 : 0;
+        this.setBank((this.state || {}).bank + win, { open: true, run: false, msg: win ? '+' + stake : (trip ? '豹子 −' + stake : '−' + stake) }); }, 1500);
+    };
+    const totals = []; for (let n = 4; n <= 17; n++) totals.push({ n, bg: open && n === tot ? '#f1ece4' : 'transparent', fg: open && n === tot ? '#c8102e' : '#f1ece4' });
+    const rules = ['TOTAL ≡ 0', 'TOTAL ≡ 1', 'TOTAL ≡ 2', 'TOTAL ≡ 3', 'TOTAL ≡ 4', 'TOTAL ≡ 5'];
+    const items = M.map((m, i) => ({ name: m[0], rule: rules[i], bg: open && i === sel ? '#0b0909' : 'transparent', fg: open && i === sel ? '#ff2433' : '#f1ece4', pick: () => this.setState({ sel: i, r: r + 1 }) }));
+    const v = { d1: col(pips(d[0])), d2: col(pips(d[1])), d3: col(pips(d[2])), shake, shk: run ? 'cup-shake' : '', lift: open ? -250 : 0, cop: open ? 0 : 1,
+      hint: run ? 'SHAKING…' : (bank < stake ? '칩이 모자라요' : (side === 'S' ? '小' : '大') + '에 ' + stake + '칩 · 摇!'), totals, items,
+      pickS: () => !run && this.setState({ side: 'S' }), pickB: () => !run && this.setState({ side: 'B' }), wS: side === 'S' ? 6 : 2, wB: side === 'B' ? 6 : 2,
+      smBg: open && tot <= 10 ? '#0b0909' : 'transparent', bgBg: open && tot >= 11 ? '#0b0909' : 'transparent',
+      res: open ? (d.join(' · ') + ' = ' + tot + (tot <= 10 ? ' · 小 SMALL' : ' · 大 BIG') + (st.msg ? ' · ' + st.msg + ' CHIPS' : '')) : '· · ·', cur: open ? M[sel][0] : '…', popc: r % 2 ? 'pop' : 'popB' };
+    [25, 100, 500].forEach((x) => { v['c' + x] = () => !run && this.setState({ stake: x }); v['r' + x] = stake === x ? 4 : 0; });
+    return Object.assign(common, v);
+  }
+}
+</script>
+</body>
+</html>
