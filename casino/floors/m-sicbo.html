@@ -257,9 +257,9 @@ class Component extends DCLogic {
       clearTimeout(this.k); clearTimeout(this.k2);
       this.setBank(bank - stake, { open: false, run: true, r: r + 1, msg: null });
       let nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
-      // 하우스 보정: 이겼으면 40% 확률로 한 번 더 굴려요 (당첨 약 39%)
+      // 행운 보정: 졌으면 25% 확률로 한 번 더 굴려줘요 (당첨 약 61%)
       const wins = (a) => { const t = a[0] + a[1] + a[2]; return !(a[0] === a[1] && a[1] === a[2]) && ((side === 'S' && t <= 10) || (side === 'B' && t >= 11)); };
-      if (wins(nd) && Math.random() < 0.4) nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
+      if (!wins(nd) && Math.random() < 0.25) nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
       this.k = setTimeout(() => this.setState({ d: nd, sel: null, r: r + 2 }), 700);
       this.k2 = setTimeout(() => { const t = nd[0] + nd[1] + nd[2], trip = nd[0] === nd[1] && nd[1] === nd[2];
         const win = !trip && ((side === 'S' && t <= 10) || (side === 'B' && t >= 11)) ? stake * 2 : 0;

@@ -216,8 +216,8 @@ class Component extends DCLogic {
     const drink = (i) => {
       if (common.locked || drunk[i] || !pot || dead) return;
       const d = Object.assign({}, drunk); d[i] = true;
-      // 하우스 보정: 독 없는 잔도 20% 확률로 독잔이 돼요
-      const hit = i === spiked || Math.random() < 0.2;
+      // 독은 진짜 독잔 하나에만 있어요 (추가 보정 없음)
+      const hit = i === spiked;
       if (hit) this.setState({ drunk: d, last: i, spiked: i, pot: 0, dead: true, r: r + 1 });
       else this.setState({ drunk: d, last: i, pot: pot * 2, r: r + 1 });
     };

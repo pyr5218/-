@@ -229,19 +229,19 @@ class Component extends DCLogic {
       if (sel == null) return this.setState({ sel: k, bad: null });
       if (sel === k) return this.setState({ sel: null });
       if (board[sel] === board[k]) { const g = Object.assign({}, gone); g[sel] = g[k] = true; const done = Object.keys(g).length === 24;
-        this.setBank(bank + 60 + (done ? 600 : 0), { gone: g, sel: null, msg: done ? 'Mahjong, 宝贝.' : F[board[k]][0] + F[board[k]][1] + ' × 2', desc: done ? '+660 · WALL CLEARED' : '+60 CHIPS', r: r + 1 }); }
+        this.setBank(bank + 100 + (done ? 600 : 0), { gone: g, sel: null, msg: done ? 'Mahjong, 宝贝.' : F[board[k]][0] + F[board[k]][1] + ' × 2', desc: done ? '+700 · WALL CLEARED' : '+100 CHIPS', r: r + 1 }); }
       else {
-        // 하우스 보정: 틀리면 30% 확률로 두 패가 다른 패와 자리를 바꿔요
+        // (패 섞기는 꺼 뒀어요. 켜려면 위 0을 0.3 같은 확률로)
         let nb = board, sw = '';
-        if (Math.random() < 0.3) { nb = board.slice(); const left = nb.map((_, j) => j).filter((j) => !gone[j] && j !== sel && j !== k);
+        if (Math.random() < 0) { nb = board.slice(); const left = nb.map((_, j) => j).filter((j) => !gone[j] && j !== sel && j !== k);
           [sel, k].forEach((a) => { if (!left.length) return; const b = left.splice(Math.floor(Math.random() * left.length), 1)[0]; [nb[a], nb[b]] = [nb[b], nb[a]]; }); sw = ' · 패가 섞였어요'; }
-        this.setBank(bank - 50, { board: nb, sel: null, bad: [sel, k], msg: F[board[sel]][0] + ' ≠ ' + F[board[k]][0], desc: '−50 CHIPS' + sw, r: r + 1 });
+        this.setBank(bank - 20, { board: nb, sel: null, bad: [sel, k], msg: F[board[sel]][0] + ' ≠ ' + F[board[k]][0], desc: '−20 CHIPS' + sw, r: r + 1 });
       }
     };
     const tiles = board.map((f, k) => ({ f: F[f][0], sub: F[f][1], c: F[f][2], n: String(k + 1).padStart(2, '0'), op: gone[k] ? 0 : 1, pe: gone[k] ? 'none' : 'auto', y: sel === k ? -8 : 0, ring: sel === k ? 3 : 0,
       red: bad && bad.indexOf(k) >= 0 ? .55 : 0, cls: bad && bad.indexOf(k) >= 0 ? (r % 2 ? 'shake' : 'shakeB') : '', pick: () => pick(k) }));
-    const spin = () => { if (bank < 200 || common.locked) return; this.setBank(bank - 200, { board: shuffle(), gone: {}, sel: null, bad: null, msg: 'Fresh wall.', desc: '−200 · NEW ROUND', r: r + 1 }); };
-    return Object.assign(common, { tiles, spin, btn: '↻ NEW WALL −200', cur: st.msg || 'Find the pairs.', desc: st.desc || '짝 +60 · 틀리면 −50 (가끔 패가 섞여요) · 다 맞추면 +600', popc: r % 2 ? 'pop' : 'popB' });
+    const spin = () => { if (bank < 100 || common.locked) return; this.setBank(bank - 100, { board: shuffle(), gone: {}, sel: null, bad: null, msg: 'Fresh wall.', desc: '−100 · NEW ROUND', r: r + 1 }); };
+    return Object.assign(common, { tiles, spin, btn: '↻ NEW WALL −100', cur: st.msg || 'Find the pairs.', desc: st.desc || '짝 +100 · 틀리면 −20 · 다 맞추면 +600', popc: r % 2 ? 'pop' : 'popB' });
   }
 }
 </script>

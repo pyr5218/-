@@ -259,8 +259,9 @@ class Component extends DCLogic {
       clearTimeout(this.k); clearTimeout(this.k2);
       this.k2 = setTimeout(() => this.setState({ pull: false }), 380);
       const nr = [0, 1, 2].map(() => Math.floor(Math.random() * 6));
-      // 하우스 보정: 안 맞았을 때 12% 확률로 2개 맞춰줘요 (전체 당첨 약 51%)
-      if (nr[0] !== nr[1] && nr[1] !== nr[2] && nr[0] !== nr[2] && Math.random() < 0.12) nr[2] = nr[0];
+      // 행운 보정: 안 맞았을 때 40% 확률로 2개 맞춰줘요 (전체 당첨 약 67%), 가끔 3개짜리 대박도 밀어줘요
+      if (nr[0] !== nr[1] && nr[1] !== nr[2] && nr[0] !== nr[2] && Math.random() < 0.4) nr[2] = nr[0];
+      if (nr[0] === nr[2] && nr[1] !== nr[0] && Math.random() < 0.12) nr[1] = nr[0];
       this.k = setTimeout(() => {
         let win = 0, msg = 'No match.';
         if (nr[0] === nr[1] && nr[1] === nr[2]) { win = bet * X[nr[0]]; msg = 'JACKPOT ×' + X[nr[0]]; }

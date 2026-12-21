@@ -240,8 +240,8 @@ class Component extends DCLogic {
       if (W[s]) return this.setState({ sel: s });
       const ok = sel === pz.a[0] && s === pz.a[1];
       if (ok) { const sv = Object.assign({}, solved); const first = !sv[pi]; sv[pi] = true;
-        this.setBank(bank + (first ? 1500 : 100), { mv: [sel, s], sel: null, solved: sv, msg: 'Checkmate.', sub2: first ? '+1,500 CHIPS' : '+100 · ALREADY SOLVED', r: r + 1 }); }
-      else this.setBank(bank - 800, { sel: null, msg: 'Not mate.', sub2: sel + ' → ' + s + ' · −800', r: r + 1 });
+        this.setBank(bank + (first ? 1500 : 300), { mv: [sel, s], sel: null, solved: sv, msg: 'Checkmate.', sub2: first ? '+1,500 CHIPS' : '+300 · ALREADY SOLVED', r: r + 1 }); }
+      else this.setBank(bank - 200, { sel: null, msg: 'Not mate.', sub2: sel + ' → ' + s + ' · −200', r: r + 1 });
     };
     const sq = []; for (let row = 0; row < 8; row++) for (let col = 0; col < 8; col++) { const s = files[col] + (8 - row); const dark = (row + col) % 2 === 1;
       const w = W[s], b = B[s]; const isTo = mv && mv[1] === s;
