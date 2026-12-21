@@ -9,7 +9,7 @@ body.casino .wclose { position: absolute; top: 8px; right: 10px; z-index: 5; wid
   background: #0b0909; color: #f1ece4; font-size: 24px; line-height: 1; box-shadow: 3px 3px 0 #ff2433; }
 body.casino .wclose:hover { background: #ff2433; color: #0b0909; }
 body.casino .whd { padding: 20px 60px 0 22px; }
-body.casino .whd h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .02em; }
+body.casino .whd h3 { font-family: 'Archivo Narrow','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .02em; }
 
 /* ── 캐릭터 목록: 두 명이 창을 꽉 채워요 ── */
 body.casino .win.w-characters:not(.w-post) { width: min(880px, 94vw, calc((100vh - 140px) * 1.5)); max-height: none; overflow: hidden; background: #0b0909; }
@@ -23,10 +23,10 @@ body.casino .win.w-characters:not(.w-post) { width: min(880px, 94vw, calc((100vh
 .win.w-characters:not(.w-post) .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .win.w-characters:not(.w-post) .card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, transparent 45%, rgba(11,9,9,.85) 100%), radial-gradient(circle, rgba(11,9,9,.35) 30%, transparent 34%) 0 0/4px 4px; mix-blend-mode: normal; }
-.win.w-characters:not(.w-post) .card small { position: absolute; left: 16px; top: 14px; z-index: 2; color: #f1ece4; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: .22em; line-height: 1.5; }
-.win.w-characters:not(.w-post) .card b { position: absolute; left: 16px; right: 16px; bottom: 40px; z-index: 2; font-family: 'Archivo Narrow', sans-serif; font-weight: 700;
+.win.w-characters:not(.w-post) .card small { position: absolute; left: 16px; top: 14px; z-index: 2; color: #f1ece4; font-family: 'Space Mono','Noto Sans KR','Pretendard Variable',monospace; font-weight: 700; font-size: 11px; letter-spacing: .22em; line-height: 1.5; }
+.win.w-characters:not(.w-post) .card b { position: absolute; left: 16px; right: 16px; bottom: 40px; z-index: 2; font-family: 'Archivo Narrow','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif; font-weight: 700;
   font-size: clamp(26px, 4.4vw, 48px); line-height: .95; letter-spacing: -.01em; }
-.win.w-characters:not(.w-post) .card em { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; color: rgba(241,236,228,.85); font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 15px; }
+.win.w-characters:not(.w-post) .card em { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; color: rgba(241,236,228,.85); font-family: 'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR',serif; font-style: italic; font-size: 15px; }
 .win.w-characters:not(.w-post) .card:nth-child(1) b { color: #f1ece4; }
 .win.w-characters:not(.w-post) .card:nth-child(2) b { color: #ff2433; }
 .win.w-characters:not(.w-post) .card:nth-child(2) { box-shadow: inset 3px 0 0 #0b0909; }

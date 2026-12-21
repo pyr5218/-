@@ -10,7 +10,7 @@
   --panel: #ffffff;     /* 창 배경 */
   --accent: #111111;    /* 강조 (선택된 탭 등) */
   --radius: 8px;
-  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
 }
 
 * { box-sizing: border-box; }

@@ -12,19 +12,19 @@ body.casino { margin: 0; position: fixed; inset: 0; overflow: hidden; overscroll
 .stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; overflow: hidden; }
 
 /* 아래 층 버튼 줄 */
-.floorbar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: stretch; background: var(--c-blk); border-top: 2px solid var(--c-red); z-index: 5; font-family: 'Archivo Narrow', 'Noto Sans KR', sans-serif; }
+.floorbar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: stretch; background: var(--c-blk); border-top: 2px solid var(--c-red); z-index: 5; font-family: 'Archivo Narrow','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif; }
 .floorbar button { all: unset; cursor: pointer; }
 .fb-brand { display: flex; align-items: center; padding: 0 18px; color: var(--c-wht); text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: .04em; white-space: nowrap; border-right: 1px solid #2a2222; }
-.fb-brand b { color: var(--c-red); font-family: 'Noto Serif SC', serif; margin-left: 4px; }
+.fb-brand b { color: var(--c-red); font-family: 'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR',serif; margin-left: 4px; }
 .floors { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
 .floors::-webkit-scrollbar { display: none; }
 .floors button { display: flex; align-items: center; gap: 8px; padding: 0 16px; border-right: 1px solid #2a2222; white-space: nowrap; font-size: 13px; letter-spacing: .08em; color: #b9b0a6; }
-.floors button b { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 18px; color: var(--c-wht); }
+.floors button b { font-family: 'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR',serif; font-weight: 900; font-size: 18px; color: var(--c-wht); }
 .floors button:hover { color: var(--c-wht); background: #1a1414; }
 .floors button.on { background: var(--c-red); color: var(--c-blk); }
 .floors button.on b { color: var(--c-blk); }
 .fb-menu { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 20px; background: var(--c-wht); color: var(--c-blk); font-weight: 700; font-size: 14px; letter-spacing: .12em; }
-.fb-menu b { font-family: 'Noto Serif SC', serif; color: var(--c-red); }
+.fb-menu b { font-family: 'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR',serif; color: var(--c-red); }
 
 /* 팝업 창은 서랍·층 버튼보다 위에 */
 body.casino .wlayer { z-index: 20; background: rgba(11, 9, 9, .55); }

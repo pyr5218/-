@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Archivo+Narrow:wght@500;700&family=Archivo+Black&family=Anton&family=Inter+Tight:wght@400;600;800;900&family=Space+Mono:wght@400;700&family=Pinyon+Script&family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 body{margin:0}
 
@@ -84,7 +85,7 @@ a{color:inherit;text-decoration:none}
 @keyframes drop{from{transform:translateY(-60px);opacity:0}}
 .lockfx{animation:lockfx 3.6s steps(1) infinite}
 @keyframes lockfx{0%,100%{transform:none}50%{transform:translateX(-3px)}51%{transform:none}}
-.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
+.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow","Pretendard Variable","Pretendard","Noto Sans KR";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
 .b13:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #ff2433}
 .b13:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #ff2433}
 .b13.alt{background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #0b0909}
@@ -96,7 +97,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </helmet>
 
-<div class="{{ fl }}" style="position:relative;width:1280px;height:800px;overflow:hidden;background:#0b0909;color:#f1ece4;font-family:'Noto Sans KR',sans-serif">
+<div class="{{ fl }}" style="position:relative;width:1280px;height:800px;overflow:hidden;background:#0b0909;color:#f1ece4;font-family:'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
 <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
@@ -107,17 +108,17 @@ a{color:inherit;text-decoration:none}
   <div style="position:absolute;left:250px;top:0;width:780px;height:800px;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'), repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), radial-gradient(ellipse 80% 70% at 50% 40%, #a3121c, #4a080d 120%)"></div>
   <div style="position:absolute;left:1030px;top:0;width:250px;height:800px;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.6%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'),#f1ece4"></div>
 
-  <p style="position:absolute;left:30px;top:24px;margin:0;font-family:'Bodoni Moda';font-weight:500;font-size:40px;letter-spacing:-.03em;color:#c8102e">Last Call</p>
+  <p style="position:absolute;left:30px;top:24px;margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:500;font-size:40px;letter-spacing:-.03em;color:#c8102e">Last Call</p>
   <div style="position:absolute;left:30px;top:96px;width:200px;font-size:12px;line-height:1.6;color:rgba(241,236,228,.8)">
-    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">HOUSE RULES BY</p><p style="margin:2px 0 12px">딜러 (MY HOMEPAGE)</p>
-    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">BUY-IN</p><p style="margin:2px 0 12px">한 판 200칩 · 6잔 중 1잔에 독</p>
-    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">HOW TO PLAY</p><p style="margin:2px 0 0">BUY-IN으로 판을 열고 잔을 골라요.<br>깨끗한 잔마다 판돈 ×2,<br>원할 때 CASH OUT.<br>독이 든 잔이면 판돈은 하우스로.</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">HOUSE RULES BY</p><p style="margin:2px 0 12px">딜러 (MY HOMEPAGE)</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">BUY-IN</p><p style="margin:2px 0 12px">한 판 200칩 · 6잔 중 1잔에 독</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">HOW TO PLAY</p><p style="margin:2px 0 0">BUY-IN으로 판을 열고 잔을 골라요.<br>깨끗한 잔마다 판돈 ×2,<br>원할 때 CASH OUT.<br>독이 든 잔이면 판돈은 하우스로.</p>
   </div>
-  <p class="glitch on-dark rgb" data-t="05" style="position:absolute;left:24px;bottom:-30px;margin:0;font-family:'Bodoni Moda';font-size:230px;line-height:1;color:#c8102e">05</p>
+  <p class="glitch on-dark rgb" data-t="05" style="position:absolute;left:24px;bottom:-30px;margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:230px;line-height:1;color:#c8102e">05</p>
 
   <div style="position:absolute;left:250px;top:20px;width:780px;text-align:center">
-    <span class="glitch on-dark rgb" data-t="Take it easy," style="margin:0 auto;font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-size:84px;letter-spacing:-.04em;color:#0b0909;--g1:#f1ece4">Take it easy,</span>
-    <span class="glitch slice" data-t="宝贝" style="margin:-10px auto 0;font-family:'Noto Serif SC';font-weight:900;font-size:100px;line-height:1;color:#f1ece4;--g1:#0b0909">宝贝</span>
+    <span class="glitch on-dark rgb" data-t="Take it easy," style="margin:0 auto;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-weight:500;font-size:84px;letter-spacing:-.04em;color:#0b0909;--g1:#f1ece4">Take it easy,</span>
+    <span class="glitch slice" data-t="宝贝" style="margin:-10px auto 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:100px;line-height:1;color:#f1ece4;--g1:#0b0909">宝贝</span>
   </div>
   <div style="position:absolute;left:286px;top:300px;display:flex;gap:8px">
 <sc-for list="{{ gl }}" as="g" hint-placeholder-count="6">
@@ -126,48 +127,48 @@ a{color:inherit;text-decoration:none}
     <span style="position:absolute;left:0;right:0;top:0;bottom:22px;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75);background:rgba(241,236,228,.05)"></span>
     <span style="position:absolute;left:12%;right:12%;bottom:0;height:30px;background:rgba(241,236,228,.3);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75)"></span>
     <span aria-hidden="true" style="position:absolute;left:14px;top:20px;width:8px;height:200px;background:radial-gradient(circle,rgba(241,236,228,.7) 34%,transparent 38%) 0 0/4px 4px"></span>
-    <span style="position:absolute;left:0;right:0;top:-30px;text-align:center;font-family:'Bodoni Moda';font-size:22px;color:{{ g.nc }}">{{ g.n }}</span>
-    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}">{{ g.label }}</span>
+    <span style="position:absolute;left:0;right:0;top:-30px;text-align:center;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:22px;color:{{ g.nc }}">{{ g.n }}</span>
+    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}">{{ g.label }}</span>
   </button>
 </sc-for></div>
   <div class="{{ popc }}" style="position:absolute;left:250px;width:780px;top:690px;text-align:center">
-    <p style="margin:0;font-family:'Inter Tight';font-weight:900;font-size:13px;letter-spacing:.3em;color:#0b0909">{{ verdict }}</p>
-    <p style="margin:4px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:30px;color:#f1ece4">{{ cur }} <a href="#" style="font-family:'Inter Tight';font-style:normal;font-weight:800;font-size:13px;letter-spacing:.14em;color:#0b0909;border-bottom:2px solid #0b0909">ENTER →</a></p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:13px;letter-spacing:.3em;color:#0b0909">{{ verdict }}</p>
+    <p style="margin:4px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:30px;color:#f1ece4">{{ cur }} <a href="#" style="font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-style:normal;font-weight:800;font-size:13px;letter-spacing:.14em;color:#0b0909;border-bottom:2px solid #0b0909">ENTER →</a></p>
   </div>
-  <button onClick="{{ refill }}" style="position:absolute;left:880px;top:256px;padding:6px 12px;background:#0b0909;color:#f1ece4;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.14em">BUY-IN 200 ↻</button>
-  <button onClick="{{ cash }}" style="position:absolute;left:740px;top:256px;padding:6px 12px;background:#ff2433;color:#f1ece4;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.14em;opacity:{{ cashOp }}">CASH OUT {{ pot }} ↗</button>
+  <button onClick="{{ refill }}" style="position:absolute;left:880px;top:256px;padding:6px 12px;background:#0b0909;color:#f1ece4;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.14em">BUY-IN 200 ↻</button>
+  <button onClick="{{ cash }}" style="position:absolute;left:740px;top:256px;padding:6px 12px;background:#ff2433;color:#f1ece4;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.14em;opacity:{{ cashOp }}">CASH OUT {{ pot }} ↗</button>
 
-  <p style="position:absolute;right:26px;top:24px;margin:0;font-family:'Bodoni Moda';font-weight:500;font-size:40px;letter-spacing:-.03em;color:#c8102e">Heaven</p>
+  <p style="position:absolute;right:26px;top:24px;margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:500;font-size:40px;letter-spacing:-.03em;color:#c8102e">Heaven</p>
   <div style="position:absolute;right:26px;top:96px;width:200px;text-align:right;font-size:12px;line-height:1.6;color:#0b0909">
-    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">TONIGHT</p><p style="margin:2px 0 12px">{{ clock }}</p>
-    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">GLASSES LEFT</p><p style="margin:2px 0 12px;font-family:'Bodoni Moda';font-size:28px">{{ left }} / 6</p>
-    <p style="margin:0;font-family:'Inter Tight';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">POT ON THE BAR</p><p style="margin:2px 0 0;font-family:'Bodoni Moda';font-size:34px">{{ pot }}</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">TONIGHT</p><p style="margin:2px 0 12px">{{ clock }}</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">GLASSES LEFT</p><p style="margin:2px 0 12px;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:28px">{{ left }} / 6</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:10px;letter-spacing:.2em;color:#c8102e">POT ON THE BAR</p><p style="margin:2px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:34px">{{ pot }}</p>
   </div>
-  <p class="glitch rgb" data-t="06" style="position:absolute;right:20px;bottom:-30px;margin:0;font-family:'Bodoni Moda';font-size:230px;line-height:1;color:#c8102e">06</p>
+  <p class="glitch rgb" data-t="06" style="position:absolute;right:20px;bottom:-30px;margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:230px;line-height:1;color:#c8102e">06</p>
   <div style="position:absolute;left:1036px;top:392px;width:236px;padding:10px 14px 10px;background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #c8102e;z-index:5">
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 02</span><span class="{{ bankfx }}" style="font-family:'Space Mono';font-size:10px;color:#ff2433">{{ delta }}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 02</span><span class="{{ bankfx }}" style="font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:10px;color:#ff2433">{{ delta }}</span></div>
     <div style="display:flex;align-items:flex-end;gap:12px;margin-top:2px">
-      <p style="margin:0;font-family:'Bodoni Moda';font-size:38px;line-height:1">{{ bankfmt }}</p>
+      <p style="margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:38px;line-height:1">{{ bankfmt }}</p>
       <div style="position:relative;flex:1;height:116px;overflow:hidden"><div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:200px;height:116px">
   <sc-for list="{{ chips }}" as="k" hint-placeholder-count="12">
     <span class="{{ k.cls }}" style="position:absolute;left:{{ k.x }}px;bottom:{{ k.y }}px;width:44px;height:14px;border-radius:50%/7px;background:repeating-linear-gradient(90deg,{{ k.c }} 0 6px,{{ k.e }} 6px 9px),{{ k.c }};box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.25)"></span>
   </sc-for>
   <sc-for list="{{ tlabels }}" as="l" hint-placeholder-count="3">
-    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono';font-size:9px;color:#f1ece4">{{ l.v }}</span>
+    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;color:#f1ece4">{{ l.v }}</span>
   </sc-for>
 </div></div>
     </div>
     <div style="margin-top:6px;height:3px;background:rgba(11,9,9,.55)"><div style="height:3px;width:{{ prog }}%;background:#ff2433;transition:width .6s"></div></div>
-    <p style="margin:4px 0 0;font-family:'Space Mono';font-size:9px;letter-spacing:.04em;color:rgba(11,9,9,.55)">{{ nextTxt }}</p>
+    <p style="margin:4px 0 0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.04em;color:rgba(11,9,9,.55)">{{ nextTxt }}</p>
   </div>
   
 <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
   <div style="position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(11,9,9,.58)">
     <div class="lockfx" style="text-align:center;color:#f1ece4">
-      <p style="margin:0;font-family:'Space Mono';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
-      <p style="margin:8px 0 0;font-family:'Noto Serif SC';font-weight:900;font-size:120px;line-height:1">撲克</p>
-      <p style="margin:6px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:30px">Bring 1,000 chips, 宝贝.</p>
-      <p style="margin:6px 0 18px;font-family:'Space Mono';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
+      <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
+      <p style="margin:8px 0 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:120px;line-height:1">撲克</p>
+      <p style="margin:6px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:30px">Bring 1,000 chips, 宝贝.</p>
+      <p style="margin:6px 0 18px;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
       <button onClick="{{ peek }}" class="b13 alt">구경만 하기 (PREVIEW)</button>
     </div>
   </div>

@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Archivo+Narrow:wght@500;700&family=Archivo+Black&family=Anton&family=Inter+Tight:wght@400;600;800;900&family=Space+Mono:wght@400;700&family=Pinyon+Script&family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 body{margin:0}
 
@@ -84,7 +85,7 @@ a{color:inherit;text-decoration:none}
 @keyframes drop{from{transform:translateY(-60px);opacity:0}}
 .lockfx{animation:lockfx 3.6s steps(1) infinite}
 @keyframes lockfx{0%,100%{transform:none}50%{transform:translateX(-3px)}51%{transform:none}}
-.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
+.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow","Pretendard Variable","Pretendard","Noto Sans KR";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
 .b13:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #ff2433}
 .b13:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #ff2433}
 .b13.alt{background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #0b0909}
@@ -103,7 +104,7 @@ a{color:inherit;text-decoration:none}
 .shimmer{animation:shim 3s steps(1) infinite}
 @keyframes shim{0%,100%{opacity:1}50%{opacity:.55}51%{opacity:1}}
 .ballspin{transition:transform 3.2s cubic-bezier(.12,.75,.18,1)}
-.btn12{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border:1px solid rgba(236,230,220,.55);font-family:"Inter Tight";font-weight:600;font-size:12px;letter-spacing:.28em;color:#ece6dc;transition:background .2s,color .2s,border-color .2s}
+.btn12{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border:1px solid rgba(236,230,220,.55);font-family:"Inter Tight","Pretendard Variable","Pretendard","Noto Sans KR";font-weight:600;font-size:12px;letter-spacing:.28em;color:#ece6dc;transition:background .2s,color .2s,border-color .2s}
 .btn12:hover{background:#ece6dc;color:#0d0c0c}
 .btn12.hot{background:#d71f2b;border-color:#d71f2b}
 .btn12.hot:hover{background:#ece6dc;border-color:#ece6dc;color:#0d0c0c}
@@ -113,7 +114,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </helmet>
 
-<div class="{{ fl }}" style="position:relative;width:390px;height:796px;overflow:hidden;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'), repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), radial-gradient(ellipse 80% 70% at 50% 40%, #a3121c, #4a080d 120%);color:#f1ece4;font-family:'Noto Sans KR',sans-serif">
+<div class="{{ fl }}" style="position:relative;width:390px;height:796px;overflow:hidden;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'), repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), radial-gradient(ellipse 80% 70% at 50% 40%, #a3121c, #4a080d 120%);color:#f1ece4;font-family:'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
 <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
@@ -124,34 +125,34 @@ a{color:inherit;text-decoration:none}
   
   <div style="position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start">
     <div style="line-height:.82">
-      <p class="glitch on-dark rgb" data-t="Take it easy," style="margin:0;font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-size:34px;letter-spacing:-.04em;color:#f1ece4;--g1:#0b0909">Take it easy,</p>
-      <p class="glitch slice" data-t="宝贝" style="margin:4px 0 0 26px;font-family:'Noto Serif SC';font-weight:900;font-size:40px;color:#0b0909;--g1:#f1ece4">宝贝</p>
+      <p class="glitch on-dark rgb" data-t="Take it easy," style="margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-weight:500;font-size:34px;letter-spacing:-.04em;color:#f1ece4;--g1:#0b0909">Take it easy,</p>
+      <p class="glitch slice" data-t="宝贝" style="margin:4px 0 0 26px;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:40px;color:#0b0909;--g1:#f1ece4">宝贝</p>
     </div>
     <div style="text-align:right">
-      <p style="margin:0;font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#0b0909">STAGE 02 / 04</p>
-      <p style="margin:1px 0 0;font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#0b0909">{{ clock }}</p>
-      <p style="margin:4px 0 0;font-family:'Noto Serif SC';font-weight:900;font-size:30px;line-height:1;color:#0b0909">毒酒</p>
-      <p style="margin:2px 0 0;font-family:'Archivo Narrow';font-weight:700;font-size:14px;letter-spacing:.06em;color:#f1ece4">LAST CALL</p>
+      <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.22em;color:#0b0909">STAGE 02 / 04</p>
+      <p style="margin:1px 0 0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.22em;color:#0b0909">{{ clock }}</p>
+      <p style="margin:4px 0 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:30px;line-height:1;color:#0b0909">毒酒</p>
+      <p style="margin:2px 0 0;font-family:'Archivo Narrow','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:700;font-size:14px;letter-spacing:.06em;color:#f1ece4">LAST CALL</p>
     </div>
   </div>
   <div style="position:absolute;left:12px;right:12px;top:134px;height:66px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#0b0909;color:#f1ece4;z-index:5">
-    <div><p style="margin:0;font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 02 <span class="{{ bankfx }}" style="display:inline-block">{{ delta }}</span></p>
-      <p style="margin:0;font-family:'Bodoni Moda';font-size:32px;line-height:1">{{ bankfmt }}</p></div>
+    <div><p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 02 <span class="{{ bankfx }}" style="display:inline-block">{{ delta }}</span></p>
+      <p style="margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:32px;line-height:1">{{ bankfmt }}</p></div>
     <div style="position:relative;width:100px;height:56px;overflow:hidden"><div style="position:absolute;left:0;bottom:0;width:200px;height:116px;transform:scale(.48);transform-origin:0 100%"><div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:200px;height:116px">
   <sc-for list="{{ chips }}" as="k" hint-placeholder-count="12">
     <span class="{{ k.cls }}" style="position:absolute;left:{{ k.x }}px;bottom:{{ k.y }}px;width:44px;height:14px;border-radius:50%/7px;background:repeating-linear-gradient(90deg,{{ k.c }} 0 6px,{{ k.e }} 6px 9px),{{ k.c }};box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.25)"></span>
   </sc-for>
   <sc-for list="{{ tlabels }}" as="l" hint-placeholder-count="3">
-    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono';font-size:9px;color:#f1ece4">{{ l.v }}</span>
+    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;color:#f1ece4">{{ l.v }}</span>
   </sc-for>
 </div></div></div>
     <div style="flex:1;min-width:0"><div style="height:3px;background:rgba(241,236,228,.55)"><div style="height:3px;width:{{ prog }}%;background:#ff2433;transition:width .6s"></div></div>
-      <p style="margin:5px 0 0;font-family:'Space Mono';font-size:9px;color:rgba(241,236,228,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextTxt }}</p></div>
+      <p style="margin:5px 0 0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;color:rgba(241,236,228,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextTxt }}</p></div>
   </div>
   <div style="position:absolute;left:12px;right:12px;top:214px;display:flex;justify-content:space-between;align-items:flex-end;color:#f1ece4">
-    <div><p style="margin:0;font-family:'Space Mono';font-size:9px;letter-spacing:.24em;color:#0b0909">THE POT</p>
-      <p style="margin:0;font-family:'Bodoni Moda';font-size:48px;line-height:1">{{ pot }}</p></div>
-    <p style="margin:0;text-align:right;font-family:'Space Mono';font-size:9px;letter-spacing:.18em;color:#0b0909">{{ left }}</p>
+    <div><p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.24em;color:#0b0909">THE POT</p>
+      <p style="margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:48px;line-height:1">{{ pot }}</p></div>
+    <p style="margin:0;text-align:right;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.18em;color:#0b0909">{{ left }}</p>
   </div>
   <div style="position:absolute;left:0;right:0;top:288px;height:250px;background:#0b0909"></div>
   <div style="position:absolute;left:14px;top:312px"><div style="position:relative;width:362px;height:188px;"><div style="position:absolute;left:0;top:0;width:712px;height:370px;transform:scale(0.508);transform-origin:0 0"><div style="display:flex;gap:8px;padding:34px 0 36px">
@@ -161,27 +162,27 @@ a{color:inherit;text-decoration:none}
     <span style="position:absolute;left:0;right:0;top:0;bottom:22px;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75);background:rgba(241,236,228,.05)"></span>
     <span style="position:absolute;left:12%;right:12%;bottom:0;height:30px;background:rgba(241,236,228,.3);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75)"></span>
     <span aria-hidden="true" style="position:absolute;left:14px;top:20px;width:8px;height:200px;background:radial-gradient(circle,rgba(241,236,228,.7) 34%,transparent 38%) 0 0/4px 4px"></span>
-    <span style="position:absolute;left:0;right:0;top:-30px;text-align:center;font-family:'Bodoni Moda';font-size:22px;color:{{ g.nc }}">{{ g.n }}</span>
-    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}">{{ g.label }}</span>
+    <span style="position:absolute;left:0;right:0;top:-30px;text-align:center;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:22px;color:{{ g.nc }}">{{ g.n }}</span>
+    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}">{{ g.label }}</span>
   </button>
 </sc-for></div></div></div></div>
   <div class="{{ popc }}" style="position:absolute;left:16px;right:16px;top:560px;color:#f1ece4">
-    <p style="margin:0;font-family:'Space Mono';font-size:9px;letter-spacing:.2em;color:#0b0909">{{ verdict }}</p>
-    <p style="margin:4px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:32px;line-height:1.05">{{ cur }}</p>
+    <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.2em;color:#0b0909">{{ verdict }}</p>
+    <p style="margin:4px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:32px;line-height:1.05">{{ cur }}</p>
   </div>
   <div style="position:absolute;left:16px;right:16px;top:660px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
     <button onClick="{{ refill }}" class="b13 alt">BUY-IN 200</button>
     <button onClick="{{ cash }}" class="b13" style="opacity:{{ cashOp }}">CASH OUT</button>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:0px;height:28px;background:#0b0909;color:#ff2433;overflow:hidden;display:flex;align-items:center;font-family:'Archivo Narrow';font-weight:700;font-size:14px;letter-spacing:.02em"><div class="tick"><span style="padding-right:20px">LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ </span><span style="padding-right:20px">LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ </span></div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0px;height:28px;background:#0b0909;color:#ff2433;overflow:hidden;display:flex;align-items:center;font-family:'Archivo Narrow','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:700;font-size:14px;letter-spacing:.02em"><div class="tick"><span style="padding-right:20px">LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ </span><span style="padding-right:20px">LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ LAST CALL · ONE OF THESE IS SPIKED · CASH OUT ANYTIME ✦ </span></div></div>
   
 <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
   <div style="position:absolute;left:0;right:0;top:0;bottom:0px;z-index:30;display:grid;place-items:center;background:rgba(11,9,9,.58)">
     <div class="lockfx" style="text-align:center;color:#f1ece4">
-      <p style="margin:0;font-family:'Space Mono';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
-      <p style="margin:8px 0 0;font-family:'Noto Serif SC';font-weight:900;font-size:96px;line-height:1">撲克</p>
-      <p style="margin:6px 0 0;font-family:'Bodoni Moda';font-style:italic;font-size:24px">Bring 1,000 chips, 宝贝.</p>
-      <p style="margin:6px 0 18px;font-family:'Space Mono';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
+      <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
+      <p style="margin:8px 0 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:96px;line-height:1">撲克</p>
+      <p style="margin:6px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:24px">Bring 1,000 chips, 宝贝.</p>
+      <p style="margin:6px 0 18px;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
       <button onClick="{{ peek }}" class="b13 alt">구경만 하기 (PREVIEW)</button>
     </div>
   </div>
