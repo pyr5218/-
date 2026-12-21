@@ -22,8 +22,6 @@ window.SITE_CONFIG = {
     profile: 'Info',
     characters: 'Characters',
     diary: 'Log',
-    cat1: '카테고리 1',
-    cat2: '카테고리 2',
     gallery: 'Gallery',
     timeline: 'Timeline',
     banner: 'Banner',
@@ -32,11 +30,10 @@ window.SITE_CONFIG = {
   },
 
   // 첫 화면 메뉴 순서. sub가 있으면 누를 때 하위 메뉴가 펼쳐져요.
-  // 쓸 수 있는 key: profile, characters, diary, cat1, cat2, gallery, timeline, banner, guest, widget
+  // 쓸 수 있는 key: profile, characters, diary, gallery, timeline, banner, guest, widget
   menu: [
-    { key: 'profile' },
     { key: 'characters' },
-    { key: 'archive', title: 'Archive', sub: ['diary', 'cat1', 'cat2', 'gallery'] },
+    { key: 'archive', title: 'Archive', sub: ['diary', 'gallery'] },
     { key: 'timeline' },
     { key: 'extra', title: 'Extra', sub: ['widget', 'banner', 'guest'] }
   ],

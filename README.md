@@ -58,7 +58,7 @@
 1. `data/diary.json`에 `{ "id": "글제목", "label": "글제목" }`를 맨 위에 추가해요.
 2. `posts/diary/글제목.html` 파일을 만들고 본문을 HTML로 써요.
 
-카테고리 1·2도 같은 형식으로 `data/cat1.json`, `posts/cat1/` (2는 `cat2`)에 넣어요. 갤러리는 `{ "id": "image-02", "thumbLabel": "IMAGE 02", "thumb": "img/사진.jpg", "group": "A" }` 형식이에요.
+갤러리는 `{ "id": "image-02", "thumbLabel": "IMAGE 02", "thumb": "img/사진.jpg", "group": "A" }` 형식이에요.
 
 ## 위젯 넣기
 

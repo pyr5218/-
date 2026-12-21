@@ -8,8 +8,8 @@
 (function () {
   var C = window.SITE_CONFIG || {};
   var L = C.labels || {};
-  var CATS = ['characters', 'diary', 'cat1', 'cat2', 'gallery', 'banners', 'timeline'];
-  var POST_CATS = { characters: 1, diary: 1, cat1: 1, cat2: 1, gallery: 1 };
+  var CATS = ['characters', 'diary', 'gallery', 'banners', 'timeline'];
+  var POST_CATS = { characters: 1, diary: 1, gallery: 1 };
   var D = {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -155,7 +155,7 @@
     return '<nav class="pager"><button ' + attr + '="' + (pg - 1) + '"' + (pg ? '' : ' disabled') + '>← prev</button><span>' + (pg + 1) + ' / ' + pages + '</span><button ' + attr + '="' + (pg + 1) + '"' + (pg < pages - 1 ? '' : ' disabled') + '>next →</button></nav>';
   }
 
-  // 글 목록 (diary / cat1 / cat2)
+  // 글 목록 (diary)
   function listView(k, pg) {
     var all = D[k] || [], per = C.perPage || 12, pages = Math.max(1, Math.ceil(all.length / per));
     pg = Math.max(0, Math.min(pg, pages - 1));
@@ -212,7 +212,7 @@
     markMenu(cat);
     setHead('');
     var back = '<button class="back" data-back>← ' + esc(title(cat)) + '</button>';
-    var head = back + (cat === 'diary' || cat === 'cat1' || cat === 'cat2' ? '<h2 class="ptitle">' + esc(label(it)) + '</h2>' : ''); // 다른 카테고리 글은 본문 안에 제목 틀이 이미 있어요
+    var head = back + (cat === 'diary' ? '<h2 class="ptitle">' + esc(label(it)) + '</h2>' : ''); // 다른 카테고리 글은 본문 안에 제목 틀이 이미 있어요
     var foot = cat === 'characters' ? '' : '<nav class="pn">' +
       (list[i + 1] ? '<button data-go="' + esc(list[i + 1].id) + '"><small>이전 글</small>' + esc(label(list[i + 1])) + '</button>' : '<span></span>') +
       (list[i - 1] ? '<button data-go="' + esc(list[i - 1].id) + '"><small>다음 글</small>' + esc(label(list[i - 1])) + '</button>' : '<span></span>') + '</nav>';

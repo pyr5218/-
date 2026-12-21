@@ -135,7 +135,7 @@ a{color:inherit;text-decoration:none}
   <div style="position:absolute;left:616px;top:262px;width:350px">
     <p style="margin:0 0 10px;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-weight:700;font-size:11px;letter-spacing:.24em">INDEX — 카테고리</p>
     
-    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
       <div style="margin-bottom:9px">
         <button onClick="{{ r.click }}" class="hov" style="display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:8px 14px;background:{{ r.bg }};color:{{ r.fg }};box-shadow:5px 5px 0 {{ r.sh }},inset 0 0 0 2px #0b0909;--hr:-1deg">
           <span style="font-family:'Anton','Pretendard Variable','Pretendard','Noto Sans KR';font-size:30px;line-height:1">{{ r.n }}</span>
@@ -210,8 +210,8 @@ class Component extends DCLogic {
       bailout: () => bank < 25 && this.setBank(bank + 100) };
     // 내용은 config.js(SITE_CONFIG)에서 와요. 시안 미리보기에선 아래 기본값이 보여요.
     const C = window.SITE_CONFIG || {}, D = window.SITE_DATA || {};
-    const L = Object.assign({ profile: 'Profile', characters: 'Characters', diary: 'Log', cat1: '카테고리 1', cat2: '카테고리 2', gallery: 'Gallery', timeline: 'Timeline', banner: 'Banner', guest: 'Guestbook', widget: 'Widget' }, C.labels || {});
-    const MENU = C.menu || [{ key: 'profile' }, { key: 'characters' }, { key: 'archive', title: 'Archive', sub: ['diary', 'cat1', 'cat2', 'gallery'] }, { key: 'timeline' }, { key: 'extra', title: 'Extra', sub: ['widget', 'banner', 'guest'] }];
+    const L = Object.assign({ profile: 'Profile', characters: 'Characters', diary: 'Log', gallery: 'Gallery', timeline: 'Timeline', banner: 'Banner', guest: 'Guestbook', widget: 'Widget' }, C.labels || {});
+    const MENU = C.menu || [{ key: 'characters' }, { key: 'archive', title: 'Archive', sub: ['diary', 'gallery'] }, { key: 'timeline' }, { key: 'extra', title: 'Extra', sub: ['widget', 'banner', 'guest'] }];
     const H = C.home || {}, P = C.profile || { name: 'OWNER', lines: ['자기소개 한 줄', '두 번째 줄', '세 번째 줄'], notice: ['공지사항을 여기에 적어요.'] };
     const plain = (s) => String(s == null ? '' : s).replace(/<[^>]*>/g, '');
     const cnt = (k) => { if (k === 'banner') return (D.banners || []).length; if (k === 'widget') return (C.widgets || []).length; if (k === 'guest' || k === 'profile') return ''; return D[k] ? D[k].length : ''; };
