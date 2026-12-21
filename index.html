@@ -8,14 +8,20 @@
 <title>HOMEPAGE</title>
 <!-- <link rel="icon" type="image/png" href="img/favicon.png"> -->
 <link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="theme.js"></script>
 </head>
 <body>
 
 <header class="head">
   <a href="/" id="brand">HOMEPAGE</a>
   <nav class="adm" id="adm" hidden aria-label="관리">
-    <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button>
+    <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button><button data-adm="settings">SETTINGS</button>
   </nav>
+  <div class="hbtns">
+    <button id="searchBtn" aria-label="검색" title="검색">⌕</button>
+    <button id="modeBtn" aria-label="밝게·어둡게 바꾸기" title="밝게·어둡게" hidden>☾</button>
+  </div>
 </header>
 
 <main class="home">
@@ -51,7 +57,6 @@
   </section>
 </div>
 
-<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

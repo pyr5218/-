@@ -116,6 +116,9 @@
   <label for="title">제목</label>
   <input type="text" id="title" placeholder="예: 사진 1">
 
+  <label for="tags">태그 (선택, 쉼표로 나눠요 — 검색에 쓰여요)</label>
+  <input type="text" id="tags" placeholder="예: 풍경, 낙서">
+
   <label for="group">갤러리 구분</label>
   <select id="group"></select>
   <script>(function(){var s=document.currentScript.previousElementSibling;(SITE_CONFIG.galleryGroups||[["A","전체"]]).forEach(function(g){var o=document.createElement("option");o.value=g[0];o.textContent=g[1];s.appendChild(o);});})();</script>
@@ -138,6 +141,8 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
 const tokenInput = document.getElementById("token");
 const photoInput = document.getElementById("photo");
 const titleInput = document.getElementById("title");
+const tagsInput = document.getElementById("tags");
+const parseTags = s => [...new Set(String(s || "").split(/[,#\n]/).map(t => t.trim()).filter(Boolean))].slice(0, 20);
 const groupSelect = document.getElementById("group");
 const blurCheck = document.getElementById("blur-check");
 const uploadBtn = document.getElementById("upload-btn");
@@ -333,6 +338,7 @@ ${imgPaths.map(p => `  <img class="gallery-photo" src="${p}" alt="${safeTitle}" 
       entry.thumb = stillPath; entry.thumbOf = imgPaths[0];
     }
     if (blur) entry.blur = true;
+    const tags = parseTags(tagsInput.value); if (tags.length) entry.tags = tags;
     gallery.unshift(entry);
     const newJsonText = JSON.stringify(gallery, null, 2) + "\n";
     await putFile("data/gallery.json", utf8ToBase64(newJsonText), `Add ${id} to gallery.json`, jsonFile.sha);
@@ -343,6 +349,7 @@ ${imgPaths.map(p => `  <img class="gallery-photo" src="${p}" alt="${safeTitle}" 
     picked.forEach(p => URL.revokeObjectURL(p.url)); picked = []; renderPicked();
     titleInput.value = "";
     blurCheck.checked = false;
+    tagsInput.value = "";
   } catch (err) {
     setStatus(err.message, "error");
   } finally {

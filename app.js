@@ -15,7 +15,15 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function label(it) { return it.label || it.name || it.thumbLabel || it.id; }
-  function title(k) { return L[k] || k; }
+  function title(k) { return L[k] || (k === 'search' ? 'Search' : k); }
+  function tagsOf(it) { return Array.isArray(it.tags) ? it.tags : []; }
+  // 제목·이름·한 줄 소개·태그 안에서 찾아요 (글 본문은 찾지 않아요)
+  function hit(it, q, tag) {
+    if (tag && tagsOf(it).indexOf(tag) < 0) return false;
+    if (!q) return true;
+    var t = [label(it), it.name, it.blurb, tagsOf(it).join(' ')].join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (w) { return !w || t.indexOf(w) >= 0; });
+  }
 
   document.title = C.title || document.title;
   $('brand').textContent = C.title || 'HOMEPAGE';
@@ -86,7 +94,7 @@
       if (sheet.classList.contains('open')) { sheet.classList.remove('open'); cur = null; }
       return;
     }
-    if (parts[0] === 'admin') return openAdmin('post', true);
+    if (parts[0] === 'admin') return openAdmin(['post', 'edit', 'upload', 'banner', 'settings'].indexOf(parts[1]) >= 0 ? parts[1] : 'post', true);
     if (parts[1] && POST_CATS[parts[0]]) return openPost(parts[0], parts[1], true);
     open(parts[0], { noNav: true });
   }
@@ -99,9 +107,14 @@
     if (k === 'guest' || k === 'profile') return '';
     return (D[k] || []).length;
   }
+  // GitHub Pages에는 방명록 서버가 없어서 방명록 메뉴를 빼요
+  var GH_PAGES = C.host === 'github';
+  function shown(k) { return !(GH_PAGES && k === 'guest'); }
   function buildMenu() {
     var ix = $('index');
-    (C.menu || []).forEach(function (m, i) {
+    (C.menu || []).map(function (m) { return m.sub ? Object.assign({}, m, { sub: m.sub.filter(shown) }) : m; })
+      .filter(function (m) { return m.sub ? m.sub.length : shown(m.key); })
+      .forEach(function (m, i) {
       var li = document.createElement('li'), b = document.createElement('button');
       var n = m.sub ? m.sub.length : count(m.key);
       b.innerHTML = '<i>' + String(i).padStart(2, '0') + '</i><span>' + esc(m.title || title(m.key)) + '</span>' + (n !== '' ? '<sup>(' + n + ')</sup>' : '');
@@ -141,6 +154,7 @@
     else if (k === 'widget') widgetView(0);
     else if (k === 'gallery') galleryView(0, C.galleryGroups && C.galleryGroups[0] ? C.galleryGroups[0][0] : 'A');
     else if (k === 'characters') charactersView();
+    else if (k === 'search') searchView(o.q || '');
     else if (POST_CATS[k]) listView(k, 0);
     else { setHead(''); render('<p class="empty">없는 페이지예요.</p>'); }
     if (!sheet.classList.contains('open')) show();
@@ -153,16 +167,59 @@
     return '<nav class="pager"><button ' + attr + '="' + (pg - 1) + '"' + (pg ? '' : ' disabled') + '>← prev</button><span>' + (pg + 1) + ' / ' + pages + '</span><button ' + attr + '="' + (pg + 1) + '"' + (pg < pages - 1 ? '' : ' disabled') + '>next →</button></nav>';
   }
 
-  // 글 목록 (diary / cat1 / cat2)
-  function listView(k, pg) {
-    var all = D[k] || [], per = C.perPage || 12, pages = Math.max(1, Math.ceil(all.length / per));
-    pg = Math.max(0, Math.min(pg, pages - 1));
-    var items = all.slice(pg * per, pg * per + per);
-    render(items.length
-      ? '<ol class="rows">' + items.map(function (it, i) { return '<li><button data-id="' + esc(it.id) + '"><i>' + String(all.length - pg * per - i).padStart(2, '0') + '</i><span>' + esc(label(it)) + '</span>' + (it.locked ? LOCK : '') + '</button></li>'; }).join('') + '</ol>' + pager(pg, pages, 'data-pg')
-      : '<p class="empty">아직 글이 없어요.</p>');
-    body.querySelectorAll('[data-id]').forEach(function (b) { b.onclick = function () { openPost(k, b.dataset.id); }; });
-    body.querySelectorAll('[data-pg]').forEach(function (b) { b.onclick = function () { listView(k, +b.dataset.pg); }; });
+  // 글 목록 (diary / cat1 / cat2): 검색칸, 태그, 고정 글(📌)이 있어요
+  function listView(k, pg, q, tag) {
+    var src = D[k] || [], num = {}, per = C.perPage || 12;
+    src.forEach(function (it, i) { num[it.id] = src.length - i; });
+    var tagCount = {};
+    src.forEach(function (it) { tagsOf(it).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+    var tags = Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a] || a.localeCompare(b); });
+    q = q || ''; tag = tag || '';
+    render(src.length ? '<div class="lbar"><input type="search" class="lq" placeholder="이 카테고리에서 찾기" value="' + esc(q) + '">' +
+      (tags.length ? '<nav class="tags">' + tags.map(function (t) { return '<button data-tag="' + esc(t) + '"' + (t === tag ? ' class="on"' : '') + '>#' + esc(t) + '</button>'; }).join('') + '</nav>' : '') +
+      '</div><div class="lres"></div>' : '<p class="empty">아직 글이 없어요.</p>');
+    if (!src.length) return;
+    var box = body.querySelector('.lres'), qi = body.querySelector('.lq');
+    function draw(p) {
+      var found = src.filter(function (it) { return hit(it, q, tag); });
+      var all = found.filter(function (it) { return it.pinned; }).concat(found.filter(function (it) { return !it.pinned; }));
+      var pages = Math.max(1, Math.ceil(all.length / per));
+      p = Math.max(0, Math.min(p, pages - 1));
+      var items = all.slice(p * per, p * per + per);
+      box.innerHTML = items.length
+        ? '<ol class="rows">' + items.map(function (it) { return '<li' + (it.pinned ? ' class="pinned"' : '') + '><button data-id="' + esc(it.id) + '"><i>' + (it.pinned ? '📌' : String(num[it.id]).padStart(2, '0')) + '</i><span>' + esc(label(it)) + '</span>' + (it.locked ? LOCK : '') + '</button></li>'; }).join('') + '</ol>' + pager(p, pages, 'data-pg')
+        : '<p class="empty">찾는 글이 없어요.</p>';
+      box.querySelectorAll('[data-id]').forEach(function (b) { b.onclick = function () { openPost(k, b.dataset.id); }; });
+      box.querySelectorAll('[data-pg]').forEach(function (b) { b.onclick = function () { draw(+b.dataset.pg); body.scrollTop = 0; }; });
+    }
+    qi.oninput = function () { q = qi.value.trim(); draw(0); };
+    body.querySelectorAll('[data-tag]').forEach(function (b) { b.onclick = function () {
+      tag = tag === b.dataset.tag ? '' : b.dataset.tag;
+      body.querySelectorAll('[data-tag]').forEach(function (x) { x.classList.toggle('on', x.dataset.tag === tag); });
+      draw(0);
+    }; });
+    draw(pg || 0);
+  }
+
+  // 전체 검색: 글·갤러리·캐릭터의 제목과 태그에서 찾아요
+  function searchView(q) {
+    var CATS_S = ['diary', 'cat1', 'cat2', 'gallery', 'characters'];
+    render('<div class="lbar"><input type="search" class="lq" placeholder="제목이나 태그로 찾기" value="' + esc(q) + '"></div><div class="lres"></div>');
+    var box = body.querySelector('.lres'), qi = body.querySelector('.lq');
+    function draw() {
+      q = qi.value.trim();
+      if (!q) { box.innerHTML = '<p class="empty">찾을 말을 넣어주세요. 제목과 태그에서 찾아요.</p>'; return; }
+      var out = CATS_S.map(function (c) {
+        var f = (D[c] || []).filter(function (it) { return hit(it, q, ''); });
+        return f.length ? '<section class="sres"><h4>' + esc(title(c)) + ' <small>' + f.length + '</small></h4><ol class="rows">' + f.slice(0, 50).map(function (it) {
+          return '<li><button data-c="' + c + '" data-id="' + esc(it.id) + '"><span>' + esc(label(it)) + '</span>' + (tagsOf(it).length ? '<small class="rtags">' + tagsOf(it).map(function (t) { return '#' + esc(t); }).join(' ') + '</small>' : '') + (it.locked ? LOCK : '') + '</button></li>';
+        }).join('') + '</ol></section>' : '';
+      }).join('');
+      box.innerHTML = out || '<p class="empty">찾는 글이 없어요.</p>';
+      box.querySelectorAll('[data-id]').forEach(function (b) { b.onclick = function () { openPost(b.dataset.c, b.dataset.id); }; });
+    }
+    qi.oninput = draw; draw();
+    setTimeout(function () { try { qi.focus(); } catch (e) {} }, 0);
   }
 
   // 캐릭터 카드
@@ -219,7 +276,12 @@
       var b = body.querySelector('[data-back]'); if (b) b.onclick = function () { open(cat); };
       body.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function () { openPost(cat, x.dataset.go); }; });
     }
-    function showHtml(html) { render(head + '<article class="post">' + html + '</article>' + foot); wire(); }
+    var ptags = tagsOf(it).length ? '<nav class="tags ptags">' + tagsOf(it).map(function (t) { return '<button data-tag="' + esc(t) + '">#' + esc(t) + '</button>'; }).join('') + '</nav>' : '';
+    function showHtml(html) {
+      render(head + '<article class="post">' + html + '</article>' + ptags + foot); wire();
+      body.querySelectorAll('.ptags [data-tag]').forEach(function (b) { b.onclick = function () { if (cat === 'diary' || cat === 'cat1' || cat === 'cat2') { nav('/' + cat); cur = cat; setHead(title(cat)); win.className = 'win w-' + cat; listView(cat, 0, '', b.dataset.tag); } else open('search', { q: b.dataset.tag }); }; });
+      zoomable(body.querySelector('.post'));
+    }
     render(head + '<p class="empty">불러오는 중…</p>'); wire();
     if (!sheet.classList.contains('open')) show();
     fetchPost(cat, id).then(function (html) {
@@ -272,6 +334,7 @@
   }
   function guestView(pg) {
     pg = pg || 0;
+    if (GH_PAGES) { render('<p class="empty">이 사이트에서는 방명록을 쓰지 않아요.</p>'); return; }
     var GB = C.guestbook || {};
     var form = '<form class="gb-form">' + (GB.hint ? '<p class="hint">' + esc(GB.hint) + '</p>' : '') +
       '<div class="gb-row"><input name="name" maxlength="20" placeholder="이름" required><input name="password" type="password" minlength="4" placeholder="비밀번호 (지울 때 써요)" required></div>' +
@@ -337,6 +400,47 @@
     runScripts(host);
   }
 
+  // ── 사진 크게 보기: 글 안의 사진을 누르면 화면 가득 펼쳐져요 (← → 키, 옆으로 밀기, ESC) ──
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.hidden = true;
+  lb.innerHTML = '<button class="lb-x" aria-label="닫기">×</button><button class="lb-p" aria-label="이전 사진">‹</button><img alt=""><button class="lb-n" aria-label="다음 사진">›</button><span class="lb-c"></span>';
+  document.body.appendChild(lb);
+  var lbImgs = [], lbI = 0, lbImg = lb.querySelector('img');
+  function lbShow(i) {
+    lbI = (i + lbImgs.length) % lbImgs.length;
+    lbImg.src = lbImgs[lbI].currentSrc || lbImgs[lbI].src;
+    lb.querySelector('.lb-c').textContent = lbImgs.length > 1 ? (lbI + 1) + ' / ' + lbImgs.length : '';
+    lb.classList.toggle('one', lbImgs.length < 2);
+  }
+  function lbClose() { lb.hidden = true; lbImg.removeAttribute('src'); document.documentElement.classList.remove('lb-open'); }
+  function zoomable(root) {
+    if (!root) return;
+    var imgs = [].filter.call(root.querySelectorAll('img'), function (im) { return !im.closest('a, button') && !im.classList.contains('nozoom'); });
+    imgs.forEach(function (im, i) { im.classList.add('zoom'); im.onclick = function () { lbImgs = imgs; lb.hidden = false; document.documentElement.classList.add('lb-open'); lbShow(i); }; });
+  }
+  lb.querySelector('.lb-x').onclick = lbClose;
+  lb.querySelector('.lb-p').onclick = function () { lbShow(lbI - 1); };
+  lb.querySelector('.lb-n').onclick = function () { lbShow(lbI + 1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+  addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(lbI - 1); else if (e.key === 'ArrowRight') lbShow(lbI + 1); else return;
+    e.stopImmediatePropagation(); e.preventDefault();
+  }, true);
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) lbShow(lbI + (dx < 0 ? 1 : -1)); });
+
+  // ── 위쪽 버튼: 검색, 밝게·어둡게 ──
+  $('searchBtn').onclick = function () { open('search'); };
+  var mb = $('modeBtn'), TH = C.theme || {};
+  if (TH.toggle !== false && window.SiteTheme) {
+    mb.hidden = false;
+    var mIcon = function () { mb.textContent = SiteTheme.mode() === 'dark' ? '☀' : '☾'; };
+    mIcon();
+    mb.onclick = function () { SiteTheme.set(SiteTheme.mode() === 'dark' ? 'light' : 'dark'); mIcon(); };
+  }
+
   // ── 관리: 토큰이 이 저장소에 쓸 수 있을 때만 메뉴가 보여요 ──
   var G = C.github || {};
   function tok() { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } }
@@ -354,9 +458,9 @@
       }).catch(function () {});
   }
   function openAdmin(tab, fromRoute) {
-    if (!fromRoute) nav('/admin');
+    if (!fromRoute) nav('/admin' + (tab && tab !== 'post' ? '/' + tab : ''));
     cur = 'admin';
-    var T = [['post', '글쓰기'], ['edit', '글 수정'], ['upload', '사진 업로드'], ['banner', '배너']];
+    var T = [['post', '글쓰기'], ['edit', '글 수정'], ['upload', '사진 업로드'], ['banner', '배너'], ['settings', '설정']];
     $('wurl').textContent = (C.urlLabel || location.host) + '/admin';
     win.className = 'win w-admin'; setHead('');
     render('<nav class="tabs">' + T.map(function (t) { return '<button data-t="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') +
