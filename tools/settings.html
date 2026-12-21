@@ -354,7 +354,7 @@ function charId(name) {
 function drawChars() {
   const s = paneEl("chars"), CH = chars;
   if (!$("chl")) {
-    s.innerHTML = `<h2>캐릭터</h2><p class="hint">카드에 보이는 이름·한 줄 소개·썸네일과 눌렀을 때 나오는 소개 글을 바꿔요.</p><div id="chl"></div>
+    s.innerHTML = `<h2>캐릭터</h2><p class="hint">카드에 보이는 이름·썸네일, PROMPT 버튼의 외형·의상 프롬프트, 눌렀을 때 나오는 소개 글을 바꿔요.</p><div id="chl"></div>
       <button type="button" class="sub add" id="addChar">+ 캐릭터 추가</button>
       <div id="charEditorBox"><h3 id="charEdTitle"></h3><div id="charEdHost"></div><div class="row" style="margin-top:8px"><button type="button" class="sub no" id="charClose">편집 닫기 (내용은 저장할 때 올라가요)</button></div></div>`;
     $("addChar").onclick = () => {
@@ -372,7 +372,8 @@ function drawChars() {
     return `<div class="card"><div class="acts"><span class="grow">${esc(c.id)}${c._new ? " (새 캐릭터)" : ""}</span>${moveBtns(i, CH.length)}</div>
       <div class="row"><img class="thumbprev no" ${im ? `src="${esc(im)}"` : ""} alt=""><div><label style="margin-top:0">썸네일 사진</label><input type="file" accept="image/*" data-cf="${i}"></div></div>
       <div class="row"><div><label>이름</label><input type="text" data-c="${i}" data-f="name" value="${esc(c.name)}"></div><div><label>썸네일 위 작은 글자</label><input type="text" data-c="${i}" data-f="thumbLabel" value="${esc(c.thumbLabel)}" placeholder="예: CHARACTER<br>01"></div></div>
-      <label>한 줄 소개</label><input type="text" data-c="${i}" data-f="blurb" value="${esc(c.blurb)}">
+      <label>디자인 프롬프트 — 외형 (캐릭터 창의 PROMPT 버튼에 나와요)</label><textarea data-c="${i}" data-f="promptLook" rows="4" style="width:100%;font:inherit">${esc(c.promptLook || "")}</textarea>
+      <label>디자인 프롬프트 — 의상</label><textarea data-c="${i}" data-f="promptOutfit" rows="4" style="width:100%;font:inherit">${esc(c.promptOutfit || "")}</textarea>
       <label>태그 (선택, 쉼표로 나눠요 — 검색에 쓰여요)</label><input type="text" data-ct="${i}" value="${esc((c.tags || []).join(", "))}">
       <button type="button" class="sub sm" data-cb="${i}" style="margin-top:10px">소개 글 편집</button></div>`;
   }).join("") : '<p class="empty">아직 캐릭터가 없어요.</p>';

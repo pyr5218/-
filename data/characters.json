@@ -1,4 +1,18 @@
 [
-  { "id": "character-one", "name": "CHARACTER 01", "thumbLabel": "CHARACTER<br>01", "thumb": "", "blurb": "한 줄 소개" },
-  { "id": "character-two", "name": "CHARACTER 02", "thumbLabel": "CHARACTER<br>02", "thumb": "", "blurb": "한 줄 소개" }
+  {
+    "id": "character-one",
+    "name": "CHARACTER 01",
+    "thumbLabel": "CHARACTER<br>01",
+    "thumb": "",
+    "promptLook": "외형 프롬프트를 여기에 적어요. (예: 머리 색·길이, 눈 색, 키, 체형, 인상, 분위기)",
+    "promptOutfit": "의상 프롬프트를 여기에 적어요. (예: 겉옷, 상의·하의, 신발, 액세서리, 색 조합)"
+  },
+  {
+    "id": "character-two",
+    "name": "CHARACTER 02",
+    "thumbLabel": "CHARACTER<br>02",
+    "thumb": "",
+    "promptLook": "외형 프롬프트를 여기에 적어요. (예: 머리 색·길이, 눈 색, 키, 체형, 인상, 분위기)",
+    "promptOutfit": "의상 프롬프트를 여기에 적어요. (예: 겉옷, 상의·하의, 신발, 액세서리, 색 조합)"
+  }
 ]

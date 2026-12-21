@@ -228,12 +228,31 @@
   function charactersView() {
     var all = D.characters || [];
     render(all.length
-      ? '<div class="cards">' + all.map(function (c) {
-        return '<button class="card" data-id="' + esc(c.id) + '"><span class="thumb">' + (c.thumb ? '<img src="' + esc(c.thumb) + '" alt="">' : '') + '</span>' +
-          '<small>' + (c.thumbLabel || '') + '</small><b>' + esc(c.name || c.id) + '</b>' + (c.blurb ? '<em>' + esc(c.blurb) + '</em>' : '') + '</button>';
+      ? '<div class="cards">' + all.map(function (c, i) {
+        return '<div class="cwrap"><button class="card" data-id="' + esc(c.id) + '"><span class="thumb">' + (c.thumb ? '<img src="' + esc(c.thumb) + '" alt="">' : '') + '</span>' +
+          '<small>' + (c.thumbLabel || '') + '</small><b>' + esc(c.name || c.id) + '</b></button>' +
+          '<button class="cprompt" data-p="' + i + '">PROMPT <i>→</i></button></div>';
       }).join('') + '</div>'
       : '<p class="empty">아직 캐릭터가 없어요.</p>');
     body.querySelectorAll('[data-id]').forEach(function (b) { b.onclick = function () { openPost('characters', b.dataset.id); }; });
+    body.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { promptView(all[+b.dataset.p]); }; });
+  }
+
+  // 캐릭터 디자인 프롬프트: 외형 · 의상 (data/characters.json 의 promptLook / promptOutfit)
+  function promptView(c) {
+    win.className = 'win w-prompt'; setHead('');
+    function box(k, en, ko, txt) {
+      return '<section class="pbox"><header><span class="pk">' + en + '</span><b>' + ko + '</b><button class="pcopy" data-copy="' + k + '">COPY</button></header>' +
+        '<p class="ptxt" data-t="' + k + '">' + (txt ? esc(txt) : '<span class="empty">아직 비어 있어요. 관리 화면 → 설정 → 캐릭터에서 적어요.</span>') + '</p></section>';
+    }
+    render('<button class="pback" data-back>← CHARACTERS</button><p class="pname"><small>DESIGN PROMPT</small>' + esc(c.name || c.id) + '</p>' +
+      '<div class="pboxes">' + box('look', 'LOOK', '외형', c.promptLook) + box('outfit', 'OUTFIT', '의상', c.promptOutfit) + '</div>');
+    body.querySelector('[data-back]').onclick = function () { open('characters'); };
+    var T = { look: c.promptLook || '', outfit: c.promptOutfit || '' };
+    body.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () {
+      var t = T[b.dataset.copy]; if (!t) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'COPIED'; setTimeout(function () { b.textContent = 'COPY'; }, 1200); }, function () {});
+    }; });
   }
 
   // 갤러리 (config의 galleryGroups로 탭이 나뉘어요)
