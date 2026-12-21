@@ -26,7 +26,7 @@
     if (e.target === ov) return menu(false);
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.open) menu(false);
-    if (b.dataset.go) { menu(false); if (b.dataset.go === 'home') { history.pushState(null, '', '/'); dispatchEvent(new PopStateEvent('popstate')); } else location.hash = b.dataset.go; }
+    if (b.dataset.go) { menu(false); if (window.CASINO_GO) window.CASINO_GO(b.dataset.go); }
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) menu(false); });
 

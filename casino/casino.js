@@ -173,8 +173,25 @@
   helpOv.addEventListener('click', function (e) { if (e.target === helpOv || e.target.closest('.hg-x')) helpOv.hidden = true; });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') helpOv.hidden = true; });
 
+  /* 층 이동은 주소창을 바꾸지 않아요 (#poker 같은 게 안 붙어요) */
   function fromHash() { return (location.hash || '').replace(/^#/, '') || 'home'; }
-  addEventListener('hashchange', function () { go(fromHash()); });
+  function clearHash() { if (location.hash && location.hash !== '#admin') history.replaceState(history.state, '', location.pathname + location.search); }
+  window.CASINO_GO = function (k) { go(k); clearHash(); };
+  // 예전 주소(#poker)로 들어와도 그 층으로 가고, 주소에서는 #을 지워요
+  addEventListener('hashchange', function () { if (location.hash) { go(fromHash()); clearHash(); } });
+  // 층 안의 링크(<a href="#poker">)는 주소를 안 바꾸고 바로 이동
+  stage.addEventListener('click', function (e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      var n = path[i];
+      if (n === stage) break;
+      if (n.tagName === 'A') {
+        var h = n.getAttribute('href') || '';
+        if (h.charAt(0) === '#') { e.preventDefault(); go(h.slice(1) || 'lobby'); }
+        return;
+      }
+    }
+  });
   var rt; addEventListener('resize', function () { cancelAnimationFrame(rt); rt = requestAnimationFrame(fit); });
 
   /* 층 버튼 */
@@ -183,12 +200,11 @@
   }).join('');
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-floor]'); if (!b) return;
-    if (b.dataset.floor === 'home') { history.pushState(null, '', '/'); go('home'); }
-    else location.hash = b.dataset.floor;
+    go(b.dataset.floor);
   });
 
   curKey = fromHash(); if (!FLOORS.some(function (f) { return f.key === curKey; })) curKey = 'home';
   curSize = sizeFor(curKey); var first = curKey; curKey = null;
   go(first);
-  addEventListener('popstate', function () { var k = fromHash(); if (k !== curKey) go(k); });
+  clearHash();
 })();
