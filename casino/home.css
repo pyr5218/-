@@ -116,6 +116,35 @@ body:not(.on-home) .player { display: none !important; }
 .fb-home.on { background: var(--c-red); color: var(--c-blk); }
 .fb-home.on b { color: var(--c-wht); }
 
+/* ── 큰 메뉴 버튼 (오른쪽 위) ── */
+.menu-fab { all: unset; cursor: pointer; position: fixed; top: 14px; right: 14px; z-index: 15; display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; background: #0b0909; color: #f1ece4; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .14em;
+  box-shadow: 5px 5px 0 #ff2433; transition: transform .15s, box-shadow .15s; }
+.menu-fab b { font-family: 'Noto Serif SC', serif; color: #ff2433; }
+.menu-fab .bars { width: 20px; height: 14px; background: linear-gradient(#f1ece4 0 2px, transparent 2px 6px, #f1ece4 6px 8px, transparent 8px 12px, #f1ece4 12px 14px); }
+.menu-fab:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #ff2433; }
+body.menu-on .menu-fab { background: #ff2433; color: #0b0909; box-shadow: 5px 5px 0 #f1ece4; }
+body.menu-on .menu-fab b { color: #f1ece4; }
+.menu-ov { position: fixed; left: 0; right: 0; top: 0; bottom: var(--bar); z-index: 14; overflow-y: auto; overflow-x: hidden; padding: 84px clamp(20px, 6vw, 96px) 40px;
+  background: rgba(11,9,9,.94); color: #f1ece4; animation: moIn .22s cubic-bezier(.2,.8,.2,1); }
+.menu-ov[hidden] { display: none !important; }
+@keyframes moIn { from { opacity: 0; transform: translateY(-12px); } }
+.mo-lab { margin: 0 0 14px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: .3em; color: #ff2433; }
+.mo-x { all: unset; cursor: pointer; display: none; }
+.mo-list { list-style: none; margin: 0; padding: 0; max-width: 900px; }
+.mo-list li { border-top: 2px solid rgba(241,236,228,.25); padding: 8px 0; }
+.mo-list li > button, .mo-h { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 18px; font-family: 'Archivo Narrow', sans-serif; font-weight: 700;
+  font-size: clamp(34px, 5.4vw, 72px); line-height: 1.05; letter-spacing: -.01em; }
+.mo-h { cursor: default; }
+.mo-list i { font-family: 'Anton', sans-serif; font-style: normal; font-size: .5em; color: #ff2433; min-width: 1.6em; }
+.mo-list li > button:hover { color: #ff2433; }
+.mo-subs { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 8px 0 4px calc(.5 * clamp(34px, 5.4vw, 72px) * 1.6 + 18px); }
+.mo-subs button { all: unset; cursor: pointer; padding: 5px 12px; background: #f1ece4; color: #0b0909; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .06em; }
+.mo-subs button:hover { background: #ff2433; }
+.mo-sub { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.mo-sub button { all: unset; cursor: pointer; padding: 8px 16px; box-shadow: inset 0 0 0 2px #f1ece4; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .12em; }
+.mo-sub button:hover { background: #f1ece4; color: #0b0909; }
+
 /* 낮은 화면(노트북 등)에서는 왼쪽 칸을 살짝 줄여요 */
 @media (min-width: 721px) and (max-height: 820px) {
   .hs-zh { font-size: clamp(48px, 6vw, 100px); }
@@ -133,15 +162,19 @@ body:not(.on-home) .player { display: none !important; }
   .hs-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 8px 14px 60px; }
   .hs-left { display: contents; }
   .hs-zh { order: 1; font-size: 26vw; margin: 0; }
-  .pair { order: 2; transform: rotate(-1deg); }
+  .hs-right { order: 2; }
+  .pair { order: 3; transform: rotate(-1deg); }
   .pair { justify-self: stretch; width: auto; }
   .pair-img { height: auto; width: 100%; }
   .pair-tag { right: -6px; }
-  .hs-info { order: 3; }
-  .hs-quick { order: 4; margin-top: 0; }
-  .hs-right { order: 5; }
+  .hs-info { order: 4; }
+  .hs-quick { order: 5; margin-top: 0; }
   .hs .index > li > button { font-size: 22px; }
   .hs-band { height: 28px; font-size: 14px; }
   body.on-home .player { left: 12px; right: 12px; max-width: none; bottom: calc(var(--bar) + 36px); }
   .fb-home { padding: 0 12px; font-size: 12px; }
+  .menu-fab { top: 10px; right: 10px; padding: 10px 14px; font-size: 15px; gap: 8px; }
+  .menu-ov { padding: 72px 20px 30px; }
+  .mo-subs { margin-left: 0; }
+  .mo-subs button { font-size: 15px; }
 }
