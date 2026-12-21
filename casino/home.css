@@ -178,3 +178,4 @@ body.menu-on .menu-fab b { color: #f1ece4; }
   .mo-subs { margin-left: 0; }
   .mo-subs button { font-size: 15px; }
 }
+.hs .side { display: block; width: 100%; }
