@@ -355,9 +355,46 @@
         try { sessionStorage.setItem('adm_ok', t.slice(-8)); } catch (e) {}
       }).catch(function () {});
   }
+  // 관리 화면 잠금: 이 저장소에 쓸 수 있는 토큰이 확인돼야만 창이 열려요
+  function admOk() { var t = tok(), ck = ''; try { ck = sessionStorage.getItem('adm_ok') || ''; } catch (e) {} return !!t && ck === t.slice(-8); }
+  function admVerify(t) {
+    if (!G.owner || !G.repo) return Promise.resolve(false);
+    return fetch('https://api.github.com/repos/' + G.owner + '/' + G.repo, { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return !!(d && d.permissions && d.permissions.push); }).catch(function () { return false; });
+  }
+  function admGate(tab, msg) {
+    win.className = 'win w-gate'; setHead('');
+    render('<form class="admgate" autocomplete="off"><p class="k">ADMIN ONLY · 관리자</p><h3>토큰을 넣어주세요</h3>' +
+      '<p class="h">이 홈페이지 저장소에 쓸 수 있는 GitHub 토큰이 있어야 관리 화면이 열려요.</p>' +
+      '<input type="password" name="t" placeholder="github_pat_…" aria-label="GitHub 토큰" required><button type="submit">들어가기</button><p class="e" role="alert">' + esc(msg || '') + '</p></form>');
+    var f = body.querySelector('form'), e = f.querySelector('.e'), b = f.querySelector('button');
+    f.onsubmit = function (ev) {
+      ev.preventDefault(); var t = f.t.value.trim(); if (!t) return;
+      b.disabled = true; e.textContent = '확인하는 중…';
+      admVerify(t).then(function (ok) {
+        b.disabled = false;
+        if (!ok) { e.textContent = '이 토큰으로는 들어갈 수 없어요. (저장소 쓰기 권한이 있는 토큰인지 확인해 주세요)'; return; }
+        try { localStorage.setItem('gh_token', t); sessionStorage.setItem('adm_ok', t.slice(-8)); } catch (x) {}
+        admSync(); openAdmin(tab, true);
+      });
+    };
+    if (!sheet.classList.contains('open')) show();
+    setTimeout(function () { f.t.focus(); }, 50);
+  }
   function openAdmin(tab, fromRoute) {
     if (!fromRoute) nav('/admin');
     cur = 'admin';
+    if (!admOk()) {
+      var t = tok();
+      if (!t) return admGate(tab);
+      $('wurl').textContent = ''; win.className = 'win w-gate'; setHead(''); render('<p class="empty">확인하는 중…</p>'); if (!sheet.classList.contains('open')) show();
+      return admVerify(t).then(function (ok) {
+        if (cur !== 'admin') return;
+        if (ok) { try { sessionStorage.setItem('adm_ok', t.slice(-8)); } catch (x) {} openAdmin(tab, true); }
+        else admGate(tab, '저장된 토큰이 더 이상 맞지 않아요. 다시 넣어주세요.');
+      });
+    }
     var T = [['post', '글쓰기'], ['edit', '글 수정'], ['upload', '사진 업로드'], ['banner', '배너']];
     $('wurl').textContent = (C.urlLabel || location.host) + '/admin';
     win.className = 'win w-admin'; setHead('');
