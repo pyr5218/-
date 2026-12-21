@@ -193,13 +193,13 @@ class Component extends DCLogic {
     for (let k = 0; k < n; k++) { const ci = Math.floor(k / 16), h = k % 16, p = PAL[(ci + 3) % 5]; out.push({ x: ci * 50, y: h * 7, c: p[0], e: p[1], cls: k >= n - 1 ? 'drop' : '' }); if (h === 0) labels.push({ x: ci * 50, v: p[2] }); }
     return { chips: out, labels };
   }
-  stageOf(bank) { const T = [0, 500, 1200, 2500]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
+  stageOf(bank) { const T = [0, 700, 1800, 4000]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
   renderVals() {
     const st = this.state || {};
     const bank = st.bank == null ? 300 : st.bank;
     
     const tw = this.tower(bank, 4);
-    const NX = [0, 500, 1200, 2500, 6000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
+    const NX = [0, 700, 1800, 4000, 10000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
     const common = { clock: this.clk(), chips: tw.chips, tlabels: tw.labels, bankfmt: bank.toLocaleString('en-US'),
       delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
       bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),

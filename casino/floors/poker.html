@@ -223,7 +223,7 @@ class Component extends DCLogic {
     for (let k = 0; k < n; k++) { const ci = Math.floor(k / 16), h = k % 16, p = PAL[(ci + 3) % 5]; out.push({ x: ci * 50, y: h * 7, c: p[0], e: p[1], cls: k >= n - 1 ? 'drop' : '' }); if (h === 0) labels.push({ x: ci * 50, v: p[2] }); }
     return { chips: out, labels };
   }
-  stageOf(bank) { const T = [0, 500, 1200, 2500]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
+  stageOf(bank) { const T = [0, 700, 1800, 4000]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
   renderVals() {
     const st = this.state || {};
     const M = [["PROFILE", "프로필", "자기소개 한 줄 · 두 번째 줄"], ["CHARACTERS", "캐릭터", "캐릭터 소개가 여기에 열려요"], ["ARCHIVE", "아카이브", "글과 그림 기록이 열려요"], ["TIMELINE", "타임라인", "연표가 여기에 열려요"], ["EXTRA", "엑스트라", "위젯 · 배너 · 링크"], ["GUESTBOOK", "방명록", "방문 기록을 남겨주세요"]];
@@ -235,14 +235,14 @@ class Component extends DCLogic {
     const bank = st.bank == null ? 300 : st.bank;
     
     const tw = this.tower(bank, 4);
-    const NX = [0, 500, 1200, 2500, 6000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
+    const NX = [0, 700, 1800, 4000, 10000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
     const common = { clock: this.clk(), chips: tw.chips, tlabels: tw.labels, bankfmt: bank.toLocaleString('en-US'),
       delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
       bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),
       prog: Math.min(100, Math.round(bank / nxt * 100)), nextTxt: cur >= 3 ? 'VIP 宝贝 ROOM까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') : 'STAGE 0' + (cur + 2) + '까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') + '칩',
       locked: bank < 0 && !st.peek, short: Math.max(0, 0 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
       bailout: () => bank < 25 && this.setBank(bank + 100) };
-    const ROWS = [['ROYAL / STR. FLUSH', 300], ['FOUR OF A KIND', 60], ['FULL HOUSE', 15], ['FLUSH', 10], ['STRAIGHT', 8], ['THREE OF A KIND', 6], ['TWO PAIR', 4], ['ONE PAIR', 2], ['NOTHING', 0]];
+    const ROWS = [['ROYAL / STR. FLUSH', 250], ['FOUR OF A KIND', 50], ['FULL HOUSE', 10], ['FLUSH', 8], ['STRAIGHT', 5], ['THREE OF A KIND', 4], ['TWO PAIR', 2], ['ONE PAIR', 1.5], ['NOTHING', 0]];
     const evalH = (h) => {
       const cnt = {}; h.forEach((c) => cnt[c.i] = (cnt[c.i] || 0) + 1);
       const vals = Object.values(cnt).sort((a, b) => b - a), fl = h.every((c) => c.s === h[0].s);
@@ -252,20 +252,21 @@ class Component extends DCLogic {
       if (vals[0] === 2) { const pr = +Object.keys(cnt).find((k) => cnt[k] === 2); return 7; } return 8; };
     const ph = st.ph || 'idle', h = st.h || [], held = st.held || {}, r = st.r || 0, row = st.row == null ? 8 : st.row;
     const deal = () => { if (ph === 'hold' || bank < 50 || common.locked) return; const deck = newDeck(); const nh = [0, 1, 2, 3, 4].map(() => deck.pop());
-      // 도우미: 처음 받은 패에서 짝이 맞는 카드는 미리 HOLD 해 둬요 (눌러서 풀 수 있어요)
+      // 도우미: 처음 3판만 짝이 맞는 카드를 미리 HOLD 해 둬요 (눌러서 풀 수 있어요). 그 뒤로는 직접 골라요.
+      let used = 0; try { used = parseInt(window.localStorage.getItem('baobei_poker_assist') || '0', 10) || 0; } catch (e) {}
       const ct = {}; nh.forEach((c) => ct[c.i] = (ct[c.i] || 0) + 1); const r0 = evalH(nh); const auto = {};
-      nh.forEach((c, k) => { if (r0 <= 4 || ct[c.i] >= 2) auto[k] = true; });
-      this.setBank(bank - 50, { ph: 'hold', h: nh, deck, held: auto, row: r0, r: r + 1 }); };
+      if (used < 3) { nh.forEach((c, k) => { if (r0 <= 4 || ct[c.i] >= 2) auto[k] = true; }); try { window.localStorage.setItem('baobei_poker_assist', String(used + 1)); } catch (e) {} }
+      this.setBank(bank - 50, { ph: 'hold', h: nh, deck, held: auto, row: r0, r: r + 1, assist: used < 3 ? used + 1 : 0 }); };
     const draw = () => { if (ph !== 'hold') return; const deck = st.deck.slice(); let nh = h.map((c, k) => held[k] ? c : deck.pop()); let rw = evalH(nh);
-      // 행운 보정: 아무 패도 안 나왔으면 80% 확률로 바꾼 카드를 한 번 더 뽑아 더 좋은 쪽을 줘요
-      if (rw === 8 && Math.random() < 0.8 && deck.length >= 5) { const nh2 = h.map((c, k) => held[k] ? c : deck.pop()); const rw2 = evalH(nh2); if (rw2 < rw) { nh = nh2; rw = rw2; } }
-      this.setBank(bank + ROWS[rw][1] * 50, { ph: 'done', h: nh, deck, held: {}, row: rw, r: r + 1 }); };
+      // 행운 보정: 아무 패도 안 나왔으면 30% 확률로 바꾼 카드를 한 번 더 뽑아 더 좋은 쪽을 줘요
+      if (rw === 8 && Math.random() < 0.3 && deck.length >= 5) { const nh2 = h.map((c, k) => held[k] ? c : deck.pop()); const rw2 = evalH(nh2); if (rw2 < rw) { nh = nh2; rw = rw2; } }
+      this.setBank(bank + Math.round(ROWS[rw][1] * 50), { ph: 'done', h: nh, deck, held: {}, row: rw, r: r + 1 }); };
     const hand = (ph === 'idle' ? [0, 1, 2, 3, 4].map(() => ({ i: 0, r: 'A', s: '♠' })) : h).map((c, k) => Object.assign(vis(c, ph === 'idle', 'deal'),
       { held: held[k] ? 1 : 0, y: held[k] ? -18 : 0, rot: [-5, -2, 1, 3, 6][k], hold: () => { if (ph !== 'hold') return; const o = Object.assign({}, held); o[k] = !o[k]; this.setState({ held: o }); } }));
     const live = ph === 'idle' ? null : row;
     const pay = ROWS.map((w, i) => ({ n: '0' + (i + 1), hand: w[0], x: w[1], fg: i === live ? '#ff2433' : '#f1ece4' }));
     return Object.assign(common, { hand, pay, deal, draw, oDeal: ph === 'hold' || bank < 50 ? .3 : 1, oDraw: ph === 'hold' ? 1 : .3, big: '0' + ((live == null ? 8 : live) + 1),
-      cur: ph === 'idle' ? 'Deal me in.' : ROWS[row][0].toLowerCase(), desc: ph === 'done' ? (ROWS[row][1] ? '+' + ROWS[row][1] * 50 + ' CHIPS' : 'NOTHING — TAKE IT EASY') : (ph === 'hold' ? 'HOLD WHAT YOU LOVE' : '50 CHIPS A HAND'), popc: r % 2 ? 'pop' : 'popB' });
+      cur: ph === 'idle' ? 'Deal me in.' : ROWS[row][0].toLowerCase(), desc: ph === 'done' ? (ROWS[row][1] ? '+' + Math.round(ROWS[row][1] * 50) + ' CHIPS' : 'NOTHING — TAKE IT EASY') : (ph === 'hold' ? (st.assist ? 'AUTO HOLD ' + st.assist + '/3 · 짝은 미리 잡아뒀어요' : 'HOLD WHAT YOU LOVE') : '50 CHIPS A HAND'), popc: r % 2 ? 'pop' : 'popB' });
   }
 }
 </script>
