@@ -1,0 +1,41 @@
+/* ─────────────────────────────────────────────
+   팝업 창 꾸미기 (키트 팝업 그대로, 모양만)
+   ───────────────────────────────────────────── */
+
+/* 창 위 주소줄 글자 없애기 (닫기 버튼만 남겨요) */
+body.casino .wurl { display: none !important; }
+body.casino .wbar { border: 0; padding: 0; height: 0; }
+body.casino .wclose { position: absolute; top: 8px; right: 10px; z-index: 5; width: 36px; height: 36px; display: grid; place-items: center; text-align: center;
+  background: #0b0909; color: #f1ece4; font-size: 24px; line-height: 1; box-shadow: 3px 3px 0 #ff2433; }
+body.casino .wclose:hover { background: #ff2433; color: #0b0909; }
+body.casino .whd { padding: 20px 60px 0 22px; }
+body.casino .whd h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .02em; }
+
+/* ── 캐릭터 목록: 두 명이 창을 꽉 채워요 ── */
+body.casino .win.w-characters:not(.w-post) { width: min(880px, 94vw, calc((100vh - 140px) * 1.5)); max-height: none; overflow: hidden; background: #0b0909; }
+.win.w-characters:not(.w-post) .whd { display: none !important; }
+.win.w-characters:not(.w-post) .wbody { padding: 0; overflow: hidden; }
+.win.w-characters:not(.w-post) .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.win.w-characters:not(.w-post) .card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: #f1ece4; text-align: left;
+  background: radial-gradient(circle, rgba(11,9,9,.55) 30%, transparent 34%) 0 0/5px 5px, linear-gradient(160deg, #c8202c, #4a060c); }
+.win.w-characters:not(.w-post) .card:nth-child(2) { background: radial-gradient(circle, rgba(241,236,228,.12) 30%, transparent 34%) 0 0/5px 5px, linear-gradient(200deg, #2b2626, #0b0909); }
+.win.w-characters:not(.w-post) .card .thumb { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: none; }
+.win.w-characters:not(.w-post) .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.win.w-characters:not(.w-post) .card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, rgba(11,9,9,.85) 100%), radial-gradient(circle, rgba(11,9,9,.35) 30%, transparent 34%) 0 0/4px 4px; mix-blend-mode: normal; }
+.win.w-characters:not(.w-post) .card small { position: absolute; left: 16px; top: 14px; z-index: 2; color: #f1ece4; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: .22em; line-height: 1.5; }
+.win.w-characters:not(.w-post) .card b { position: absolute; left: 16px; right: 16px; bottom: 40px; z-index: 2; font-family: 'Archivo Narrow', sans-serif; font-weight: 700;
+  font-size: clamp(26px, 4.4vw, 48px); line-height: .95; letter-spacing: -.01em; }
+.win.w-characters:not(.w-post) .card em { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; color: rgba(241,236,228,.85); font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 15px; }
+.win.w-characters:not(.w-post) .card:nth-child(1) b { color: #f1ece4; }
+.win.w-characters:not(.w-post) .card:nth-child(2) b { color: #ff2433; }
+.win.w-characters:not(.w-post) .card:nth-child(2) { box-shadow: inset 3px 0 0 #0b0909; }
+.win.w-characters:not(.w-post) .card:hover .thumb img { transform: scale(1.04); }
+.win.w-characters:not(.w-post) .card:hover b { text-decoration: underline; text-decoration-color: #ff2433; text-decoration-thickness: 3px; }
+
+@media (max-width: 720px) {
+  body.casino .win.w-characters:not(.w-post) { width: 94vw; }
+  .win.w-characters:not(.w-post) .card small { left: 10px; top: 10px; font-size: 9px; }
+  .win.w-characters:not(.w-post) .card b { left: 10px; right: 10px; bottom: 30px; font-size: 22px; }
+  .win.w-characters:not(.w-post) .card em { left: 10px; right: 10px; bottom: 10px; font-size: 12px; }
+}

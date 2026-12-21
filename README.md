@@ -116,6 +116,8 @@ Info(프로필)·방명록도 카테고리처럼 메뉴에서 팝업으로 열�
 | Info 창 내용 | `config.js` 의 `profile` |
 | 첫 화면 디자인 (PC / 폰) | `casino/floors/home.html` / `casino/floors/m-home.html` |
 | 오른쪽 위 MENU 버튼·아래 HOME 버튼 | `casino/home.css` |
+| 팝업 창 모양 (캐릭터 두 명 꽉 채우기, 주소줄 숨김 등) | `casino/popup.css` |
+| 캐릭터 이름·한 줄 소개·사진 | `data/characters.json` (`thumb` 에 사진 경로) |
 
 ## 🎰 카지노 (부가 기능)
 
