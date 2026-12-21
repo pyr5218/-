@@ -177,7 +177,7 @@ a{color:inherit;text-decoration:none}
     <div class="lockfx" style="text-align:center;color:#f1ece4">
       <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
       <p style="margin:8px 0 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:96px;line-height:1">麻將</p>
-      <p style="margin:6px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:24px">Bring 1,000 chips, 宝贝.</p>
+      <p style="margin:6px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:24px">Bring 500 chips, 宝贝.</p>
       <p style="margin:6px 0 18px;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
       <button onClick="{{ peek }}" class="b13 alt">구경만 하기 (PREVIEW)</button>
     </div>
@@ -208,18 +208,18 @@ class Component extends DCLogic {
     for (let k = 0; k < n; k++) { const ci = Math.floor(k / 16), h = k % 16, p = PAL[(ci + 3) % 5]; out.push({ x: ci * 50, y: h * 7, c: p[0], e: p[1], cls: k >= n - 1 ? 'drop' : '' }); if (h === 0) labels.push({ x: ci * 50, v: p[2] }); }
     return { chips: out, labels };
   }
-  stageOf(bank) { const T = [0, 1000, 3000, 7777]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
+  stageOf(bank) { const T = [0, 500, 1200, 2500]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
   renderVals() {
     const st = this.state || {};
     const bank = st.bank == null ? 300 : st.bank;
     
     const tw = this.tower(bank, 4);
-    const NX = [0, 1000, 3000, 7777, 20000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
+    const NX = [0, 500, 1200, 2500, 6000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
     const common = { clock: this.clk(), chips: tw.chips, tlabels: tw.labels, bankfmt: bank.toLocaleString('en-US'),
       delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
       bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),
       prog: Math.min(100, Math.round(bank / nxt * 100)), nextTxt: cur >= 3 ? 'VIP 宝贝 ROOM까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') : 'STAGE 0' + (cur + 2) + '까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') + '칩',
-      locked: bank < 1000 && !st.peek, short: Math.max(0, 1000 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
+      locked: bank < 500 && !st.peek, short: Math.max(0, 500 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
       bailout: () => bank < 25 && this.setBank(bank + 100) };
     const F = [['中', '', '#c8102e'], ['發', '', '#0b0909'], ['白', '', '#b9b0a2'], ['東', '', '#0b0909'], ['南', '', '#0b0909'], ['西', '', '#0b0909'], ['北', '', '#0b0909'], ['一', '萬', '#0b0909'], ['三', '萬', '#0b0909'], ['七', '萬', '#0b0909'], ['九', '萬', '#0b0909'], ['宝', '', '#c8102e']];
     const shuffle = () => { const a = []; F.forEach((f, i) => { a.push(i); a.push(i); }); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
