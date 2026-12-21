@@ -92,6 +92,7 @@
         var tmp = document.createElement('div'); tmp.appendChild(t.content.cloneNode(true));
         morph(host, (function () { var h = host.cloneNode(false); while (tmp.firstChild) h.appendChild(tmp.firstChild); return h; })());
       }
+      if (typeof floor.after === 'function') floor.after(host);
     };
     function onClick(e) {
       var el = e.target.closest && e.target.closest('[data-dc-click]');
@@ -102,6 +103,7 @@
     if (typeof inst.componentDidMount === 'function') inst.componentDidMount();
     return {
       inst: inst,
+      redraw: function () { if (inst._dcRender) inst._dcRender(); },
       unmount: function () {
         host.removeEventListener('click', onClick);
         if (typeof inst.componentWillUnmount === 'function') inst.componentWillUnmount();

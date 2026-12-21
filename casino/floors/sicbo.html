@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 @keyframes g2{0%,100%{clip-path:inset(0 0 100% 0);transform:none}30%{clip-path:inset(78% 0 6% 0);transform:translate(4px,0)}31%{clip-path:inset(20% 0 66% 0);transform:translate(-7px,0)}32%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(50% 0 30% 0);transform:translate(-4px,0)}81%{clip-path:inset(0 0 100% 0)}}
 .spin{animation:spin 18s linear infinite}.spinr{animation:spin 26s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.tick{display:inline-flex;white-space:nowrap;animation:tick 22s linear infinite}
+.tick{display:inline-flex;white-space:nowrap;animation:tick 60s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tickv{display:flex;flex-direction:column;animation:tickv 16s linear infinite}
 @keyframes tickv{to{transform:translateY(-50%)}}
@@ -220,7 +220,10 @@ class Component extends DCLogic {
       if (run || bank < stake) return;
       clearTimeout(this.k); clearTimeout(this.k2);
       this.setBank(bank - stake, { open: false, run: true, r: r + 1, msg: null });
-      const nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
+      let nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
+      // 하우스 보정: 이겼으면 30% 확률로 한 번 더 굴려요 (당첨 약 41%)
+      const wins = (a) => { const t = a[0] + a[1] + a[2]; return !(a[0] === a[1] && a[1] === a[2]) && ((side === 'S' && t <= 10) || (side === 'B' && t >= 11)); };
+      if (wins(nd) && Math.random() < 0.3) nd = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
       this.k = setTimeout(() => this.setState({ d: nd, sel: null, r: r + 2 }), 700);
       this.k2 = setTimeout(() => { const t = nd[0] + nd[1] + nd[2], trip = nd[0] === nd[1] && nd[1] === nd[2];
         const win = !trip && ((side === 'S' && t <= 10) || (side === 'B' && t >= 11)) ? stake * 2 : 0;

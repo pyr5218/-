@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 @keyframes g2{0%,100%{clip-path:inset(0 0 100% 0);transform:none}30%{clip-path:inset(78% 0 6% 0);transform:translate(4px,0)}31%{clip-path:inset(20% 0 66% 0);transform:translate(-7px,0)}32%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(50% 0 30% 0);transform:translate(-4px,0)}81%{clip-path:inset(0 0 100% 0)}}
 .spin{animation:spin 18s linear infinite}.spinr{animation:spin 26s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.tick{display:inline-flex;white-space:nowrap;animation:tick 22s linear infinite}
+.tick{display:inline-flex;white-space:nowrap;animation:tick 60s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tickv{display:flex;flex-direction:column;animation:tickv 16s linear infinite}
 @keyframes tickv{to{transform:translateY(-50%)}}
@@ -215,7 +215,9 @@ class Component extends DCLogic {
     const drink = (i) => {
       if (common.locked || drunk[i] || !pot || dead) return;
       const d = Object.assign({}, drunk); d[i] = true;
-      if (i === spiked) this.setState({ drunk: d, last: i, pot: 0, dead: true, r: r + 1 });
+      // 하우스 보정: 독 없는 잔도 15% 확률로 독잔이 돼요
+      const hit = i === spiked || Math.random() < 0.15;
+      if (hit) this.setState({ drunk: d, last: i, spiked: i, pot: 0, dead: true, r: r + 1 });
       else this.setState({ drunk: d, last: i, pot: pot * 2, r: r + 1 });
     };
     const gl = M.map((m, i) => ({ n: '0' + (i + 1), name: m[0], lvl: drunk[i] ? 6 : 78, label: drunk[i] ? (i === spiked ? '☠ ' + m[0] : m[0]) : '? ? ?', lc: drunk[i] ? '#f1ece4' : 'rgba(241,236,228,.5)', nc: i === last ? '#0b0909' : '#f1ece4', drink: () => drink(i) }));

@@ -108,7 +108,8 @@ music: [
 
 | 고치고 싶은 것 | 파일 |
 |---|---|
-| 각 층 글자·색·배치 | `casino/floors/*.html` (lobby, jackpot, sicbo, poker, lastcall, mahjong, chess) |
+| 각 층 글자·색·배치 (PC) | `casino/floors/lobby.html`, `jackpot.html`, `sicbo.html`, `poker.html`, `lastcall.html`, `mahjong.html`, `chess.html` |
+| 각 층 글자·색·배치 (폰, 너비 720px 이하) | `casino/floors/m-lobby.html` … `m-chess.html` |
 | 층 순서·아래 버튼 이름 | `casino/casino.js` 맨 위 `FLOORS` |
 | 아래 층 버튼 줄·메뉴 서랍·팝업 테두리 | `casino/casino.css` |
 | 프로필·로그·방명록 내용 | 원래대로 `config.js`, `data/`, `posts/` |
@@ -117,3 +118,5 @@ music: [
 - 게임 규칙(배당, 칩 기준)은 각 층 파일 맨 아래 `<script type="text/x-dc">` 안에 있어요.
 - 칩은 방문자 브라우저마다 저장돼요 (`localStorage` 의 `baobei_chips_v1`).
 - `casino/dc.js` 는 층 파일을 화면에 띄우는 실행기라서 건드릴 일이 없어요.
+- 게임 확률은 단계가 올라갈수록 낮아져요. 각 층 파일에서 `하우스 보정` 주석이 달린 줄의 숫자(예: `0.28`, `0.3`)를 바꾸면 조절돼요.
+- 화면은 창 크기에 맞춰 여백 없이 꽉 채워요. 가장자리에 붙은 배경·띠는 늘어나고 나머지는 가운데를 지켜요.

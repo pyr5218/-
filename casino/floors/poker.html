@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 @keyframes g2{0%,100%{clip-path:inset(0 0 100% 0);transform:none}30%{clip-path:inset(78% 0 6% 0);transform:translate(4px,0)}31%{clip-path:inset(20% 0 66% 0);transform:translate(-7px,0)}32%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(50% 0 30% 0);transform:translate(-4px,0)}81%{clip-path:inset(0 0 100% 0)}}
 .spin{animation:spin 18s linear infinite}.spinr{animation:spin 26s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.tick{display:inline-flex;white-space:nowrap;animation:tick 22s linear infinite}
+.tick{display:inline-flex;white-space:nowrap;animation:tick 60s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tickv{display:flex;flex-direction:column;animation:tickv 16s linear infinite}
 @keyframes tickv{to{transform:translateY(-50%)}}
@@ -252,7 +252,9 @@ class Component extends DCLogic {
     const ph = st.ph || 'idle', h = st.h || [], held = st.held || {}, r = st.r || 0, row = st.row == null ? 8 : st.row;
     const deal = () => { if (ph === 'hold' || bank < 50 || common.locked) return; const deck = newDeck(); const nh = [0, 1, 2, 3, 4].map(() => deck.pop());
       this.setBank(bank - 50, { ph: 'hold', h: nh, deck, held: {}, row: evalH(nh), r: r + 1 }); };
-    const draw = () => { if (ph !== 'hold') return; const deck = st.deck.slice(); const nh = h.map((c, k) => held[k] ? c : deck.pop()); const rw = evalH(nh);
+    const draw = () => { if (ph !== 'hold') return; const deck = st.deck.slice(); let nh = h.map((c, k) => held[k] ? c : deck.pop()); let rw = evalH(nh);
+      // 하우스 보정: 35% 확률로 바꾼 카드를 한 번 더 뽑아 더 나쁜 패를 줘요
+      if (rw < 8 && Math.random() < 0.35 && deck.length >= 5) { const nh2 = h.map((c, k) => held[k] ? c : deck.pop()); const rw2 = evalH(nh2); if (rw2 > rw) { nh = nh2; rw = rw2; } }
       this.setBank(bank + ROWS[rw][1] * 50, { ph: 'done', h: nh, deck, held: {}, row: rw, r: r + 1 }); };
     const hand = (ph === 'idle' ? [0, 1, 2, 3, 4].map(() => ({ i: 0, r: 'A', s: '♠' })) : h).map((c, k) => Object.assign(vis(c, ph === 'idle', 'deal'),
       { held: held[k] ? 1 : 0, y: held[k] ? -18 : 0, rot: [-5, -2, 1, 3, 6][k], hold: () => { if (ph !== 'hold') return; const o = Object.assign({}, held); o[k] = !o[k]; this.setState({ held: o }); } }));

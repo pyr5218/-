@@ -2,30 +2,31 @@
    각 층 안쪽 디자인은 casino/floors/*.html 안의 <style> 에서 바꿔요. */
 :root { --c-red: #e0112b; --c-blk: #0b0909; --c-wht: #f4efe6; --bar: 52px; }
 
-body.casino { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--c-blk); color: var(--c-wht); }
+html:has(body.casino) { overflow: hidden; height: 100%; }
+body.casino { margin: 0; position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; background: var(--c-blk); color: var(--c-wht); }
 
 /* 무대: 1280×800 시안을 화면에 맞춰 줄여요 */
 .stage-frame { position: fixed; left: 0; right: 0; top: 0; bottom: var(--bar); overflow: hidden; background: var(--c-blk); }
-.stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; }
+.stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; overflow: hidden; }
 
 /* 아래 층 버튼 줄 */
 .floorbar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: stretch; background: var(--c-blk); border-top: 2px solid var(--c-red); z-index: 5; font-family: 'Archivo Narrow', 'Noto Sans KR', sans-serif; }
 .floorbar button { all: unset; cursor: pointer; }
 .fb-brand { display: flex; align-items: center; padding: 0 18px; color: var(--c-wht); text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: .04em; white-space: nowrap; border-right: 1px solid #2a2222; }
 .fb-brand b { color: var(--c-red); font-family: 'Noto Serif SC', serif; margin-left: 4px; }
-.floors { flex: 1; display: flex; overflow-x: auto; scrollbar-width: none; }
+.floors { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
 .floors::-webkit-scrollbar { display: none; }
 .floors button { display: flex; align-items: center; gap: 8px; padding: 0 16px; border-right: 1px solid #2a2222; white-space: nowrap; font-size: 13px; letter-spacing: .08em; color: #b9b0a6; }
 .floors button b { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 18px; color: var(--c-wht); }
 .floors button:hover { color: var(--c-wht); background: #1a1414; }
 .floors button.on { background: var(--c-red); color: var(--c-blk); }
 .floors button.on b { color: var(--c-blk); }
-.fb-menu { display: flex; align-items: center; gap: 8px; padding: 0 20px; background: var(--c-wht); color: var(--c-blk); font-weight: 700; font-size: 14px; letter-spacing: .12em; }
+.fb-menu { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 20px; background: var(--c-wht); color: var(--c-blk); font-weight: 700; font-size: 14px; letter-spacing: .12em; }
 .fb-menu b { font-family: 'Noto Serif SC', serif; color: var(--c-red); }
 
 /* 메뉴 서랍 */
-.drawer { position: fixed; color: var(--c-blk); top: 0; right: 0; bottom: var(--bar); width: min(380px, 100%); background: var(--c-wht); color: var(--c-blk); transform: translateX(105%); transition: transform .28s cubic-bezier(.2,.8,.2,1); z-index: 8; overflow-y: auto; box-shadow: -8px 0 0 var(--c-red); }
-.drawer.open { transform: none; }
+.drawer { position: fixed; visibility: hidden; transition: transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s .28s; color: var(--c-blk); top: 0; right: 0; bottom: var(--bar); width: min(380px, 100%); background: var(--c-wht); color: var(--c-blk); transform: translateX(105%); z-index: 8; overflow-y: auto; box-shadow: -8px 0 0 var(--c-red); }
+.drawer.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
 .drawer-x { all: unset; cursor: pointer; position: absolute; right: 14px; top: 10px; font-size: 28px; line-height: 1; color: var(--c-red); z-index: 1; }
 .drawer .head { border-bottom: 2px solid var(--c-blk); padding: 18px 20px; }
 .drawer #brand { color: var(--c-blk); font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .04em; text-decoration: none; }
