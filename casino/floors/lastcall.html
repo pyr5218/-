@@ -128,11 +128,11 @@ a{color:inherit;text-decoration:none}
     <span style="position:absolute;left:12%;right:12%;bottom:0;height:30px;background:rgba(241,236,228,.3);box-shadow:inset 0 0 0 3px rgba(241,236,228,.75)"></span>
     <span aria-hidden="true" style="position:absolute;left:14px;top:20px;width:8px;height:200px;background:radial-gradient(circle,rgba(241,236,228,.7) 34%,transparent 38%) 0 0/4px 4px"></span>
     <span style="position:absolute;left:0;right:0;top:-30px;text-align:center;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:22px;color:{{ g.nc }}">{{ g.n }}</span>
-    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}">{{ g.label }}</span>
+    <span style="position:absolute;left:-10px;right:-10px;bottom:-30px;text-align:center;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.1em;color:{{ g.lc }}"><svg aria-hidden="true" viewBox="0 0 14 14" style="display:{{ g.sk }};width:12px;height:12px;margin-right:5px;vertical-align:-1px"><path d="M7 1C3.7 1 1.5 3.3 1.5 6.2c0 1.8.9 3.1 2.2 3.9V12h1.6v-1.2h1v1.2h1.4v-1.2h1v1.2h1.6v-1.9c1.3-.8 2.2-2.1 2.2-3.9C12.5 3.3 10.3 1 7 1Z" fill="currentColor"/><circle cx="4.9" cy="6.4" r="1.4" fill="#0b0909"/><circle cx="9.1" cy="6.4" r="1.4" fill="#0b0909"/></svg>{{ g.label }}</span>
   </button>
 </sc-for></div>
   <div class="{{ popc }}" style="position:absolute;left:250px;width:780px;top:690px;text-align:center">
-    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:13px;letter-spacing:.3em;color:#0b0909">{{ verdict }}</p>
+    <p style="margin:0;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:13px;letter-spacing:.3em;color:#0b0909"><svg aria-hidden="true" viewBox="0 0 14 14" style="display:{{ vsk }};width:12px;height:12px;margin-right:5px;vertical-align:-1px"><path d="M7 1C3.7 1 1.5 3.3 1.5 6.2c0 1.8.9 3.1 2.2 3.9V12h1.6v-1.2h1v1.2h1.4v-1.2h1v1.2h1.6v-1.9c1.3-.8 2.2-2.1 2.2-3.9C12.5 3.3 10.3 1 7 1Z" fill="currentColor"/><circle cx="4.9" cy="6.4" r="1.4" fill="#0b0909"/><circle cx="9.1" cy="6.4" r="1.4" fill="#0b0909"/></svg>{{ verdict }}</p>
     <p style="margin:4px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:30px;color:#f1ece4">{{ cur }} <a href="#" style="font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-style:normal;font-weight:800;font-size:13px;letter-spacing:.14em;color:#0b0909;border-bottom:2px solid #0b0909">ENTER →</a></p>
   </div>
   <button onClick="{{ refill }}" style="position:absolute;left:880px;top:256px;padding:6px 12px;background:#0b0909;color:#f1ece4;font-family:'Inter Tight','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:800;font-size:12px;letter-spacing:.14em">BUY-IN 200 ↻</button>
@@ -146,7 +146,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <p class="glitch rgb" data-t="06" style="position:absolute;right:20px;bottom:-30px;margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:230px;line-height:1;color:#c8102e">06</p>
   <div style="position:absolute;left:1036px;top:392px;width:236px;padding:10px 14px 10px;background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #c8102e;z-index:5">
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 02</span><span class="{{ bankfx }}" style="font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:10px;color:#ff2433">{{ delta }}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 04</span><span class="{{ bankfx }}" style="font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:10px;color:#ff2433">{{ delta }}</span></div>
     <div style="display:flex;align-items:flex-end;gap:12px;margin-top:2px">
       <p style="margin:0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-size:38px;line-height:1">{{ bankfmt }}</p>
       <div style="position:relative;flex:1;height:116px;overflow:hidden"><div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:200px;height:116px">
@@ -165,9 +165,9 @@ a{color:inherit;text-decoration:none}
 <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
   <div style="position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(11,9,9,.58)">
     <div class="lockfx" style="text-align:center;color:#f1ece4">
-      <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 02 IS LOCKED</p>
-      <p style="margin:8px 0 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:120px;line-height:1">撲克</p>
-      <p style="margin:6px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:30px">Bring 1,000 chips, 宝贝.</p>
+      <p style="margin:0;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:11px;letter-spacing:.4em;color:#ff2433">STAGE 04 IS LOCKED</p>
+      <p style="margin:8px 0 0;font-family:'Noto Serif SC','Pretendard Variable','Pretendard','Noto Sans KR';font-weight:900;font-size:120px;line-height:1">骰宝</p>
+      <p style="margin:6px 0 0;font-family:'Bodoni Moda','Pretendard Variable','Pretendard','Noto Sans KR';font-style:italic;font-size:30px">Bring 7,777 chips, 宝贝.</p>
       <p style="margin:6px 0 18px;font-family:'Space Mono','Noto Sans KR','Pretendard Variable';font-size:12px;color:rgba(241,236,228,.6)">지금 {{ bankfmt }}칩 · {{ short }}칩 더 모으면 열려요</p>
       <button onClick="{{ peek }}" class="b13 alt">구경만 하기 (PREVIEW)</button>
     </div>
@@ -210,25 +210,25 @@ class Component extends DCLogic {
       delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
       bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),
       prog: Math.min(100, Math.round(bank / nxt * 100)), nextTxt: cur >= 3 ? 'VIP 宝贝 ROOM까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') : 'STAGE 0' + (cur + 2) + '까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') + '칩',
-      locked: bank < 1000 && !st.peek, short: Math.max(0, 1000 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
+      locked: bank < 7777 && !st.peek, short: Math.max(0, 7777 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
       bailout: () => bank < 25 && this.setBank(bank + 100) };
     const drunk = st.drunk || {}, spiked = st.spiked == null ? 3 : st.spiked, last = st.last == null ? null : st.last, r = st.r || 0, pot = st.pot || 0, dead = !!st.dead;
     const drink = (i) => {
       if (common.locked || drunk[i] || !pot || dead) return;
       const d = Object.assign({}, drunk); d[i] = true;
-      // 하우스 보정: 독 없는 잔도 15% 확률로 독잔이 돼요
-      const hit = i === spiked || Math.random() < 0.15;
+      // 하우스 보정: 독 없는 잔도 20% 확률로 독잔이 돼요
+      const hit = i === spiked || Math.random() < 0.2;
       if (hit) this.setState({ drunk: d, last: i, spiked: i, pot: 0, dead: true, r: r + 1 });
       else this.setState({ drunk: d, last: i, pot: pot * 2, r: r + 1 });
     };
-    const gl = M.map((m, i) => ({ n: '0' + (i + 1), name: m[0], lvl: drunk[i] ? 6 : 78, label: drunk[i] ? (i === spiked ? '☠ ' + m[0] : m[0]) : '? ? ?', lc: drunk[i] ? '#f1ece4' : 'rgba(241,236,228,.5)', nc: i === last ? '#0b0909' : '#f1ece4', drink: () => drink(i) }));
+    const gl = M.map((m, i) => ({ n: '0' + (i + 1), name: m[0], lvl: drunk[i] ? 6 : 78, label: drunk[i] ? m[0] : '? ? ?', sk: drunk[i] && i === spiked ? 'inline-block' : 'none', lc: drunk[i] ? '#f1ece4' : 'rgba(241,236,228,.5)', nc: i === last ? '#0b0909' : '#f1ece4', drink: () => drink(i) }));
     const hit = dead && last === spiked;
     const left = 6 - Object.keys(drunk).length;
     const buy = () => { if (common.locked || bank < 200 || (pot && !dead)) return; this.setBank(bank - 200, { drunk: {}, last: null, spiked: Math.floor(Math.random() * 6), pot: 200, dead: false, r: r + 1 }); };
     const cash = () => { if (!pot || dead) return; this.setBank(bank + pot, { pot: 0, cashed: pot, last: null, r: r + 1 }); };
     return Object.assign(common, { gl, left, pot: pot ? pot.toLocaleString('en-US') : '—', cashOp: pot && !dead ? 1 : .25, fl: hit ? (r % 2 ? 'boom' : 'flash') : '',
-      verdict: !pot && !dead ? (st.cashed ? 'CASHED OUT +' + st.cashed : 'BUY-IN TO POUR THE GLASSES') : (hit ? '☠ SPIKED — THE POT IS GONE, 宝贝' : (last == null ? 'PICK YOUR POISON' : 'CLEAN SHOT — POT ×2')),
-      cur: hit ? 'take it easy.' : (last == null ? 'one of these is spiked.' : M[last][0]), popc: r % 2 ? 'pop' : 'popB', refill: buy, cash });
+      verdict: !pot && !dead ? (st.cashed ? 'CASHED OUT +' + st.cashed : 'BUY-IN TO POUR THE GLASSES') : (hit ? 'SPIKED — THE POT IS GONE, 宝贝' : (last == null ? 'PICK YOUR POISON' : 'CLEAN SHOT — POT ×2')),
+      cur: hit ? 'take it easy.' : (last == null ? 'one of these is spiked.' : M[last][0]), popc: r % 2 ? 'pop' : 'popB', refill: buy, cash, vsk: hit ? 'inline-block' : 'none' });
   }
 }
 </script>

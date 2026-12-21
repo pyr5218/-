@@ -45,6 +45,18 @@
   <div class="floors"></div>
 </nav>
 
+<!-- 게임 플레이 가이드: 왼쪽 아래 ? 버튼 (글은 casino/casino.js 의 GUIDES) -->
+<button class="help-fab" id="helpBtn" aria-label="플레이 가이드" hidden>?</button>
+<div class="help-ov" id="helpOv" hidden>
+  <section class="hg" role="dialog" aria-label="플레이 가이드">
+    <button class="hg-x" aria-label="닫기">×</button>
+    <p class="hg-k">HOW TO PLAY · 플레이 가이드</p>
+    <h3 class="hg-t"></h3>
+    <ol class="hg-list"></ol>
+    <p class="hg-n">칩은 이 기기 브라우저에 저장돼요. 25칩 아래면 CASINO(로비)에서 100칩을 빌려요.</p>
+  </section>
+</div>
+
 <!-- 큰 메뉴 버튼 (오른쪽 위, 어느 화면에서나 보여요) + 메뉴 전체 창 -->
 <button class="menu-fab" id="menuFab" aria-expanded="false" aria-controls="menuOv"><span class="bars" aria-hidden="true"></span>MENU <b>菜單</b></button>
 <div class="menu-ov" id="menuOv" hidden>
@@ -55,9 +67,9 @@
 
 <!-- 배경음악 플레이어 (config.js의 music이 비어 있으면 숨겨져요) -->
 <div class="player" id="player" hidden>
-  <button id="prev" aria-label="이전 곡">⏮</button>
-  <button id="pp" aria-label="재생">▶</button>
-  <button id="next" aria-label="다음 곡">⏭</button>
+  <button id="prev" aria-label="이전 곡"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z" fill="currentColor"/></svg></button>
+  <button id="pp" aria-label="재생"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+  <button id="next" aria-label="다음 곡"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2v12l8-6z" fill="currentColor"/></svg></button>
   <span class="tt" id="tt"></span>
   <div class="ticker"><div id="lyr"></div></div>
   <audio id="au" preload="metadata"></audio>

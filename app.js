@@ -162,14 +162,15 @@
 
   window.SITE_OPEN = function (k) { open(k); }; // 첫 화면의 바로가기 버튼(방명록 등)이 써요
 
-  var LOCK = '<span class="lock" aria-label="잠김">🔒</span>';
+  var LOCK = '<span class="lock" aria-label="잠김"><svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true" style="vertical-align:-1px"><path d="M3 6.5V4.2a3 3 0 0 1 6 0v2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="1" y="6.2" width="10" height="7.6" rx="1" fill="currentColor"/></svg></span>';
+  var PIN = '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" style="vertical-align:-1px"><path d="M8.6 1 13 5.4l-1.3 1.3-1-.4-2.4 2.4.3 2.7-1.2 1.2-2.6-2.6L1.6 13 1 12.4l3.2-3.2-2.6-2.6 1.2-1.2 2.7.3 2.4-2.4-.4-1z" fill="currentColor"/></svg>';
 
   function pager(pg, pages, attr) {
     if (pages < 2) return '';
     return '<nav class="pager"><button ' + attr + '="' + (pg - 1) + '"' + (pg ? '' : ' disabled') + '>← prev</button><span>' + (pg + 1) + ' / ' + pages + '</span><button ' + attr + '="' + (pg + 1) + '"' + (pg < pages - 1 ? '' : ' disabled') + '>next →</button></nav>';
   }
 
-  // 글 목록 (diary): 검색칸, 태그, 고정 글(📌)이 있어요
+  // 글 목록 (diary): 검색칸, 태그, 고정 글(핀)이 있어요
   function listView(k, pg, q, tag) {
     var src = D[k] || [], num = {}, per = C.perPage || 12;
     src.forEach(function (it, i) { num[it.id] = src.length - i; });
@@ -189,7 +190,7 @@
       p = Math.max(0, Math.min(p, pages - 1));
       var items = all.slice(p * per, p * per + per);
       box.innerHTML = items.length
-        ? '<ol class="rows">' + items.map(function (it) { return '<li' + (it.pinned ? ' class="pinned"' : '') + '><button data-id="' + esc(it.id) + '"><i>' + (it.pinned ? '📌' : String(num[it.id]).padStart(2, '0')) + '</i><span>' + esc(label(it)) + '</span>' + (it.locked ? LOCK : '') + '</button></li>'; }).join('') + '</ol>' + pager(p, pages, 'data-pg')
+        ? '<ol class="rows">' + items.map(function (it) { return '<li' + (it.pinned ? ' class="pinned"' : '') + '><button data-id="' + esc(it.id) + '"><i>' + (it.pinned ? PIN : String(num[it.id]).padStart(2, '0')) + '</i><span>' + esc(label(it)) + '</span>' + (it.locked ? LOCK : '') + '</button></li>'; }).join('') + '</ol>' + pager(p, pages, 'data-pg')
         : '<p class="empty">찾는 글이 없어요.</p>';
       box.querySelectorAll('[data-id]').forEach(function (b) { b.onclick = function () { openPost(k, b.dataset.id); }; });
       box.querySelectorAll('[data-pg]').forEach(function (b) { b.onclick = function () { draw(+b.dataset.pg); body.scrollTop = 0; }; });
@@ -383,7 +384,7 @@
         var hidden = e.text == null;
         return '<li data-gid="' + esc(e.id) + '"><div class="gb-head"><b>' + esc(e.name) + '</b><time>' + fmtDate(e.date) + '</time>' + (e.secret ? '<span class="gb-secret">비밀글</span>' : '') +
           '<span class="gb-acts">' + (owner ? '<button data-reply>답글</button>' : '') + '<button data-del>삭제</button></span></div>' +
-          '<p class="gb-text">' + (hidden ? '🔒 비밀글이에요.' : esc(e.text).replace(/\n/g, '<br>')) + '</p>' +
+          '<p class="gb-text">' + (hidden ? LOCK + ' 비밀글이에요.' : esc(e.text).replace(/\n/g, '<br>')) + '</p>' +
           (e.reply && e.reply.text != null ? '<div class="gb-reply"><small>↳ 주인 · ' + fmtDate(e.reply.date) + '</small><p>' + esc(e.reply.text).replace(/\n/g, '<br>') + '</p></div>' : '') +
           (owner ? '<form class="gb-rform" hidden><textarea rows="2" maxlength="1000" placeholder="답글 (비우고 저장하면 답글이 지워져요)">' + esc(e.reply && e.reply.text || '') + '</textarea><button>저장</button></form>' : '') + '</li>';
       }).join('') + '</ol>' : '<p class="empty">아직 남겨진 글이 없어요.</p>') + pager(p, pages, 'data-gpg');
@@ -550,8 +551,8 @@
       spans.forEach(function (s, i) { s.classList.toggle('now', i === k); });
       lyr.style.transform = 'translateX(' + (k < 0 ? 0 : -spans[k].offsetLeft) + 'px)';
     }
-    au.addEventListener('play', function () { $('pp').textContent = '⏸'; });
-    au.addEventListener('pause', function () { $('pp').textContent = '▶'; });
+    au.addEventListener('play', function () { $('pp').innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>'; });
+    au.addEventListener('pause', function () { $('pp').innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg>'; });
     au.addEventListener('timeupdate', sync);
     au.addEventListener('ended', function () { load(ti + 1); au.play().catch(function () {}); });
     $('pp').onclick = function () { au.paused ? au.play().catch(function () {}) : au.pause(); };

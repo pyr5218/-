@@ -80,8 +80,8 @@
         '<button type="button" data-act="quote" title="인용">❝</button>' +
         '<button type="button" data-act="hr" title="구분선">―</button>' +
         '<button type="button" data-cmd="insertUnorderedList" title="목록">•</button>' +
-        '<button type="button" data-act="link" title="링크">🔗</button>' +
-        '<button type="button" data-act="image" title="사진">🖼</button>' +
+        '<button type="button" data-act="link" title="링크"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.3-1.3a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.3 1.3a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>' +
+        '<button type="button" data-act="image" title="사진"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="6" r="1.3" fill="currentColor"/><path d="M2.5 12.5l4-4 3 3 2-2 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
         '<button type="button" data-act="mdblock" title="마크다운 블록: 마크다운으로 쓴 부분을 글 안에 넣어요">MD 블록</button>' +
         '<button type="button" data-act="htmlblock" title="HTML 블록: HTML 코드를 그대로 글 안에 넣어요">HTML 블록</button>' +
         '<button type="button" data-act="spoiler" title="검열: 선택한 글을 흐리게 가려요 (누르면 보임). 검열된 글 안에서 누르면 풀려요">검열</button>' +

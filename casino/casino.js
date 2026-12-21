@@ -11,12 +11,12 @@
   var FLOORS = [
     { key: 'home',     label: 'HOME',         zh: '主頁', hidden: true },   // 첫 화면 (아래 줄엔 HOME 버튼으로 따로 있어요)
     { key: 'lobby',    label: 'CASINO',       zh: '大堂' },
-    { key: 'jackpot',  label: '01 JACKPOT',   zh: '骰宝' },
-    { key: 'sicbo',    label: '01 SIC BO',    zh: '大小' },
-    { key: 'poker',    label: '02 POKER',     zh: '撲克' },
-    { key: 'lastcall', label: '02 LAST CALL', zh: '毒酒' },
-    { key: 'mahjong',  label: '03 MAHJONG',   zh: '麻將' },
-    { key: 'chess',    label: '04 CHESS',     zh: '棋' }
+    { key: 'poker',    label: '01 POKER',     zh: '撲克' },
+    { key: 'mahjong',  label: '02 MAHJONG',   zh: '麻將' },
+    { key: 'chess',    label: '03 CHESS',     zh: '棋' },
+    { key: 'jackpot',  label: '04 JACKPOT',   zh: '骰宝' },
+    { key: 'sicbo',    label: '04 SIC BO',    zh: '大小' },
+    { key: 'lastcall', label: '04 LAST CALL', zh: '毒酒' }
   ];
   var DESK = { w: 1280, h: 800, prefix: '' };     // PC 시안 크기
   var PHONE = { w: 390, h: 796, prefix: 'm-' };   // 폰 시안 크기
@@ -99,6 +99,7 @@
     var f = FLOORS.filter(function (x) { return x.key === key; })[0] || FLOORS[0];
     if (f.key === curKey) return;
     curKey = f.key;
+    helpSync();
     bar.querySelector('.fb-home').classList.toggle('on', f.key === 'home');
     fit(true);
     var size = curSize, file = size.prefix + f.key + '.html';
@@ -121,6 +122,56 @@
       root.innerHTML = '<p style="color:#fff;font:14px monospace;padding:40px">층을 불러오지 못했어요: ' + file + '</p>';
     });
   }
+
+  /* ── ? 버튼: 게임마다 플레이 가이드 (글은 여기서 고쳐요) ── */
+  var GUIDES = {
+    lobby: ['THE CASINO 大堂', [
+      ['칩', '처음 오면 300칩을 줘요. 칩은 이 기기 브라우저에 저장돼요.'],
+      ['단계', '칩이 모이면 다음 단계가 열려요. 01 포커(0) → 02 마작(1,000) → 03 체스(3,000) → 04 확률 게임(7,777).'],
+      ['대출', '칩이 25개 아래로 떨어지면 HOUSE RULES의 버튼으로 딜러에게 100칩을 빌려요.'],
+      ['VIP', '20,000칩을 모으면 VIP 宝贝 ROOM이에요.']]],
+    poker: ['01 撲克 POKER', [
+      ['시작', 'DEAL을 누르면 50칩을 내고 카드 5장을 받아요.'],
+      ['고르기', '남길 카드를 눌러 HOLD 해요. 다시 누르면 풀려요.'],
+      ['바꾸기', 'DRAW를 누르면 HOLD 안 한 카드만 새로 받아요.'],
+      ['배당', '완성된 패가 왼쪽 배당표에 있으면 50칩 × 배수만큼 받아요. J 이상 원 페어부터 돈을 돌려받아요.']]],
+    mahjong: ['02 麻將 MAHJONG', [
+      ['짝 맞추기', '패를 하나 누르고, 같은 그림의 패를 하나 더 누르면 짝이 돼서 사라져요. 짝마다 +60칩.'],
+      ['틀리면', '다른 그림이면 −50칩이고, 가끔 그 두 패가 다른 자리로 섞여요.'],
+      ['완성', '24장을 다 맞추면 +600칩 보너스.'],
+      ['새 판', 'NEW WALL(−200칩)로 패를 새로 섞어요.']]],
+    chess: ['03 棋 CHESS', [
+      ['목표', '흰색 차례예요. 딱 한 수로 체크메이트를 찾아요.'],
+      ['두는 법', '움직일 흰 말을 누르고, 갈 칸을 눌러요.'],
+      ['칩', '처음 맞히면 +1,500칩, 이미 푼 문제는 +100칩, 틀리면 −800칩.'],
+      ['문제 바꾸기', '목록에서 고르거나 ◀◀ ▶▶ 로 넘겨요.']]],
+    jackpot: ['04 骰宝 JACKPOT', [
+      ['걸기', 'BET 버튼으로 한 판에 걸 칩(25 / 100 / 250)을 골라요.'],
+      ['돌리기', 'SPIN이나 레버를 눌러 릴 3개를 돌려요.'],
+      ['배당', '가운데 줄 그림 3개가 같으면 배당표 배수만큼, 2개가 같으면 건 칩의 1.5배를 받아요.']]],
+    sicbo: ['04 大小 SIC BO', [
+      ['고르기', '小(합 4–10) 또는 大(합 11–17) 중 하나를 골라요.'],
+      ['걸기', '칩(25 / 100 / 500)을 골라요.'],
+      ['굴리기', '摇 SHAKE로 주사위 3개를 굴려요. 맞히면 건 만큼 더 받아요.'],
+      ['豹子', '세 주사위가 모두 같은 숫자면 어느 쪽이든 져요.']]],
+    lastcall: ['04 毒酒 LAST CALL', [
+      ['시작', 'BUY-IN 200으로 판돈 200칩을 걸고 잔 6개를 채워요.'],
+      ['마시기', '잔을 하나 골라 마셔요. 깨끗한 잔이면 판돈이 2배가 돼요.'],
+      ['독잔', '독이 든 잔이면 판돈을 전부 잃어요. 잔 하나에는 꼭 독이 있어요.'],
+      ['멈추기', '원할 때 CASH OUT 하면 판돈을 칩으로 받아요.']]]
+  };
+  var helpBtn = document.getElementById('helpBtn'), helpOv = document.getElementById('helpOv');
+  function helpSync() { helpBtn.hidden = !GUIDES[curKey]; if (!GUIDES[curKey]) helpOv.hidden = true; }
+  function helpOpen() {
+    var g = GUIDES[curKey]; if (!g) return;
+    helpOv.querySelector('.hg-t').textContent = g[0];
+    helpOv.querySelector('.hg-list').innerHTML = g[1].map(function (r, i) {
+      return '<li><i>' + String(i + 1).padStart(2, '0') + '</i><b>' + r[0] + '</b><span>' + r[1] + '</span></li>'; }).join('');
+    helpOv.hidden = false;
+  }
+  helpBtn.onclick = helpOpen;
+  helpOv.addEventListener('click', function (e) { if (e.target === helpOv || e.target.closest('.hg-x')) helpOv.hidden = true; });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') helpOv.hidden = true; });
 
   function fromHash() { return (location.hash || '').replace(/^#/, '') || 'home'; }
   addEventListener('hashchange', function () { go(fromHash()); });
