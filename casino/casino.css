@@ -7,6 +7,8 @@ body.casino { margin: 0; position: fixed; inset: 0; overflow: hidden; overscroll
 
 /* 무대: 1280×800 시안을 화면에 맞춰 줄여요 */
 .stage-frame { position: fixed; left: 0; right: 0; top: 0; bottom: var(--bar); overflow: hidden; background: var(--c-blk); }
+.stage-frame.scroll { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.stage-frame.scroll::-webkit-scrollbar { display: none; }
 .stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; overflow: hidden; }
 
 /* 아래 층 버튼 줄 */

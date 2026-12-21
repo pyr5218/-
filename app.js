@@ -401,6 +401,7 @@
   }
 
   READY.then(function () {
+    window.SITE_DATA = D; try { dispatchEvent(new Event('site-data')); } catch (e) {} // 첫 화면 메뉴의 글 개수
     buildMenu();
     homeWidgets();
     player();

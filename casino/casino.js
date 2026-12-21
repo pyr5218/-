@@ -9,6 +9,7 @@
   'use strict';
 
   var FLOORS = [
+    { key: 'home',     label: 'HOME',         zh: '主頁', hidden: true },   // 첫 화면 (아래 줄엔 HOME 버튼으로 따로 있어요)
     { key: 'lobby',    label: 'CASINO',       zh: '大堂' },
     { key: 'jackpot',  label: '01 JACKPOT',   zh: '骰宝' },
     { key: 'sicbo',    label: '01 SIC BO',    zh: '大小' },
@@ -19,6 +20,7 @@
   ];
   var DESK = { w: 1280, h: 800, prefix: '' };     // PC 시안 크기
   var PHONE = { w: 390, h: 796, prefix: 'm-' };   // 폰 시안 크기
+  var PHONE_HOME = { w: 390, h: 1240, prefix: 'm-', scroll: true }; // 폰 첫 화면은 길어서 세로로 내려 봐요
   var PHONE_MAX = 720;                            // 이 너비 이하면 폰 시안을 써요
 
   var stage = document.getElementById('stage');
@@ -80,37 +82,27 @@
       if (x.t || y.t) st.translate = x.t + 'px ' + y.t + 'px';
     });
   }
-  function fitOnly() { var k = curKey; fit(true); }
+  function sizeFor(k) { return isPhone() ? (k === 'home' ? PHONE_HOME : PHONE) : DESK; }
   function fit(noRemount) {
-    var size = isPhone() ? PHONE : DESK;
+    var size = sizeFor(curKey);
     var bw = frame.clientWidth, bh = frame.clientHeight;
-    var s = Math.min(bw / size.w, bh / size.h);
-    box = { s: s, W: Math.ceil(bw / s), H: Math.ceil(bh / s) };
+    var s = size.scroll ? bw / size.w : Math.min(bw / size.w, bh / size.h);
+    box = { s: s, W: Math.ceil(bw / s), H: Math.max(size.h, Math.ceil(bh / s)) };
+    frame.classList.toggle('scroll', !!size.scroll);
     stage.style.width = box.W + 'px'; stage.style.height = box.H + 'px';
     stage.style.transform = 'scale(' + s + ')';
-    if (!bw || !bh) { curSize = curSize || size; return; }   // 홈 화면일 땐 무대가 숨어 있어요
-    if (size !== curSize) { var k = curKey; curKey = null; curSize = size; if (k && k !== 'home') go(k); else curKey = k; }
+    if (size !== curSize) { var k = curKey; curKey = null; curSize = size; if (k && !noRemount) go(k); else curKey = k; }
     else if (mounted) mounted.redraw();
   }
 
-  var home = document.getElementById('homeScreen');
-  function showHome(on) {
-    home.hidden = !on; frame.hidden = on;
-    document.body.classList.toggle('on-home', on);
-    bar.querySelector('.fb-home').classList.toggle('on', on);
-  }
   function go(key) {
-    var f = FLOORS.filter(function (x) { return x.key === key; })[0];
-    if (!f) {                                    // 주소에 층 이름이 없으면 = 첫 화면(홈)
-      if (mounted) { mounted.unmount(); mounted = null; }
-      curKey = 'home'; showHome(true);
-      bar.querySelectorAll('.floors button').forEach(function (b) { b.classList.remove('on'); });
-      return;
-    }
+    var f = FLOORS.filter(function (x) { return x.key === key; })[0] || FLOORS[0];
     if (f.key === curKey) return;
-    curKey = f.key; showHome(false);
-    requestAnimationFrame(function () { if (curKey === f.key) fitOnly(); });
+    curKey = f.key;
+    bar.querySelector('.fb-home').classList.toggle('on', f.key === 'home');
+    fit(true);
     var size = curSize, file = size.prefix + f.key + '.html';
+    frame.scrollTop = 0;
     bar.querySelectorAll('button[data-floor]').forEach(function (b) {
       var on = b.dataset.floor === f.key; b.classList.toggle('on', on);
       if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -135,16 +127,17 @@
   var rt; addEventListener('resize', function () { cancelAnimationFrame(rt); rt = requestAnimationFrame(fit); });
 
   /* 층 버튼 */
-  bar.querySelector('.floors').innerHTML = FLOORS.map(function (f) {
+  bar.querySelector('.floors').innerHTML = FLOORS.filter(function (f) { return !f.hidden; }).map(function (f) {
     return '<button data-floor="' + f.key + '"><b>' + f.zh + '</b><span>' + f.label + '</span></button>';
   }).join('');
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-floor]'); if (!b) return;
-    if (b.dataset.floor === 'home') { history.pushState(null, '', location.pathname); go('home'); }
+    if (b.dataset.floor === 'home') { history.pushState(null, '', '/'); go('home'); }
     else location.hash = b.dataset.floor;
   });
 
-  curSize = isPhone() ? PHONE : DESK;
-  go(fromHash());
+  curKey = fromHash(); if (!FLOORS.some(function (f) { return f.key === curKey; })) curKey = 'home';
+  curSize = sizeFor(curKey); var first = curKey; curKey = null;
+  go(first);
   addEventListener('popstate', function () { var k = fromHash(); if (k !== curKey) go(k); });
 })();

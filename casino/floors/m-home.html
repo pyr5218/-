@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>홈 · 첫 화면 (폰)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Archivo+Narrow:wght@500;700&family=Archivo+Black&family=Anton&family=Inter+Tight:wght@400;600;800;900&family=Space+Mono:wght@400;700&family=Pinyon+Script&family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Pen+Script&display=swap">
+<style>
+body{margin:0}
+
+*{box-sizing:border-box}
+button{all:unset;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.grain{position:absolute;inset:-60px;pointer-events:none;animation:grain .6s steps(1) infinite;z-index:40}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-30px,-8px)}80%{transform:translate(12px,30px)}}
+.flick{animation:flick 4.2s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:1}41%{opacity:.35}42%{opacity:1}43%{opacity:.6}44%{opacity:1}77%{opacity:.8}78%{opacity:1}}
+.jit{animation:jit 2.6s steps(1) infinite}
+@keyframes jit{0%,100%{transform:translate(0,0)}61%{transform:translate(-3px,1px)}62%{transform:translate(4px,-1px)}63%{transform:translate(0,0)}88%{transform:translate(2px,2px)}89%{transform:translate(0,0)}}
+.glitch{position:relative;display:block;width:max-content}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.glitch::before{color:var(--g1,#d0202a);animation:g1 2.8s steps(1) infinite;mix-blend-mode:multiply}
+.glitch::after{color:var(--g2,#0d0c0c);animation:g2 3.4s steps(1) infinite}
+.glitch.on-dark::before{mix-blend-mode:normal}
+@keyframes g1{0%,100%{clip-path:inset(0 0 100% 0);transform:none}10%{clip-path:inset(12% 0 70% 0);transform:translate(-6px,0)}11%{clip-path:inset(60% 0 22% 0);transform:translate(5px,0)}12%{clip-path:inset(0 0 100% 0)}55%{clip-path:inset(40% 0 44% 0);transform:translate(8px,0)}56%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%,100%{clip-path:inset(0 0 100% 0);transform:none}30%{clip-path:inset(78% 0 6% 0);transform:translate(4px,0)}31%{clip-path:inset(20% 0 66% 0);transform:translate(-7px,0)}32%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(50% 0 30% 0);transform:translate(-4px,0)}81%{clip-path:inset(0 0 100% 0)}}
+.spin{animation:spin 18s linear infinite}.spinr{animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tick{display:inline-flex;white-space:nowrap;animation:tick 60s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tickv{display:flex;flex-direction:column;animation:tickv 16s linear infinite}
+@keyframes tickv{to{transform:translateY(-50%)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{background-size:8px 8px}}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(var(--r2,0deg))}}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.scan{position:absolute;left:0;right:0;height:120px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 50%,transparent);animation:scan 5s linear infinite;z-index:39}
+@keyframes scan{from{top:-120px}to{top:820px}}
+.shake{animation:shake .5s steps(2)}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-14px,6px) rotate(-14deg)}50%{transform:translate(12px,-8px) rotate(10deg)}75%{transform:translate(-6px,4px) rotate(-6deg)}100%{transform:none}}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(1.6) rotate(-14deg);opacity:0}}
+.stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(2.2) rotate(var(--sr,-8deg));opacity:0}to{transform:scale(1) rotate(var(--sr,-8deg));opacity:1}}
+.slidein{animation:slidein .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes slidein{from{transform:translateY(40px);opacity:0}}
+.hov{transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.hov:hover{transform:translateY(-14px) rotate(var(--hr,0deg))}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.shakeB{animation:shakeB .5s steps(2)}
+@keyframes shakeB{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(12px,-6px) rotate(12deg)}50%{transform:translate(-10px,8px) rotate(-10deg)}75%{transform:translate(6px,-4px) rotate(5deg)}100%{transform:none}}
+.popB{animation:popB .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popB{from{transform:scale(1.6) rotate(10deg);opacity:0}}
+
+.vhs{position:absolute;left:0;right:0;height:6px;pointer-events:none;z-index:41;background:rgba(255,255,255,.18);mix-blend-mode:overlay;animation:vhs 7s steps(1) infinite;opacity:0}
+@keyframes vhs{0%{top:12%;opacity:0}30%{top:31%;opacity:.9;transform:translateX(-8px)}31%{opacity:0}62%{top:66%;opacity:.8;transform:translateX(6px)}63%{opacity:0}88%{top:84%;opacity:.7}89%{opacity:0}}
+.rgb{animation:rgb 3.2s steps(1) infinite}
+@keyframes rgb{0%,100%{text-shadow:none;transform:none}47%{text-shadow:-4px 0 #ff2433,4px 0 #00000088;transform:skewX(-6deg)}48%{text-shadow:3px 0 #ff2433,-3px 0 #000;transform:translateX(5px)}49%{text-shadow:none;transform:none}83%{text-shadow:-2px 0 #ff2433;transform:translateX(-3px)}84%{text-shadow:none;transform:none}}
+.slice{animation:slice 4.4s steps(1) infinite}
+@keyframes slice{0%,100%{clip-path:none;transform:none}20%{clip-path:polygon(0 0,100% 0,100% 40%,0 40%);transform:translateX(-12px)}21%{clip-path:polygon(0 52%,100% 52%,100% 70%,0 70%);transform:translateX(10px)}22%{clip-path:none;transform:none}71%{clip-path:polygon(0 10%,100% 10%,100% 22%,0 22%);transform:translateX(14px)}72%{clip-path:none;transform:none}}
+.reel-run{animation:reel .16s linear infinite}
+@keyframes reel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.lever{transition:transform .35s cubic-bezier(.3,1.6,.4,1)}
+.spinrec{animation:spin 3.2s linear infinite}
+.spinfast{animation:spin .7s linear infinite}
+.pour{animation:pour 1.2s ease-in-out infinite}
+@keyframes pour{50%{transform:scaleY(.94)}}
+.cup-shake{animation:cupshake .9s steps(2)}
+@keyframes cupshake{0%,100%{transform:none}20%{transform:translate(-16px,-10px) rotate(-8deg)}40%{transform:translate(14px,-6px) rotate(7deg)}60%{transform:translate(-10px,-12px) rotate(-6deg)}80%{transform:translate(8px,-4px) rotate(4deg)}}
+.flash{animation:flash .6s steps(2) 2}
+@keyframes flash{50%{background:#ff2433}}
+.drift{animation:drift 30s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.drifty{animation:drifty 40s linear infinite}
+@keyframes drifty{to{transform:translateY(-50%)}}
+
+.drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.lockfx{animation:lockfx 3.6s steps(1) infinite}
+@keyframes lockfx{0%,100%{transform:none}50%{transform:translateX(-3px)}51%{transform:none}}
+.b13{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;background:#0b0909;color:#f1ece4;font-family:"Archivo Narrow";font-weight:700;font-size:17px;letter-spacing:.12em;box-shadow:5px 5px 0 #ff2433;transition:transform .15s, box-shadow .15s}
+.b13:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #ff2433}
+.b13:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #ff2433}
+.b13.alt{background:#f1ece4;color:#0b0909;box-shadow:5px 5px 0 #0b0909}
+.b13.off{opacity:.3;pointer-events:none}
+.tile{transition:transform .2s, opacity .35s}
+.tile:hover{transform:translateY(-4px)}
+
+
+</style>
+</helmet>
+
+<div style="position:relative;width:390px;height:1240px;overflow:hidden;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>'), repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), radial-gradient(ellipse 80% 70% at 50% 40%, #8c141c, #4a080d 120%);color:#0b0909;font-family:'Noto Sans KR',sans-serif">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="9" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.55" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<filter id="photocopy"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 0 1"/><feFuncG type="discrete" tableValues="0 0 1"/><feFuncB type="discrete" tableValues="0 0 1"/></feComponentTransfer></filter>
+</svg>
+  <p class="glitch rgb" data-t="Take it easy," style="position:absolute;left:12px;top:-2px;margin:0;font-family:'Archivo Narrow';font-weight:700;font-size:72px;line-height:1;letter-spacing:-.035em;color:#0b0909;transform:scaleY(1.2);transform-origin:top left;--g1:#ff2433">Take it easy,</p>
+  <div style="position:absolute;left:14px;top:92px;display:flex;align-items:flex-end;gap:2px;line-height:.9">
+    <p class="glitch slice" data-t="宝" style="margin:0;font-family:'Noto Serif SC';font-weight:900;font-size:96px;color:#0b0909;--g1:#ff2433">宝</p>
+    <p class="glitch slice" data-t="贝" style="margin:0;font-family:'Noto Serif SC';font-weight:900;font-size:96px;color:transparent;-webkit-text-stroke:2px #0b0909;--g1:#ff2433">贝</p>
+  </div>
+  <p style="position:absolute;left:226px;top:104px;margin:0;font-family:'Space Mono';font-size:9px;line-height:1.7;letter-spacing:.2em">bǎo bèi<br>MY ROOM<br>{{ clock }}</p>
+  <span class="jit" style="position:absolute;left:236px;top:178px;padding:2px 8px;background:#0b0909;color:#ff2433;font-family:'Archivo Narrow';font-weight:700;font-style:italic;font-size:20px;letter-spacing:.01em">#宝贝4LIFE</span>
+  <div style="position:absolute;left:12px;right:16px;top:222px">
+    <p style="margin:0 0 8px;font-family:'Space Mono';font-weight:700;font-size:10px;letter-spacing:.24em">INDEX — 카테고리</p>
+    
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <div style="margin-bottom:9px">
+        <button onClick="{{ r.click }}" class="hov" style="display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:8px 12px;background:{{ r.bg }};color:{{ r.fg }};box-shadow:5px 5px 0 {{ r.sh }},inset 0 0 0 2px #0b0909;--hr:-1deg">
+          <span style="font-family:'Anton';font-size:26px;line-height:1">{{ r.n }}</span>
+          <span style="font-family:'Archivo Narrow';font-weight:700;font-size:23px;line-height:1.05;letter-spacing:.01em">{{ r.name }} <span style="font-family:'Space Mono';font-weight:400;font-size:11px">{{ r.cnt }}</span></span>
+          <span style="font-family:'Archivo Narrow';font-weight:700;font-size:20px">{{ r.arrow }}</span>
+        </button>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:52px">
+          <sc-for list="{{ r.subs }}" as="s" hint-placeholder-count="0">
+            <button onClick="{{ s.click }}" style="margin-top:7px;padding:3px 10px;background:#f1ece4;color:#0b0909;font-family:'Archivo Narrow';font-weight:700;font-size:14px;letter-spacing:.04em;box-shadow:3px 3px 0 #0b0909">{{ s.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  
+  <div class="hov" style="position:absolute;left:28px;top:610px;width:330px;padding:10px 10px 0;background:#f1ece4;box-shadow:7px 7px 0 #0b0909;transform:rotate(-1.6deg);--hr:-1.6deg;z-index:3">
+    <span aria-hidden="true" style="position:absolute;left:-16px;top:8px;width:80px;height:22px;background:rgba(241,236,228,.8);transform:rotate(-36deg);box-shadow:0 2px 0 rgba(0,0,0,.15)"></span>
+    <span aria-hidden="true" style="position:absolute;right:-16px;top:8px;width:80px;height:22px;background:rgba(241,236,228,.8);transform:rotate(34deg);box-shadow:0 2px 0 rgba(0,0,0,.15)"></span>
+    <div style="position:relative;height:380px;overflow:hidden;background:radial-gradient(circle,rgba(11,9,9,.6) 30%,transparent 34%) 0 0/5px 5px,linear-gradient(160deg,#c8202c,#4a060c);filter:url(#rough2)">
+      <sc-if value="{{ hasImg }}" hint-placeholder-val="{{ false }}">
+        <img src="{{ pairImage }}" alt="{{ names }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.9)">
+      </sc-if>
+      <sc-if value="{{ noImg }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f1ece4">
+          <span style="font-family:'Archivo Black';font-size:30px;line-height:1">PAIR<br>PHOTO</span>
+          <span style="margin-top:8px;font-family:'Space Mono';font-size:10px;line-height:1.6;opacity:.8">config.js → home.pairImage</span>
+        </div>
+      </sc-if>
+      <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle,rgba(11,9,9,.4) 30%,transparent 34%) 0 0/4px 4px;mix-blend-mode:multiply;opacity:.55"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 2px 9px;color:#0b0909">
+      <span style="font-family:'Archivo Narrow';font-weight:700;font-size:18px;letter-spacing:.04em;white-space:nowrap">{{ names }}</span>
+      <span style="font-family:'Bodoni Moda';font-style:italic;font-size:13px;text-align:right">{{ cap }}</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:12px;right:12px;top:1080px;height:66px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#0b0909;color:#f1ece4;z-index:5">
+    <div><p style="margin:0;font-family:'Space Mono';font-size:9px;letter-spacing:.22em;color:#ff2433">YOUR CHIPS · STAGE 01 <span class="{{ bankfx }}" style="display:inline-block">{{ delta }}</span></p>
+      <p style="margin:0;font-family:'Bodoni Moda';font-size:32px;line-height:1">{{ bankfmt }}</p></div>
+    <div style="position:relative;width:100px;height:56px;overflow:hidden"><div style="position:absolute;left:0;bottom:0;width:200px;height:116px;transform:scale(.48);transform-origin:0 100%"><div aria-hidden="true" style="position:absolute;left:0;bottom:0;width:200px;height:116px">
+  <sc-for list="{{ chips }}" as="k" hint-placeholder-count="12">
+    <span class="{{ k.cls }}" style="position:absolute;left:{{ k.x }}px;bottom:{{ k.y }}px;width:44px;height:14px;border-radius:50%/7px;background:repeating-linear-gradient(90deg,{{ k.c }} 0 6px,{{ k.e }} 6px 9px),{{ k.c }};box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.25)"></span>
+  </sc-for>
+  <sc-for list="{{ tlabels }}" as="l" hint-placeholder-count="3">
+    <span style="position:absolute;left:{{ l.x }}px;bottom:-40px;width:44px;text-align:center;font-family:'Space Mono';font-size:9px;color:#f1ece4">{{ l.v }}</span>
+  </sc-for>
+</div></div></div>
+    <div style="flex:1;min-width:0"><div style="height:3px;background:rgba(241,236,228,.55)"><div style="height:3px;width:{{ prog }}%;background:#ff2433;transition:width .6s"></div></div>
+      <p style="margin:5px 0 0;font-family:'Space Mono';font-size:9px;color:rgba(241,236,228,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nextTxt }}</p></div>
+  </div>
+  <a href="#lobby" class="hov" style="position:absolute;left:12px;right:12px;top:1158px;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#f1ece4;color:#0b0909;box-shadow:4px 4px 0 #0b0909;z-index:5">
+    <span style="font-family:'Noto Serif SC';font-weight:900;font-size:15px;letter-spacing:.04em;white-space:nowrap">骰宝 撲克 麻將 棋</span>
+    <span style="font-family:'Space Mono';font-weight:700;font-size:10px;letter-spacing:.14em;border-bottom:2px solid #c8102e">THE CASINO →</span></a>
+  <svg aria-hidden="true" class="flick" viewBox="0 0 100 100" style="position:absolute;left:330px;top:580px;width:30px;height:30px"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z" fill="#0b0909"/></svg>
+  <div style="position:absolute;left:0;right:0;top:1210px;height:30px;background:#0b0909;color:#ff2433;overflow:hidden;display:flex;align-items:center;font-family:'Archivo Narrow';font-weight:700;font-size:15px;letter-spacing:.02em"><div class="tick"><span style="padding-right:20px">TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ </span><span style="padding-right:20px">TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ TAKE IT EASY, 宝贝 · WELCOME TO MY ROOM · THE CASINO IS OPEN ✦ </span></div></div>
+  <div aria-hidden="true" class="grain" style="background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');mix-blend-mode:multiply;opacity:.9"></div><div aria-hidden="true" class="grain" style="background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27260%27 height=%27260%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');animation-delay:-.3s;opacity:.6"></div><div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:38;background:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27600%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.008%27 numOctaves=%272%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.35 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>');opacity:.45;mix-blend-mode:screen"></div><div aria-hidden="true" class="scan"></div><div aria-hidden="true" class="vhs"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    const b = this.loadBank(); this.setState({ bank: b == null ? 300 : b });
+    this.onS = (e) => { if (!e || e.key === 'baobei_chips_v1') { const v = this.loadBank(); if (v != null) this.setState({ bank: v }); } };
+    try { window.addEventListener('storage', this.onS); } catch (e) {}
+    this.sd = () => this.setState({ sd: Date.now() }); try { window.addEventListener('site-data', this.sd); } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.k); clearTimeout(this.k2); clearInterval(this.c); try { window.removeEventListener('storage', this.onS); } catch (e) {} }
+  loadBank() { try { const v = window.localStorage.getItem('baobei_chips_v1'); return v == null ? null : Math.max(0, parseInt(v, 10) || 0); } catch (e) { return null; } }
+  saveBank(v) { try { window.localStorage.setItem('baobei_chips_v1', String(v)); } catch (e) {} }
+  setBank(v, extra) { const nv = Math.max(0, Math.round(v)); this.saveBank(nv); this.setState(Object.assign({ bank: nv, prevBank: (this.state || {}).bank }, extra || {})); }
+  clk() { const d = new Date((this.state || {}).now || Date.now()); const p = (n) => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  tower(bank, maxCols) {
+    const PAL = [['#0b0909', '#ff2433', '1K'], ['#c8102e', '#f1ece4', '500'], ['#f1ece4', '#c8102e', '100'], ['#5e0b12', '#f1ece4', '25'], ['#3a3434', '#f1ece4', '5']];
+    const n = Math.min(maxCols * 16, Math.ceil(bank / 25)); const out = []; const labels = [];
+    for (let k = 0; k < n; k++) { const ci = Math.floor(k / 16), h = k % 16, p = PAL[(ci + 3) % 5]; out.push({ x: ci * 50, y: h * 7, c: p[0], e: p[1], cls: k >= n - 1 ? 'drop' : '' }); if (h === 0) labels.push({ x: ci * 50, v: p[2] }); }
+    return { chips: out, labels };
+  }
+  stageOf(bank) { const T = [0, 1000, 3000, 7777]; let s = 0; T.forEach((t, i) => { if (bank >= t) s = i; }); return s; }
+  renderVals() {
+    const st = this.state || {};
+    const bank = st.bank == null ? 300 : st.bank;
+    
+    const tw = this.tower(bank, 4);
+    const NX = [0, 1000, 3000, 7777, 20000]; const cur = this.stageOf(bank); const nxt = NX[cur + 1];
+    const common = { clock: this.clk(), chips: tw.chips, tlabels: tw.labels, bankfmt: bank.toLocaleString('en-US'),
+      delta: st.prevBank != null && st.prevBank !== bank ? ((bank - st.prevBank > 0 ? '+' : '') + (bank - st.prevBank)) : '',
+      bankfx: st.prevBank != null && bank > st.prevBank ? 'pop' : (st.prevBank != null && bank < st.prevBank ? 'shake' : ''),
+      prog: Math.min(100, Math.round(bank / nxt * 100)), nextTxt: cur >= 3 ? 'VIP 宝贝 ROOM까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') : 'STAGE 0' + (cur + 2) + '까지 ' + Math.max(0, nxt - bank).toLocaleString('en-US') + '칩',
+      locked: bank < 0 && !st.peek, short: Math.max(0, 0 - bank).toLocaleString('en-US'), peek: () => this.setState({ peek: true }),
+      bailout: () => bank < 25 && this.setBank(bank + 100) };
+    // 내용은 config.js(SITE_CONFIG)에서 와요. 시안 미리보기에선 아래 기본값이 보여요.
+    const C = window.SITE_CONFIG || {}, D = window.SITE_DATA || {};
+    const L = Object.assign({ profile: 'Profile', characters: 'Characters', diary: 'Log', cat1: '카테고리 1', cat2: '카테고리 2', gallery: 'Gallery', timeline: 'Timeline', banner: 'Banner', guest: 'Guestbook', widget: 'Widget' }, C.labels || {});
+    const MENU = C.menu || [{ key: 'profile' }, { key: 'characters' }, { key: 'archive', title: 'Archive', sub: ['diary', 'cat1', 'cat2', 'gallery'] }, { key: 'timeline' }, { key: 'extra', title: 'Extra', sub: ['widget', 'banner', 'guest'] }];
+    const H = C.home || {}, P = C.profile || { name: 'OWNER', lines: ['자기소개 한 줄', '두 번째 줄', '세 번째 줄'], notice: ['공지사항을 여기에 적어요.'] };
+    const plain = (s) => String(s == null ? '' : s).replace(/<[^>]*>/g, '');
+    const cnt = (k) => { if (k === 'banner') return (D.banners || []).length; if (k === 'widget') return (C.widgets || []).length; if (k === 'guest' || k === 'profile') return ''; return D[k] ? D[k].length : ''; };
+    const go = (k) => { if (window.SITE_OPEN) window.SITE_OPEN(k); else this.setState({ msg: k }); };
+    const op = st.op == null ? null : st.op;
+    const rows = MENU.map((m, i) => { const sub = !!m.sub, c = sub ? m.sub.length : cnt(m.key), on = op === i;
+      return { n: String(i).padStart(2, '0'), name: m.title || L[m.key] || m.key, cnt: c === '' ? '' : '(' + c + ')', arrow: sub ? (on ? '−' : '+') : '→',
+        bg: on ? '#0b0909' : (i === 0 ? '#f1ece4' : 'transparent'), fg: on ? '#f1ece4' : '#0b0909', sh: on ? '#ff2433' : (i === 0 ? '#c8102e' : 'transparent'),
+        click: () => sub ? this.setState({ op: on ? null : i }) : go(m.key),
+        subs: sub && on ? m.sub.map((k) => ({ name: L[k] || k, click: () => go(k) })) : [] }; });
+    const img = H.pairImage || '';
+    return Object.assign(common, { rows, hasImg: !!img, noImg: !img, pairImage: img, names: (H.pairNames || ['NAME A', 'NAME B']).join(' × '), cap: H.pairCaption || '우리 페어 한 줄 소개',
+      name: plain(P.name), lines: (P.lines || []).map((t) => ({ t: plain(t) })), notice: plain((P.notice || [])[0] || ''),
+      profile: () => go('profile'), guest: () => go('guest') });
+  }
+}
+</script>
+</body>
+</html>

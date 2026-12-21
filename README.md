@@ -106,14 +106,16 @@ music: [
 
 ## 🏠 첫 화면 (Take it easy, 宝贝)
 
-첫 화면은 내 홈페이지예요: INFO(프로필 요약) · 페어 대표 사진 · 카테고리 메뉴(키트) · 방명록 같은 바로가기, 그리고 부가 기능으로 카지노 입구.
+첫 화면은 내 홈페이지예요: 카테고리 메뉴(키트의 menu 그대로, 누르면 팝업) · 페어 대표 사진, 그리고 부가 기능으로 칩 상자와 카지노 입구.
+Info(프로필)·방명록도 카테고리처럼 메뉴에서 팝업으로 열려요.
 
 | 고치고 싶은 것 | 파일 |
 |---|---|
-| 페어 대표 사진·이름·한 줄 소개, 바로가기 버튼, 아래 띠 문구 | `config.js` 의 `home` |
-| INFO 내용 | `config.js` 의 `profile` (Profile 창과 같이 써요) |
-| 카테고리 메뉴 | `config.js` 의 `menu`, `labels` |
-| 첫 화면 모양 (PC·폰 둘 다) | `casino/home.css` (폰은 맨 아래 `@media (max-width: 720px)` 부분) |
+| 페어 대표 사진·이름·한 줄 소개 | `config.js` 의 `home` |
+| 메뉴 이름·순서 | `config.js` 의 `labels`, `menu` |
+| Info 창 내용 | `config.js` 의 `profile` |
+| 첫 화면 디자인 (PC / 폰) | `casino/floors/home.html` / `casino/floors/m-home.html` |
+| 오른쪽 위 MENU 버튼·아래 HOME 버튼 | `casino/home.css` |
 
 ## 🎰 카지노 (부가 기능)
 
