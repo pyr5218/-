@@ -146,6 +146,8 @@
     if (!sheet.classList.contains('open')) show();
   }
 
+  window.SITE_OPEN = function (k) { open(k); }; // 첫 화면의 바로가기 버튼(방명록 등)이 써요
+
   var LOCK = '<span class="lock" aria-label="잠김">🔒</span>';
 
   function pager(pg, pages, attr) {

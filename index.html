@@ -2,48 +2,89 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/"><!-- /diary/글제목 같은 주소에서도 파일을 사이트 맨 위에서 찾게 해요 -->
 <script>/* 404.html이 넘겨준 주소(/diary/글제목 같은)를 주소창에 되돌려 놓아요 */(function(){try{var p=new URLSearchParams(location.search).get("p");if(p&&p.charAt(0)==="/")history.replaceState(null,"",p+location.hash);}catch(e){}})();</script>
 <title>HOMEPAGE</title>
 <!-- <link rel="icon" type="image/png" href="img/favicon.png"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@700;900&family=Archivo+Narrow:wght@500;700&family=Archivo+Black&family=Anton&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="casino/casino.css">
+<link rel="stylesheet" href="casino/home.css">
 </head>
 <body class="casino">
 
-<!-- ══ 카지노 첫 화면 ══
-     층 디자인·글자: casino/floors/*.html
-     층 순서·이름: casino/casino.js 맨 위 FLOORS -->
-<div class="stage-frame" id="stageFrame"><div class="stage" id="stage"></div></div>
+<!-- ══════════ 첫 화면: 내 홈페이지 ══════════
+     글자: config.js (title, profile, home)  ·  모양: casino/home.css -->
+<div class="hs" id="homeScreen">
+  <div class="hs-grain" aria-hidden="true"></div>
 
-<nav class="floorbar" id="floorbar" aria-label="카지노 층">
-  <a href="/" class="fb-brand">TAKE IT EASY, <b>宝贝</b></a>
-  <div class="floors"></div>
-  <button class="fb-menu" id="menuToggle" aria-expanded="false" aria-controls="drawer">MENU <b>菜單</b></button>
-</nav>
+  <!-- 맨 위 줄: 사이트 이름 + 관리 메뉴 (키트 그대로) -->
+  <header class="head">
+    <a href="/" id="brand">HOMEPAGE</a>
+    <span class="hs-clock" id="hsClock"></span>
+    <nav class="adm" id="adm" hidden aria-label="관리">
+      <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button>
+    </nav>
+  </header>
 
-<!-- ══ 메뉴 서랍: 원래 홈페이지 메뉴(프로필·캐릭터·아카이브·방명록…)가 여기 들어있어요 ══ -->
-<div class="drawer" id="drawer">
-<button class="drawer-x" id="drawerClose" aria-label="메뉴 닫기">×</button>
-<header class="head">
-  <a href="/" id="brand">HOMEPAGE</a>
-  <nav class="adm" id="adm" hidden aria-label="관리">
-    <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button>
-  </nav>
-</header>
+  <h1 class="hs-title" data-t="Take it easy,">Take it easy,</h1>
 
-<main class="home">
-  <!-- 첫 화면 메뉴: config.js의 menu로 만들어져요 -->
-  <div class="side">
-    <ol class="index" id="index"></ol>
+  <div class="hs-grid">
+    <!-- 왼쪽: 宝贝 + INFO + 바로가기 -->
+    <section class="hs-left">
+      <p class="hs-zh"><span>宝</span><span class="o">贝</span></p>
+      <div class="hs-info" id="hsInfo">
+        <p class="lab">INFO · 프로필</p>
+        <h2 id="hsName"></h2>
+        <ol id="hsLines"></ol>
+        <p class="hs-notice" id="hsNotice"></p>
+        <button class="hs-more" data-open="profile">PROFILE 전체 보기 →</button>
+      </div>
+      <div class="hs-quick" id="hsQuick"></div>
+    </section>
 
-    <!-- 첫 화면에 늘 보이는 위젯 자리 (config.js의 widgets 중 home: true 인 것) -->
-    <aside class="home-widgets" id="homeWidgets"></aside>
+    <!-- 가운데: 페어 대표 사진 -->
+    <figure class="pair" id="pair">
+      <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+      <div class="pair-img" id="pairImg"><p class="pair-empty">PAIR PHOTO<br><small>config.js → home.pairImage 에<br>대표 사진 경로를 적어주세요</small></p></div>
+      <figcaption><b id="pairNames"></b><span id="pairCap"></span></figcaption>
+      <span class="pair-tag">#宝贝4LIFE</span>
+    </figure>
+
+    <!-- 오른쪽: 홈페이지 메뉴(키트) + 카지노 -->
+    <section class="hs-right">
+      <main class="home">
+        <div class="side">
+          <p class="lab">INDEX · 카테고리</p>
+          <!-- 첫 화면 메뉴: config.js의 menu로 만들어져요 -->
+          <ol class="index" id="index"></ol>
+          <!-- 첫 화면에 늘 보이는 위젯 자리 (config.js의 widgets 중 home: true 인 것) -->
+          <aside class="home-widgets" id="homeWidgets"></aside>
+        </div>
+        <!-- view: 'page' 이면 아래 창이 여기로 들어와서 본문이 돼요 -->
+      </main>
+
+      <a class="hs-casino" href="#lobby">
+        <span class="lab">SIDE GAME · 칩 <b id="hsChips">300</b></span>
+        <span class="cz">骰宝 撲克 麻將 棋</span>
+        <span class="go">THE CASINO 들어가기 →</span>
+      </a>
+    </section>
   </div>
-  <!-- view: 'page' 이면 아래 창이 여기로 들어와서 본문이 돼요 -->
-</main>
+
+  <div class="hs-band" aria-hidden="true"><div class="hs-tick"><span id="hsBand"></span><span id="hsBand2"></span></div></div>
 </div>
+
+<!-- ══════════ 카지노 (부가 기능) ══════════
+     층 디자인·글자: casino/floors/*.html  ·  층 순서: casino/casino.js -->
+<div class="stage-frame" id="stageFrame" hidden><div class="stage" id="stage"></div></div>
+
+<nav class="floorbar" id="floorbar" aria-label="화면 이동">
+  <button class="fb-home" data-floor="home">HOME <b>主頁</b></button>
+  <div class="floors"></div>
+</nav>
 
 <!-- 배경음악 플레이어 (config.js의 music이 비어 있으면 숨겨져요) -->
 <div class="player" id="player" hidden>
@@ -69,6 +110,7 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="casino/home.js"></script>
 <script src="casino/dc.js"></script>
 <script src="casino/casino.js"></script>
 </body>

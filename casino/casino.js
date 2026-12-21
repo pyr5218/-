@@ -9,7 +9,7 @@
   'use strict';
 
   var FLOORS = [
-    { key: 'lobby',    label: 'LOBBY',        zh: '大堂' },
+    { key: 'lobby',    label: 'CASINO',       zh: '大堂' },
     { key: 'jackpot',  label: '01 JACKPOT',   zh: '骰宝' },
     { key: 'sicbo',    label: '01 SIC BO',    zh: '大小' },
     { key: 'poker',    label: '02 POKER',     zh: '撲克' },
@@ -80,21 +80,36 @@
       if (x.t || y.t) st.translate = x.t + 'px ' + y.t + 'px';
     });
   }
-  function fit() {
+  function fitOnly() { var k = curKey; fit(true); }
+  function fit(noRemount) {
     var size = isPhone() ? PHONE : DESK;
     var bw = frame.clientWidth, bh = frame.clientHeight;
     var s = Math.min(bw / size.w, bh / size.h);
     box = { s: s, W: Math.ceil(bw / s), H: Math.ceil(bh / s) };
     stage.style.width = box.W + 'px'; stage.style.height = box.H + 'px';
     stage.style.transform = 'scale(' + s + ')';
-    if (size !== curSize) { var k = curKey; curKey = null; curSize = size; if (k) go(k); }
+    if (!bw || !bh) { curSize = curSize || size; return; }   // 홈 화면일 땐 무대가 숨어 있어요
+    if (size !== curSize) { var k = curKey; curKey = null; curSize = size; if (k && k !== 'home') go(k); else curKey = k; }
     else if (mounted) mounted.redraw();
   }
 
+  var home = document.getElementById('homeScreen');
+  function showHome(on) {
+    home.hidden = !on; frame.hidden = on;
+    document.body.classList.toggle('on-home', on);
+    bar.querySelector('.fb-home').classList.toggle('on', on);
+  }
   function go(key) {
-    var f = FLOORS.filter(function (x) { return x.key === key; })[0] || FLOORS[0];
+    var f = FLOORS.filter(function (x) { return x.key === key; })[0];
+    if (!f) {                                    // 주소에 층 이름이 없으면 = 첫 화면(홈)
+      if (mounted) { mounted.unmount(); mounted = null; }
+      curKey = 'home'; showHome(true);
+      bar.querySelectorAll('.floors button').forEach(function (b) { b.classList.remove('on'); });
+      return;
+    }
     if (f.key === curKey) return;
-    curKey = f.key;
+    curKey = f.key; showHome(false);
+    requestAnimationFrame(function () { if (curKey === f.key) fitOnly(); });
     var size = curSize, file = size.prefix + f.key + '.html';
     bar.querySelectorAll('button[data-floor]').forEach(function (b) {
       var on = b.dataset.floor === f.key; b.classList.toggle('on', on);
@@ -115,7 +130,7 @@
     });
   }
 
-  function fromHash() { return (location.hash || '').replace(/^#/, '') || 'lobby'; }
+  function fromHash() { return (location.hash || '').replace(/^#/, '') || 'home'; }
   addEventListener('hashchange', function () { go(fromHash()); });
   var rt; addEventListener('resize', function () { cancelAnimationFrame(rt); rt = requestAnimationFrame(fit); });
 
@@ -125,17 +140,11 @@
   }).join('');
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-floor]'); if (!b) return;
-    if (b.dataset.floor === 'lobby') { history.replaceState(null, '', location.pathname); go('lobby'); }
+    if (b.dataset.floor === 'home') { history.pushState(null, '', location.pathname); go('home'); }
     else location.hash = b.dataset.floor;
   });
 
-  /* 메뉴 서랍 (프로필·로그·방명록 등 원래 홈페이지 메뉴) */
-  var drawer = document.getElementById('drawer'), tog = document.getElementById('menuToggle');
-  function setDrawer(on) { drawer.classList.toggle('open', on); tog.setAttribute('aria-expanded', on); }
-  tog.onclick = function () { setDrawer(!drawer.classList.contains('open')); };
-  document.getElementById('drawerClose').onclick = function () { setDrawer(false); };
-  document.getElementById('index').addEventListener('click', function (e) { if (e.target.closest('button[data-k]')) setDrawer(false); });
-
-  curKey = fromHash(); var first = curKey; curKey = null;
-  fit(); if (!curKey) go(first);
+  curSize = isPhone() ? PHONE : DESK;
+  go(fromHash());
+  addEventListener('popstate', function () { var k = fromHash(); if (k !== curKey) go(k); });
 })();

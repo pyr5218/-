@@ -41,6 +41,18 @@ window.SITE_CONFIG = {
     { key: 'extra', title: 'Extra', sub: ['widget', 'banner', 'guest'] }
   ],
 
+  // ── 첫 화면 (Take it easy, 宝贝) ──
+  home: {
+    // 페어 대표 사진: img/ 폴더에 넣고 경로를 적어요. 비워두면 사진 자리 안내가 보여요.
+    pairImage: '',              // 예: 'img/pair.jpg'
+    pairNames: ['NAME A', 'NAME B'],
+    pairCaption: '우리 페어 한 줄 소개',
+    // INFO 칸 아래 바로가기 버튼 [보일 이름, 메뉴 key]
+    quick: [['GUESTBOOK 방명록', 'guest'], ['LOG 기록', 'diary'], ['GALLERY', 'gallery']],
+    // 맨 아래 흐르는 띠 문구
+    band: 'TAKE IT EASY, 宝贝 · WELCOME TO MY HOMEPAGE · LEAVE A NOTE IN THE GUESTBOOK · THE CASINO IS OPEN'
+  },
+
   // Profile 창에 들어갈 내용 (HTML 써도 돼요)
   profile: {
     name: 'OWNER',

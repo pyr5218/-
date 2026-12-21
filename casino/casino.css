@@ -24,17 +24,6 @@ body.casino { margin: 0; position: fixed; inset: 0; overflow: hidden; overscroll
 .fb-menu { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 20px; background: var(--c-wht); color: var(--c-blk); font-weight: 700; font-size: 14px; letter-spacing: .12em; }
 .fb-menu b { font-family: 'Noto Serif SC', serif; color: var(--c-red); }
 
-/* 메뉴 서랍 */
-.drawer { position: fixed; visibility: hidden; transition: transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s .28s; color: var(--c-blk); top: 0; right: 0; bottom: var(--bar); width: min(380px, 100%); background: var(--c-wht); color: var(--c-blk); transform: translateX(105%); z-index: 8; overflow-y: auto; box-shadow: -8px 0 0 var(--c-red); }
-.drawer.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
-.drawer-x { all: unset; cursor: pointer; position: absolute; right: 14px; top: 10px; font-size: 28px; line-height: 1; color: var(--c-red); z-index: 1; }
-.drawer .head { border-bottom: 2px solid var(--c-blk); padding: 18px 20px; }
-.drawer #brand { color: var(--c-blk); font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .04em; text-decoration: none; }
-.drawer .home { padding: 20px; max-width: none; }
-.drawer .index button { color: var(--c-blk); }
-.drawer .index button i { color: var(--c-red); }
-.drawer .player { position: static; margin: 0 20px 20px; }
-
 /* 팝업 창은 서랍·층 버튼보다 위에 */
 body.casino .wlayer { z-index: 20; background: rgba(11, 9, 9, .55); }
 body.casino .win { color: var(--c-blk); border: 2px solid var(--c-blk); border-radius: 0; box-shadow: 8px 8px 0 var(--c-red); }
