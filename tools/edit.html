@@ -138,6 +138,13 @@
     <label for="title">제목</label>
     <input type="text" id="title">
 
+    <label for="tags">태그 (선택, 쉼표로 나눠요)</label>
+    <input type="text" id="tags" placeholder="예: 일상, 여행">
+    <div class="checkbox-row" id="pin-row">
+      <input type="checkbox" id="pin-check">
+      <label for="pin-check">목록 맨 위에 고정 📌</label>
+    </div>
+
     <div id="text-fields">
       <label for="content">내용 (사진은 🖼 버튼, 끌어다 놓기, 붙여넣기로 넣을 수 있어요 — 올릴 때 메타데이터는 자동으로 지워져요)</label>
       <textarea id="content"></textarea>
@@ -196,6 +203,11 @@ const editFields = document.getElementById("edit-fields");
 const textFields = document.getElementById("text-fields");
 const galleryFields = document.getElementById("gallery-fields");
 const titleInput = document.getElementById("title");
+const tagsInput = document.getElementById("tags"), pinCheck = document.getElementById("pin-check"), pinRow = document.getElementById("pin-row");
+const parseTags = s => [...new Set(String(s || "").split(/[,#\n]/).map(t => t.trim()).filter(Boolean))].slice(0, 20);
+let listCache = []; // 지금 카테고리의 목록 (태그·고정 불러오기용)
+function fillMeta(id, gallery) { const e = listCache.find(x => x.id === id) || {}; tagsInput.value = (e.tags || []).join(", "); pinCheck.checked = !!e.pinned; pinRow.style.display = gallery ? "none" : "flex"; }
+function applyMeta(entry, gallery) { const tags = parseTags(tagsInput.value); if (tags.length) entry.tags = tags; if (!gallery && pinCheck.checked) entry.pinned = true; return entry; }
 const contentInput = document.getElementById("content");
 const editor = RichEditor(contentInput);
 const lockCheck = document.getElementById("lock-check");
@@ -382,6 +394,7 @@ async function loadPostList() {
   try {
     const jsonFile = await getFile(`data/${category}.json`, token);
     const list = JSON.parse(base64ToUtf8(jsonFile.content));
+    listCache = list;
     if (!list.length) {
       postSelect.innerHTML = `<option value="">(이 카테고리에는 글이 없어요)</option>`;
       return;
@@ -550,6 +563,7 @@ async function openGalleryPostForEditing(token, id) {
     titleInput.value = title;
     galleryGroupSelect.value = entry && [...galleryGroupSelect.options].some(o => o.value === entry.group) ? entry.group : (galleryGroupSelect.options[0] ? galleryGroupSelect.options[0].value : "A");
     galleryBlurCheck.checked = !!(entry && entry.blur);
+    listCache = list; fillMeta(id, true);
     galleryAddPhotoInput.value = "";
     renderPhotoList();
 
@@ -583,6 +597,7 @@ postSelect.addEventListener("change", async () => {
     const locked = parseLockedPost(html);
 
     currentPost = { category, title, sha: file.sha, locked };
+    fillMeta(title, false);
 
     if (locked) {
       unlockRow.style.display = "block";
@@ -684,6 +699,7 @@ ${finalPhotos.map(p => `  <img class="gallery-photo" src="${p}" alt="${safeTitle
       entry.thumbOf = src;
     }
     if (blur) entry.blur = true;
+    applyMeta(entry, true);
     list[index] = entry;
 
     const newJsonText = JSON.stringify(list, null, 2) + "\n";
@@ -762,6 +778,7 @@ saveBtn.addEventListener("click", async () => {
 
     const entry = { id: newTitle, label: newTitle };
     if (locked) entry.locked = true;
+    applyMeta(entry, false);
     list[index] = entry;
 
     setStatus(`${dataPath} 업데이트 중…`);

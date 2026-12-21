@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="casino/casino.css">
 <link rel="stylesheet" href="casino/home.css">
 <link rel="stylesheet" href="casino/popup.css">
+<script src="config.js"></script>
+<script src="theme.js"></script>
 </head>
 <body class="casino">
 
@@ -22,8 +24,10 @@
 <header class="head kit-head">
   <a href="/" id="brand" hidden>HOMEPAGE</a>
   <nav class="adm" id="adm" hidden aria-label="관리">
-    <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button>
+    <button data-adm="post">WRITE</button><button data-adm="edit">EDIT</button><button data-adm="upload">PHOTO</button><button data-adm="banner">BANNER</button><button data-adm="settings">SETTINGS</button>
   </nav>
+  <!-- 키트의 검색·밝기 버튼 (디자인을 지키려고 숨겨 두고, 검색은 오른쪽 위 MENU 안에 있어요) -->
+  <div class="hbtns" hidden><button id="searchBtn" aria-label="검색">⌕</button><button id="modeBtn" aria-label="밝게·어둡게" hidden>☾</button></div>
 </header>
 <main class="home kit-home" hidden>
   <div class="side">
@@ -46,7 +50,7 @@
 <div class="menu-ov" id="menuOv" hidden>
   <p class="mo-lab">INDEX · 메뉴 <button class="mo-x" id="menuX" aria-label="메뉴 닫기">×</button></p>
   <ol class="mo-list" id="menuList"></ol>
-  <p class="mo-sub"><button data-go="home">HOME 主頁</button><button data-go="lobby">THE CASINO 大堂</button></p>
+  <p class="mo-sub"><button data-open="search">SEARCH 검색</button><button data-go="home">HOME 主頁</button><button data-go="lobby">THE CASINO 大堂</button></p>
 </div>
 
 <!-- 배경음악 플레이어 (config.js의 music이 비어 있으면 숨겨져요) -->
@@ -71,7 +75,6 @@
   </section>
 </div>
 
-<script src="config.js"></script>
 <script src="app.js"></script>
 <script src="casino/home.js"></script>
 <script src="casino/dc.js"></script>

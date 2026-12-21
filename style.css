@@ -9,6 +9,7 @@
   --line: #e5e5e5;      /* 선 */
   --panel: #ffffff;     /* 창 배경 */
   --accent: #111111;    /* 강조 (선택된 탭 등) */
+  --soft: #f2f2f2;      /* 사진 없는 칸 같은 옅은 바탕 */
   --radius: 8px;
   --font: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
 }
@@ -20,8 +21,24 @@ a { color: inherit; }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 
+/* ── 테마 (config.js의 theme.preset / 관리 화면 "설정 → 테마") ──
+   색 조합을 더 만들고 싶으면 아래처럼 [data-theme="이름"] 한 덩어리를 복사해서 바꿔요. */
+html[data-theme="cream"] { --bg: #faf6ef; --fg: #3b3128; --muted: #9a8b7a; --line: #eadfcf; --panel: #fffdf9; --accent: #b07d48; --soft: #f1e9dc; }
+html[data-theme="pink"]  { --bg: #fff5f7; --fg: #4a2c35; --muted: #b58a96; --line: #f6dbe2; --panel: #ffffff; --accent: #e46f8e; --soft: #fbe6ec; }
+html[data-theme="mint"]  { --bg: #f3faf7; --fg: #20352d; --muted: #7f9a8f; --line: #d6ebe2; --panel: #ffffff; --accent: #3a9b7a; --soft: #e2f2eb; }
+html[data-theme="sky"]   { --bg: #f4f8fc; --fg: #1f2d3a; --muted: #8496a8; --line: #dbe6f1; --panel: #ffffff; --accent: #4a86c5; --soft: #e5eef7; }
+html[data-theme="mono"]  { --bg: #ececec; --fg: #1a1a1a; --muted: #7a7a7a; --line: #cfcfcf; --panel: #f7f7f7; --accent: #1a1a1a; --soft: #dedede; --radius: 0px; }
+/* 어두운 화면 (방문자가 ☾ 버튼을 누르거나 theme.mode가 'dark'일 때) */
+html[data-mode="dark"] { --bg: #151515; --fg: #ececec; --muted: #8c8c8c; --line: #2c2c2c; --panel: #1d1d1d; --accent: #ececec; --soft: #262626; color-scheme: dark; }
+html[data-mode="dark"][data-theme="cream"] { --bg: #1b1814; --panel: #231f1a; --line: #352e26; --soft: #2b261f; --accent: #d9a46b; }
+html[data-mode="dark"][data-theme="pink"]  { --bg: #1c1518; --panel: #241b1f; --line: #3a2a31; --soft: #2d2126; --accent: #f08aa6; }
+html[data-mode="dark"][data-theme="mint"]  { --bg: #131a17; --panel: #1a2320; --line: #2a3832; --soft: #202b27; --accent: #5cc49f; }
+html[data-mode="dark"][data-theme="sky"]   { --bg: #12171d; --panel: #192029; --line: #29333f; --soft: #1f2832; --accent: #6fa8e6; }
+
 /* 머리 */
 .head { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.hbtns { margin-left: auto; display: flex; gap: 6px; }
+.hbtns button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; font-size: 16px; line-height: 1; }
 #brand { font-weight: 700; text-decoration: none; }
 .adm { display: flex; gap: 6px; }
 .adm button { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; }
@@ -91,17 +108,17 @@ img { max-width: 100%; display: block; }
 /* 캐릭터 · 갤러리 */
 .cards, .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .card, .gitem { position: relative; display: flex; flex-direction: column; gap: 4px; }
-.card .thumb, .noimg { aspect-ratio: 1; width: 100%; object-fit: cover; background: #f2f2f2; border-radius: var(--radius); overflow: hidden; }
+.card .thumb, .noimg { aspect-ratio: 1; width: 100%; object-fit: cover; background: var(--soft); border-radius: var(--radius); overflow: hidden; }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .card small, .gitem small, .card em { color: var(--muted); font-size: 12px; font-style: normal; }
 .gitem .lock { position: absolute; top: 6px; right: 6px; }
 /* 갤러리 사진형: 비율(--ratio)·칸 수(--cols)는 config.js의 gallery에서 와요 */
 .ggrid { grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 821px) { .ggrid { grid-template-columns: repeat(var(--cols, 4), 1fr); } }
-.ggrid img, .ggrid .noimg { width: 100%; aspect-ratio: var(--ratio, 1/1); object-fit: cover; background: #f2f2f2; border-radius: var(--radius); }
+.ggrid img, .ggrid .noimg { width: 100%; aspect-ratio: var(--ratio, 1/1); object-fit: cover; background: var(--soft); border-radius: var(--radius); }
 /* 갤러리 목록형 */
 .glist button { align-items: center; }
-.gthumb { flex: none; width: 56px; height: 56px; border-radius: 6px; overflow: hidden; background: #f2f2f2; }
+.gthumb { flex: none; width: 56px; height: 56px; border-radius: 6px; overflow: hidden; background: var(--soft); }
 .gthumb img, .gthumb .noimg { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
 
 /* 글 */
@@ -155,7 +172,7 @@ img { max-width: 100%; display: block; }
 .gb-head time, .gb-secret { color: var(--muted); font-size: 12px; }
 .gb-acts { margin-left: auto; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
 .gb-text { margin: 6px 0 0; }
-.gb-reply { margin: 10px 0 0 14px; padding: 8px 12px; background: rgba(0,0,0,.03); border-radius: 6px; }
+.gb-reply { margin: 10px 0 0 14px; padding: 8px 12px; background: var(--soft); border-radius: 6px; }
 .gb-reply small { color: var(--muted); }
 .gb-reply p { margin: 4px 0 0; }
 .gb-rform { display: flex; gap: 8px; margin-top: 10px; }
@@ -168,3 +185,29 @@ img { max-width: 100%; display: block; }
 /* 갤러리 썸네일 블러 (사진 올릴 때 '블러 처리'를 고르면) — 마우스를 올리면 살짝 보여요 */
 img.blur { filter: blur(14px); clip-path: inset(0 round var(--radius)); transition: filter .2s; }
 button:hover img.blur, button:focus img.blur { filter: blur(6px); }
+
+/* 검색 · 태그 · 고정 글 */
+.lbar { margin-bottom: 12px; }
+.lq { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; background: var(--panel); color: var(--fg); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags button { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.tags button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.ptags { margin-top: 18px; }
+.rows li.pinned button { font-weight: 600; }
+.rtags { margin-left: auto; color: var(--muted); font-size: 12px; }
+.sres h4 { margin: 18px 0 4px; font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+.sres h4 small { font-weight: 400; }
+
+/* 사진 크게 보기 */
+.post img.zoom { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.88); }
+.lb[hidden] { display: none !important; }
+.lb img { max-width: 92vw; max-height: 88vh; object-fit: contain; margin: 0; }
+.lb button { position: absolute; color: #fff; font-size: 34px; line-height: 1; padding: 12px; opacity: .8; }
+.lb button:hover { opacity: 1; }
+.lb-x { top: 8px; right: 12px; }
+.lb-p { left: 6px; top: 50%; transform: translateY(-50%); }
+.lb-n { right: 6px; top: 50%; transform: translateY(-50%); }
+.lb.one .lb-p, .lb.one .lb-n { display: none; }
+.lb-c { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; }
+html.lb-open { overflow: hidden; }

@@ -20,23 +20,7 @@
   .re-pop .row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #6e6e73; }
   .re-pop .row input[type=color] { width: 34px; height: 24px; padding: 0; border: 1px solid rgba(0,0,0,.12); border-radius: 4px; background: none; }
   .re-pop .row button { margin: 0 0 0 auto; padding: 4px 8px; border: 1px solid rgba(0,0,0,.12); border-radius: 4px; background: #fff; color: #1d1d1f; font-size: 11.5px; font-weight: 500; cursor: pointer; }
-  .re-q { min-width: 268px; }
-  .re-q h6 { margin: 0 0 8px; font: 600 12px/1.4 -apple-system, sans-serif; color: #1d1d1f; }
-  .re-q label { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12.5px; font-weight: 500; color: #1d1d1f; }
-  .re-q label input { width: auto; margin: 0; }
-  .re-q .sw button.on { outline: 2px solid #1d1d1f; outline-offset: 1px; }
-  .re-q .acts { display: flex; gap: 6px; margin-top: 10px; }
-  .re-q .acts button { flex: 1; margin: 0; padding: 7px 0; border: 1px solid rgba(0,0,0,.12); border-radius: 6px; background: #fff; color: #1d1d1f; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .re-q .acts button.go { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
-  .re-q .msg { margin-top: 8px; font-size: 11.5px; color: #6e6e73; }
-  .re-q .hint { margin: 6px 0 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,.08); font-size: 11.5px; line-height: 1.5; color: #6e6e73; }
   .re-area .spoiler { background: #e9edf1; border-bottom: 1px dashed #8e9aa6; border-radius: 3px; }
-  .re-area mark[data-aiq] { background: #fff2a8; color: inherit; border-radius: 3px; cursor: pointer; }
-  .re-aiq { display: none; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,.08); background: #fffbe0; font-size: 12.5px; color: #1d1d1f; }
-  .re-aiq.on { display: flex; }
-  .re-aiq span { flex: 1 1 auto; }
-  .re-aiq button { width: auto; margin: 0; padding: 5px 12px; border: 1px solid rgba(0,0,0,.12); border-radius: 6px; background: #fff; color: #1d1d1f; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .re-aiq button.go { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
   .re-area { min-height: 320px; max-height: 70vh; overflow-y: auto; padding: 16px 18px; outline: none; white-space: pre-line; word-break: break-word; font: 400 13.5px/1.9 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #3c3c43; }
   .re-area:empty::before { content: attr(data-ph); color: #b0b0b5; }
   .re-area p { margin: 0 0 16px; }
@@ -98,7 +82,6 @@
         '<button type="button" data-cmd="insertUnorderedList" title="목록">•</button>' +
         '<button type="button" data-act="link" title="링크">🔗</button>' +
         '<button type="button" data-act="image" title="사진">🖼</button>' +
-        '<button type="button" data-act="quotes" title="“대사” 한 번에 꾸미기">“대사”</button>' +
         '<button type="button" data-act="mdblock" title="마크다운 블록: 마크다운으로 쓴 부분을 글 안에 넣어요">MD 블록</button>' +
         '<button type="button" data-act="htmlblock" title="HTML 블록: HTML 코드를 그대로 글 안에 넣어요">HTML 블록</button>' +
         '<button type="button" data-act="spoiler" title="검열: 선택한 글을 흐리게 가려요 (누르면 보임). 검열된 글 안에서 누르면 풀려요">검열</button>' +
@@ -108,18 +91,8 @@
         '<button type="button" data-cmd="redo" title="다시">↷</button>' +
         '<select class="mode" title="편집 모드: 기본 / 마크다운 / HTML"><option value="rich">기본 모드</option><option value="md">마크다운 모드</option><option value="html">HTML 모드</option></select>' +
       '</div>' +
-      '<div class="re-aiq"><span></span><button type="button" class="go" data-aiok>적용</button><button type="button" data-aino>취소</button></div>' +
       '<div class="re-area" contenteditable="true"></div>' +
       '<div class="re-pop"><div class="sw"></div><div class="row">직접 고르기 <input type="color" value="#6fb0dc"><button type="button" data-none>없애기</button></div></div>' +
-      '<div class="re-pop re-q"><h6>따옴표 붙이기</h6>' +
-        '<div class="acts"><button type="button" class="go" data-qwrap>선택한 줄에 “ ” 붙이기</button>' + ((window.SITE_CONFIG && SITE_CONFIG.quoteWorker) ? '<button type="button" data-qai>AI로 대사 찾기</button>' : '') + '</div>' +
-        '<p class="hint">대사 줄을 드래그해서(여러 줄도 OK) 누르면 줄마다 앞뒤에 “ ”가 붙어요. 커서만 두면 그 줄에 붙어요.</p>' +
-        '<h6>“ ” 안의 대사를 한 번에 꾸며요</h6>' +
-        '<label><input type="checkbox" data-qb checked> 굵게</label>' +
-        '<div class="sw"></div>' +
-        '<div class="row">직접 고르기 <input type="color" data-qc value="#6fb0dc"><button type="button" data-qnone>색 없음</button></div>' +
-        '<div class="acts"><button type="button" data-qoff>대사 꾸밈 풀기</button><button type="button" class="go" data-qgo>적용</button></div>' +
-        '<div class="msg"></div></div>' +
       '<div class="re-blk"><div class="box"><h6></h6><textarea spellcheck="false"></textarea><div class="lbl">미리보기</div><div class="prev"></div>' +
         '<div class="acts"><button type="button" class="del" data-bdel>블록 지우기</button><button type="button" data-bno>취소</button><button type="button" class="go" data-bok>넣기</button></div></div></div>' +
       '<textarea class="re-src re-md" spellcheck="false" placeholder="# 제목&#10;&#10;**굵게**, *기울임*, > 인용, - 목록, [링크](https://...)"></textarea>' +
@@ -196,7 +169,6 @@
         }
       }
       if (a === 'image') fileIn.click();
-      if (a === 'quotes') toggleQ(b);
       if (a === 'mdblock') openBlk('md');
       if (a === 'htmlblock') openBlk('html');
     });
@@ -246,155 +218,6 @@
     });
     pop.querySelector('input[type=color]').addEventListener('change', e => applyColor(e.target.value));
     document.addEventListener('mousedown', e => { if (!pop.contains(e.target) && !e.target.closest('[data-pop]')) closePop(); });
-
-    // “대사” 한 번에 꾸미기 — 따옴표 안 글자에 굵게/색을 한꺼번에 입혀요 (<span data-q>로 감싸서 나중에 한 번에 풀 수도 있어요)
-    const qp = wrap.querySelector('.re-q'), qmsg = qp.querySelector('.msg');
-    let qColor = '';
-    try { const v = JSON.parse(localStorage.getItem('re_q') || '{}'); if ('b' in v) qp.querySelector('[data-qb]').checked = v.b; qColor = v.c || ''; } catch (e) {}
-    qp.querySelector('.sw').innerHTML = COLORS.map(c => '<button type="button" data-qc="' + c + '" style="background:' + c + '" title="' + c + '"></button>').join('');
-    function markQ() { qp.querySelectorAll('.sw button').forEach(x => x.classList.toggle('on', x.dataset.qc === qColor)); }
-    markQ();
-    function toggleQ(b) {
-      closePop();
-      if (qp.classList.toggle('open')) {
-        qmsg.textContent = '';
-        qp.style.top = (b.offsetTop + b.offsetHeight + 4) + 'px';
-        qp.style.left = Math.max(4, Math.min(b.offsetLeft, wrap.clientWidth - qp.offsetWidth - 4)) + 'px';
-      }
-    }
-    qp.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
-    qp.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.qc) { qColor = qColor === b.dataset.qc ? '' : b.dataset.qc; markQ(); }
-      if (b.hasAttribute('data-qnone')) { qColor = ''; markQ(); }
-      if (b.hasAttribute('data-qoff')) { const n = unQ(); sync(); qmsg.textContent = n ? '대사 ' + n + '곳의 꾸밈을 풀었어요' : '꾸민 대사가 없어요'; }
-      if (b.hasAttribute('data-qgo')) applyQ();
-      if (b.hasAttribute('data-qai')) aiFind();
-      if (b.hasAttribute('data-qwrap')) { const n = wrapLines(); qmsg.textContent = n ? n + '줄에 “ ”를 붙였어요' : '붙일 줄이 없어요 (이미 따옴표가 있거나 빈 줄이에요)'; }
-    });
-    qp.querySelector('input[data-qc]').addEventListener('input', e => { qColor = e.target.value; markQ(); });
-    document.addEventListener('mousedown', e => { if (!qp.contains(e.target) && !e.target.closest('[data-act=quotes]')) qp.classList.remove('open'); });
-    // AI로 대사 찾기: 따옴표 없는 줄들을 대사 찾기 워커(ai-chat/quote-worker.js)에 보내고,
-    // 대사로 보이는 줄을 노랗게 표시해요. 노란 줄을 누르면 빠지고, [적용]하면 “ ”가 붙어요.
-    const QUOTE_URL = (window.SITE_CONFIG && SITE_CONFIG.quoteWorker) || ''; // 직접 만든 대사 찾기 워커 주소 (없으면 이 기능은 꺼져요)
-    const SPLIT = /(<br\s*\/?>|\n|<\/?(?:div|p|li)[^>]*>)/i;
-    const EDGE = /^((?:\s|&nbsp;|<[^>]+>)*)([\s\S]*?)((?:\s|&nbsp;|<[^>]+>)*)$/;
-    const aiq = wrap.querySelector('.re-aiq'), aiqMsg = aiq.querySelector('span');
-    const lineText = seg => seg.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
-    async function aiFind() {
-      if (srcMode) return;
-      unAI();
-      const token = (localStorage.getItem('gh_token') || '').trim();
-      if (!token) { qmsg.textContent = '관리자 토큰이 저장돼 있어야 써요 (토큰 칸에 한 번 넣고 올리면 저장돼요)'; return; }
-      // 글 전체를 보내요 (이미 “ ” 있는 줄은 이 글의 대사 말투 예시가 돼요). 따옴표 없는 줄만 ask로 물어봐요
-      const parts = area.innerHTML.split(SPLIT), idx = [], lines = [], ask = [];
-      for (let i = 0; i < parts.length; i += 2) {
-        const t = lineText(parts[i] || ''); if (!t) continue;
-        idx.push(i); lines.push(t);
-        if (!/^["“'‘「『(\[]/.test(t)) ask.push(lines.length);
-      }
-      if (!ask.length) { qmsg.textContent = '따옴표 없는 줄이 없어요'; return; }
-      qmsg.textContent = 'AI가 대사를 찾는 중…';
-      let res;
-      try {
-        const r = await fetch(QUOTE_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify({ lines, ask }) });
-        res = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(res.error || ('오류 ' + r.status));
-      } catch (e) { qmsg.textContent = 'AI 대사 찾기 실패: ' + (e.message === 'Failed to fetch' ? '대사 찾기 워커에 연결이 안 돼요' : e.message); return; }
-      const hit = (res.lines || []).filter(n => ask.includes(n)).map(n => idx[n - 1]).filter(x => x != null);
-      if (!hit.length) { qmsg.textContent = 'AI가 따옴표 빠진 대사를 못 찾았어요'; return; }
-      // 그사이 글이 바뀌었으면 다시 나눠서 같은 줄 번호에 표시해요
-      const now = area.innerHTML.split(SPLIT);
-      hit.forEach(i => { const m = (now[i] || '').match(EDGE); if (m && m[2]) now[i] = m[1] + '<mark data-aiq>' + m[2] + '</mark>' + m[3]; });
-      area.innerHTML = now.join(''); sync();
-      qp.classList.remove('open');
-      aiCount();
-    }
-    function aiCount() {
-      const n = area.querySelectorAll('mark[data-aiq]').length;
-      aiq.classList.toggle('on', n > 0);
-      aiqMsg.textContent = 'AI가 찾은 대사 ' + n + '줄 (노란 줄). 아닌 줄은 눌러서 빼고 [적용]을 누르세요.';
-    }
-    function unAI() { area.querySelectorAll('mark[data-aiq]').forEach(x => x.replaceWith(...x.childNodes)); area.normalize(); aiq.classList.remove('on'); }
-    aiq.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.hasAttribute('data-aiok')) {
-        area.querySelectorAll('mark[data-aiq]').forEach(x => x.replaceWith('“', ...x.childNodes, '”'));
-        area.normalize();
-      }
-      unAI(); sync();
-    });
-    area.addEventListener('click', e => { const m = e.target.closest && e.target.closest('mark[data-aiq]'); if (m) { m.replaceWith(...m.childNodes); area.normalize(); aiCount(); sync(); } });
-
-    // 선택한 줄(또는 커서가 있는 줄)마다 앞뒤에 “ ”를 붙여요. 이미 따옴표로 시작하는 줄은 건너뛰어요
-    function wrapLines() {
-      if (srcMode) return 0;
-      const sel = getSelection(); if (!sel.rangeCount || !area.contains(sel.anchorNode)) return 0;
-      const r = sel.getRangeAt(0), A = '\uE000', B = '\uE001';
-      const end = r.cloneRange(); end.collapse(false); end.insertNode(document.createTextNode(B));
-      const st = r.cloneRange(); st.collapse(true); st.insertNode(document.createTextNode(A));
-      const parts = area.innerHTML.split(/(<br\s*\/?>|\n|<\/?(?:div|p|li)[^>]*>)/i);
-      let inSel = false, n = 0;
-      for (let i = 0; i < parts.length; i += 2) {
-        const seg = parts[i] || '';
-        const hasA = seg.includes(A), hasB = seg.includes(B);
-        if (hasA) inSel = true;
-        if (inSel) {
-          const text = seg.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/[\uE000\uE001]/g, '').trim();
-          if (text && !/^["“'‘「『(\[]/.test(text)) {
-            const m = seg.match(/^((?:\s|&nbsp;|<[^>]+>|[\uE000\uE001])*)([\s\S]*?)((?:\s|&nbsp;|<[^>]+>|[\uE000\uE001])*)$/);
-            parts[i] = m[1] + '“' + m[2] + '”' + m[3]; n++;
-          }
-        }
-        if (hasB) inSel = false;
-      }
-      area.innerHTML = parts.join('').replace(/[\uE000\uE001]/g, '');
-      sync();
-      return n;
-    }
-    function unQ() {
-      const xs = area.querySelectorAll('span[data-q]');
-      xs.forEach(x => x.replaceWith(...x.childNodes));
-      area.normalize();
-      return xs.length;
-    }
-    function applyQ() {
-      const bold = qp.querySelector('[data-qb]').checked;
-      if (!bold && !qColor) { qmsg.textContent = '굵게나 색 중 하나는 골라주세요'; return; }
-      try { localStorage.setItem('re_q', JSON.stringify({ b: bold, c: qColor })); } catch (e) {}
-      unQ(); // 다시 적용해도 겹치지 않게 먼저 풀어요
-      // 글자를 순서대로 훑으면서 여는 따옴표 ~ 닫는 따옴표 구간을 모아요 (줄이 바뀌면 끊어요)
-      const BLOCK = /^(BR|DIV|P|BLOCKQUOTE|LI|UL|OL|HR|IMG|H[1-6])$/;
-      const pieces = []; let open = null;
-      const w = document.createTreeWalker(area, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
-      let n, quotes = 0;
-      while ((n = w.nextNode())) {
-        if (n.nodeType === 1) { if (BLOCK.test(n.tagName)) open = null; continue; }
-        const t = n.data;
-        let from = open ? 0 : -1;
-        for (let i = 0; i < t.length; i++) {
-          const ch = t[i];
-          if (ch === '\n') { open = null; from = -1; continue; } // 줄이 바뀌면 안 닫힌 따옴표는 버려요
-          if (!open && (ch === '“' || ch === '"')) { open = { parts: [], close: ch === '“' ? '”' : '"' }; from = i; }
-          else if (open && ch === open.close) {
-            open.parts.push([n, from, i + 1]); pieces.push(...open.parts); quotes++; open = null; from = -1;
-          }
-        }
-        if (open && from >= 0 && from < t.length) open.parts.push([n, from, t.length]);
-      }
-      // 뒤에서부터 감싸야 앞쪽 위치가 안 흐트러져요
-      for (let i = pieces.length - 1; i >= 0; i--) {
-        const [node, a, b] = pieces[i];
-        if (a >= b) continue;
-        const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b);
-        const sp = document.createElement('span'); sp.dataset.q = '';
-        if (bold) sp.style.fontWeight = '700';
-        if (qColor) sp.style.color = qColor;
-        r.surroundContents(sp);
-      }
-      sync();
-      qmsg.textContent = quotes ? '대사 ' + quotes + '개에 적용했어요' : '“ ” 로 감싼 대사를 못 찾았어요';
-    }
 
     // 엔터는 줄바꿈(<br>)만 — 사이트에서 보이는 줄 간격이랑 똑같이
     area.addEventListener('beforeinput', e => {
@@ -475,7 +298,6 @@
     }
     function getHTML() {
       const c = area.cloneNode(true);
-      c.querySelectorAll('mark[data-aiq]').forEach(x => x.replaceWith(...x.childNodes)); // AI 표시는 저장 안 해요
       c.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
       const raws = [];
       c.querySelectorAll('[data-hb]').forEach(x => { const d = document.createElement('div'); d.className = 'hb'; d.textContent = '\uE010' + raws.length + '\uE011'; raws.push(hbRaw.get(x.dataset.hb) || ''); x.replaceWith(d); });

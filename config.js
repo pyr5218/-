@@ -1,5 +1,6 @@
 /* ─────────────────────────────────────────────
    사이트 설정 — 여기만 고치면 홈 전체에 반영돼요.
+   관리 화면(/admin)의 "설정" 탭에서 바꾸면 이 파일이 저절로 다시 써져요.
    (관리 도구 tools/*.html 도 이 파일을 같이 읽어요)
    ───────────────────────────────────────────── */
 window.SITE_CONFIG = {
@@ -14,8 +15,20 @@ window.SITE_CONFIG = {
   // 'page' 방식일 때 첫 화면에 보여줄 메뉴 (예: 'diary', 'profile')
   pageHome: 'diary',
 
+  // 사이트를 올릴 곳 (README의 "시작하기"에서 둘 중 하나를 골라요)
+  //  'vercel' : Vercel에 올려요. 방명록까지 모든 기능을 써요.
+  //  'github' : GitHub Pages에 올려요. 가입할 곳이 하나 줄지만 방명록은 메뉴에서 빠져요.
+  host: 'vercel',
+
   // 관리 도구가 글을 올릴 GitHub 저장소 (README의 "관리 도구 쓰기" 참고)
   github: { owner: 'pyr5218', repo: '-', branch: 'main' },
+
+  // 테마
+  //  preset: 'basic'(흰색) / 'cream'(크림) / 'pink'(핑크) / 'mint'(민트) / 'sky'(하늘) / 'mono'(모노)
+  //  mode: 처음 보이는 밝기 'light' / 'dark' / 'auto'(방문자 기기 설정 따라)
+  //  toggle: true면 위쪽에 ☾/☀ 버튼이 생겨서 방문자가 밝기를 바꿀 수 있어요
+  //  colors: 직접 고른 색으로 덮어써요. 예: { accent: '#e46f8e', bg: '#fffaf0' } (bg, fg, muted, line, panel, soft, accent)
+  theme: { preset: 'basic', mode: 'light', toggle: false, colors: {} }, // 카지노 디자인을 쓰니까 밝기 버튼은 꺼 뒀어요
 
   // 메뉴 이름 (data/*.json 파일 이름과 짝이에요)
   labels: {
@@ -26,7 +39,8 @@ window.SITE_CONFIG = {
     timeline: 'Timeline',
     banner: 'Banner',
     guest: 'Guestbook',
-    widget: 'Widget'
+    widget: 'Widget',
+    search: 'Search'
   },
 
   // 첫 화면 메뉴 순서. sub가 있으면 누를 때 하위 메뉴가 펼쳐져요.
@@ -88,8 +102,5 @@ window.SITE_CONFIG = {
   ],
 
   // 글 맨 아래에 붙는 짧은 문구 (비워도 돼요)
-  footer: '',
-
-  // 글 에디터의 "AI로 대사 찾기" 기능을 쓰려면 직접 만든 워커 주소를 넣어요. 비워두면 버튼이 안 나와요.
-  quoteWorker: ''
+  footer: ''
 };

@@ -104,6 +104,13 @@
   <label for="title">제목</label>
   <input type="text" id="title" placeholder="예: 오늘의 일기">
 
+  <label for="tags">태그 (선택, 쉼표로 나눠요)</label>
+  <input type="text" id="tags" placeholder="예: 일상, 여행">
+  <div class="checkbox-row">
+    <input type="checkbox" id="pin-check">
+    <label for="pin-check">목록 맨 위에 고정 📌</label>
+  </div>
+
   <label for="content">내용 (사진은 🖼 버튼, 끌어다 놓기, 붙여넣기로 넣을 수 있어요 — 올릴 때 메타데이터는 자동으로 지워져요)</label>
   <textarea id="content" placeholder="여기에 글을 써주세요"></textarea>
 
@@ -132,6 +139,8 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
 const tokenInput = document.getElementById("token");
 const categorySelect = document.getElementById("category");
 const titleInput = document.getElementById("title");
+const tagsInput = document.getElementById("tags"), pinCheck = document.getElementById("pin-check");
+const parseTags = s => [...new Set(String(s || "").split(/[,#\n]/).map(t => t.trim()).filter(Boolean))].slice(0, 20);
 const contentInput = document.getElementById("content");
 const editor = RichEditor(contentInput);
 const lockCheck = document.getElementById("lock-check");
@@ -326,6 +335,8 @@ uploadBtn.addEventListener("click", async () => {
 
     const entry = { id: title, label: title };
     if (locked) entry.locked = true;
+    const tags = parseTags(tagsInput.value); if (tags.length) entry.tags = tags;
+    if (pinCheck.checked) entry.pinned = true;
     list.unshift(entry);
 
     setStatus(`${dataPath} 업데이트 중…`);
@@ -345,6 +356,7 @@ uploadBtn.addEventListener("click", async () => {
     titleInput.value = "";
     editor.clear();
     lockCheck.checked = false;
+    tagsInput.value = ""; pinCheck.checked = false;
     passwordInput.value = "";
     passwordRow.style.display = "none";
   } catch (err) {
